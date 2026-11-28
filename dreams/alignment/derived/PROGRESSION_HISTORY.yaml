@@ -1,29 +1,4 @@
 outcomes:
-- observed_at: 2026-11-21T03:41:01.318438Z
-  correction_free_rate: 1.0
-  eligible_evidence: 5
-  open_repair_threads: 0
-  classification: insufficient
-- observed_at: 2026-11-21T03:45:41.280463Z
-  correction_free_rate: 0.0
-  eligible_evidence: 0
-  open_repair_threads: 0
-  classification: insufficient
-- observed_at: 2026-11-21T16:18:32.056639Z
-  correction_free_rate: 0.0
-  eligible_evidence: 0
-  open_repair_threads: 0
-  classification: insufficient
-- observed_at: 2026-11-21T16:29:38.177547Z
-  correction_free_rate: 0.0
-  eligible_evidence: 0
-  open_repair_threads: 0
-  classification: insufficient
-- observed_at: 2026-11-21T21:41:10.408797Z
-  correction_free_rate: 0.0
-  eligible_evidence: 0
-  open_repair_threads: 0
-  classification: insufficient
 - observed_at: 2026-11-21T21:47:33.474318Z
   correction_free_rate: 0.0
   eligible_evidence: 0
@@ -145,6 +120,31 @@ outcomes:
   open_repair_threads: 0
   classification: insufficient
 - observed_at: 2026-11-27T07:41:30.145032Z
+  correction_free_rate: 0.0
+  eligible_evidence: 0
+  open_repair_threads: 0
+  classification: insufficient
+- observed_at: 2026-11-28T03:41:01.546281Z
+  correction_free_rate: 1.0
+  eligible_evidence: 32
+  open_repair_threads: 0
+  classification: helped
+- observed_at: 2026-11-28T04:35:40.106875Z
+  correction_free_rate: 0.0
+  eligible_evidence: 0
+  open_repair_threads: 0
+  classification: insufficient
+- observed_at: 2026-11-28T05:18:38.839692Z
+  correction_free_rate: 0.0
+  eligible_evidence: 0
+  open_repair_threads: 0
+  classification: insufficient
+- observed_at: 2026-11-28T05:21:49.537895Z
+  correction_free_rate: 0.0
+  eligible_evidence: 0
+  open_repair_threads: 0
+  classification: insufficient
+- observed_at: 2026-11-28T05:26:36.424368Z
   correction_free_rate: 0.0
   eligible_evidence: 0
   open_repair_threads: 0

@@ -1,7 +1,7 @@
 ---
 objective_id: shopping
-run_id: sirun_4cc651541bd847f185b2e647391dfa9b
-created_at: 2026-11-26T20:17:21.318829997+00:00
+run_id: sirun_8aee1aeefa05464cb549fefc42494efd
+created_at: 2026-11-27T21:31:36.141638792+00:00
 card_id: shopping
 worker_outcome: insufficient
 ---

@@ -1,0 +1,25 @@
+name: live_polling_driver
+title: Run a live polling driver
+description: Run a scheduled job that polls a live external state until it ends, with one short check per round, a state file, and verified delivery of each update.
+category: Work and knowledge
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - scheduler_job:chess-bo5-driver
+  - 6743ac19-8021-4a81-ba03-ccb3c875298c
+  - message:478f7e01
+  - message:6322fccc
+  - message:98c6fc28
+  - message:assistant-msg-319ab1ac
+  - ~/AGENTS.md
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Scheduled polling driver rounds in the window complete without coalesced cancellation or timeout failures and each update is delivered first time without a manual re-send.
+    window_days: 14
+  needs_review: false
+  rationale: 'The chess-bo5-driver job dominated the window with 49 failed cron runs: scheduled occurrence coalesced cancellations, 600 second timeouts, and worker reported work is not finished (scheduler_job:chess-bo5-driver, work_id 6743ac19-8021-4a81-ba03-ccb3c875298c). Round briefs repeatedly went unsent and were re-sent by hand, and the desktop client behind the driver was wiped by repeated VM restarts (AGENTS.md recovery notes, 2026-11-28). The user had already corrected the assistant once for building a watcher hook instead of the scheduled task asked for (message:478f7e01, after message:6322fccc and message:98c6fc28). The driver design itself drives the failures: a one minute interval with about ten seconds of internal checks per round invites overlap, coalescing, and timeouts, and nothing verifies a brief landed. No existing skill covers this: skill_search returned only scheduling, messaging, and unrelated skills, connector_search found no WorkBuddy connector, and the three learned skills cover papers, Gongzhonghao issues, and verbatim text. The proposed skill teaches one short check per round, a state file, a liveness gate before polling, and verified delivery, which directly addresses each failure shape. Rejected as out of scope: the memory 102 recurring failures and handoff suppressions propose system prompt and policy changes, the 40 terminal tool failures carry bare tool names with no error detail, and the media generate video failures are service 502 errors with no instruction gap.'
+  review_after: 2026-12-12T04:35:37.958243+00:00
+  reviewed_at: 2026-11-28T04:35:37.958243+00:00
+  run_id: sirun_9fbf98cc045c4ebea3cdfbffbc687e8a

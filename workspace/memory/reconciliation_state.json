@@ -1,9 +1,10 @@
 {
-  "audited_at": "2026-11-27T07:41:28.320709+00:00",
-  "audited_day": "2026-11-27",
-  "memory_sha256": "466a5ca52cd3a7939cc719b0277132f8f36aae5b229d96b99c1922dd9d72270e",
-  "run_id": "sirun_de43aa9f6d63462ca88dd3a33d345cd0",
-  "user_audited_day": "2026-11-27",
+  "audited_at": "2026-11-28T15:33:30.725311+00:00",
+  "audited_day": "2026-11-28",
+  "memory_sha256": "5b4320ff8d0b763feef65a7c7943f625e7ed9a473bdbea12d600c5857067a79a",
+  "run_id": "sirun_5d2e8ae945544348a7a9cf134ba42dd7",
+  "user_audited_day": "2026-11-28",
+  "user_recheck_requested": true,
   "user_sha256": "cbd51114ceb143fed23a18d4cc701f65a8bfa04064a7a6be1e844692f86e300b",
   "version": 2
 }

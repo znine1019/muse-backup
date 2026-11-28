@@ -1,7 +1,7 @@
 ---
 objective_id: skill_improvement
-run_id: sirun_7d1f67e4c67f4c3089514f52fba3c494
-created_at: 2026-11-27T03:56:41.089097672+00:00
+run_id: sirun_9fbf98cc045c4ebea3cdfbffbc687e8a
+created_at: 2026-11-28T04:38:39.530009322+00:00
 card_id: skill_improvement
 worker_outcome: changed
 ---
@@ -18,4 +18,4 @@ is a framework-owned projection only.
 - Request origin: internal.self_improvement
 - Cadence: daily
 - Worker outcome: changed
-- Subagents spawned: 2
+- Subagents spawned: 1

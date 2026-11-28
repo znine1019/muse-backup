@@ -1,7 +1,7 @@
 ---
 objective_id: travel
-run_id: sirun_8926c65dbb2f4eb39f27127d957a6761
-created_at: 2026-11-27T03:56:41.328060465+00:00
+run_id: sirun_994dba60a31f465d90d82ae106e2396d
+created_at: 2026-11-28T04:35:37.927720274+00:00
 card_id: travel
 worker_outcome: insufficient
 ---
