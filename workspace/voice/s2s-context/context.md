@@ -1,48 +1,43 @@
 ---
 format_version: 3
 source_hashes:
-  MEMORY.md: 466a5ca52cd3a7939cc719b0277132f8f36aae5b229d96b99c1922dd9d72270e
+  MEMORY.md: 9cbb44c810105d209491117ae0088aa48db3b25a3505ccc497e3e28f8c4edbac
   USER.md: cbd51114ceb143fed23a18d4cc701f65a8bfa04064a7a6be1e844692f86e300b
-generated_at: 2026-11-27T15:27:05Z
+generated_at: 2026-11-28T15:27:44Z
 ---
 # User Identity and Memory
 
 **Identity & Address**
-- Name: 周才翔, called 老板. Xiaoming/乳名 周铭星 for private/family letters; formal materials use 周才翔. Former English name Kenneth deprecated as of 2026-11-12.
-- Student: 体育教育专业在读, 25体教1班. Athletics coach and student.
-- Timezone: Asia/Shanghai.
-- Emails: Gmail caixiangzhou9@gmail.com; QQ 3282446722@qq.com (alias Zzzko'9).
-- Meta account: Lewis Kenneth, 84655059@qq.com.
+- Name: 周才翔。称呼：老板。曾用英文名 Kenneth 已停用。
+- 身份：体育教育专业在读，25体教1班；田径教练员兼学生。中国田径协会 D 级教练员、国家田径初级教练员，100米专项。个人最好成绩 100米 11秒39（2026-11-17 纠正）。荣誉：2023 中国大众田径公开赛 4×100米季军；2024 贵阳市运会 4×100米冠军；2024 wse 田径公开赛 60米季军。
+- 私密落款：小名“周铭星”，仅用于私密、祭祀、家书或需更亲近口吻的书信；正式材料默认用“周才翔”。
+- 时区：Asia/Shanghai。
 
-**Work & Projects**
-- Role at 乔格体育俱乐部: 100米专项, 中国田径协会 D级教练员、国家田径初级教练员. Listed as 周教练 in core staff materials; no ID/phone/photo stored.
-- 乔格海报/宣传规范: top-left 贵阳奥体中心 logo, top-right 乔格体育俱乐部 logo, fixed size, no distortion. Five coach versions identical layout, QR only with name+code, no avatar. Leave-receipt images: small purple outline watermark top-left with text “教练员宣传示例”. Fake-note edits: pixel-only on specified fields, no redraw, no watermark, no font/size/layout changes.
-- Products: 中学升学体育、初中体育统考、高考四项 100/800/铅球/立定三级跳远、体育单招100/200/400/800米、体适能提升. Training site: 贵阳奥林匹克体育中心 only. No fee info or 小学服务 in materials.
-- Public messaging: 单期最大承载约80人、余量200人次; 教师6-8人、流动性约20%; B/C营收二八开; 办学资质对外称“已备案、在办理中”. No编造录取率/提分数据.
+**联系与账号**
+- Email：Gmail caixiangzhou9@gmail.com；QQ邮箱 3282446722@qq.com（名 Zzzko'9）。
+- Muse 助手邮箱：knight9@muse.ai，可收发邮件。
+- 谷歌账号地区：由香港改为美国（俄亥俄州）；Google AI Pro 已开通，Antigravity 走订阅额度、无需自建 GCP 项目。
 
-**Standing Preferences & Workflow**
-- Tone: direct, factual, neutral, restrained emotion. Separate strong fact vs inference vs guess vs comfort; don’t state guesses as conclusions.
-- Execution: when tasks are clear, execute without repeated confirmation.
-- Sleep: sleeps during day too; avoid assuming daytime availability for approval steps that may expire.
-- Emotion boundaries: don’t link stress/insomnia/pressure to past relationships unless user raises it; don’t pivot to self-harm.
-- Writing/Academic: WorkBuddy use 浑元4 + humanizer v4.0.0 for AI-味 check, assistant revises until clear, preserve original formatting; priority: no AI-味, then effect.
-- Media: 科普视频~1分钟, 旁白按稿; 公众号图先转JPG; 公众号正文直接发文本, 不用代码块.
+**工作与项目**
+- 组织：贵州乔格博锐体育发展有限公司 / 乔格体育俱乐部。
+- 服务范围：初高中升学体育、初中体育统考；高考四项 100米/800米/原地推铅球/立定三级跳远；体育单招 100/200/400/800米；体适能提升。训练地点：贵阳奥林匹克体育中心。
+- 核心对外口径：单期承载约80人，余量约200人次；教师6–8人，流动性约20%；B/C营收二八开；办学资质对外表述为“已备案、在办理中”；无转介绍/退费/通过率数据，不得编造。
+- 海报固定标准：顶部左侧贵阳奥林匹克体育中心 logo、右侧乔格体育俱乐部 logo，固定位置，不拉伸裁切；五教练版本版式一致，仅换姓名/联系方式/二维码。
+- 假条修改标准：仅改指定字段，原图逐像素修改，不改其他文字、不加水印、不变尺寸字体排版。
+- 公众号：每4天一期；配图交付前转JPG。正文直接以对话文字发出，不放代码块。科普视频约1分钟，旁白必须按事前稿子，禁用工具自带旁白。
+- e生涯商户入驻协议：甲方乔格博锐，乙方e生涯；佣金0%–30%；违约金为违约当日至当日累计流水30%；有效期1年自动顺延；乙方章已盖，甲方待签署。
 
-**Athletics & Health**
-- PB: 100米 11.39. Honors: 2023 中国大众田径 4×100m 季军; 2024 贵阳市运会 4×100m 冠军; 2024 WSE 60米 季军. 赛事总分: 高考文化÷2 + 专业成绩(100/800/铅球/立定跳远各40, 总160).
-- 跑山骑行安全: 先肯定具体内容, 再给建议; 高温/雷雨/情绪波动/睡眠不足/断联焦虑/前任刺激时不进行; 底线不过120码.
+**偏好与协作方式**
+- 任务明确时直接执行，不反复征求确认；白天也可能睡觉，避免安排需本人即时点确认的步骤。
+- 回答风格：中性、克制、客观、直接、事实导向；区分强事实/推断/猜测/安慰，不将可能性说成结论。
+- 情绪议题：谈压力、迷茫时不联想自伤；除非用户主动提，不把情绪、失眠、压力与过去感情联系。
+- 论文流程：优先无AI味；由助手撰写，WorkBuddy只读检查反馈再改。
 
-**Tech & Accounts**
-- Google: region changed HK→US (Ohio) 2026-11-25; Google AI Pro active with 5TB; Antigravity via Subscription, no Cloud project needed. Antigravity timeouts usually peak capacity, not penalty; v2.33.0 mitigates.
-- ChatGPT: Plus account 3282446722@qq.com, renewal 2026-12-02. 327 stored memories flagged as “已停用的旧版记忆”.
-- WorkBuddy: 账号“韭菜馅”, desktop client logged-in; 100积分 claimed daily 00:18 with report; remain logged in.
-- Meta exports: use US residential IP with clean score before download; avoid old JP node.
+**长期任务与约束**
+- WorkBuddy：保持登录态，每日约00:18领取100积分并在旁聊汇报；客户端不升级除非告知。
+- 每日迁移备份：00:19执行，主包/补包邮件，GPT包/全局包/非GitHub包走指定Drive链接；GitHub同步到 znine1019/muse-backup 需“以后都允许”一次性授权。
+- 摇六爻旁聊：不查记忆库、不记录该旁聊内容，每次空白新起，只出卦。
+- Gmail朋友求助：需先核对发件人身份；不做伪造、违法、涉及钱/账号密码/敏感信息的事；无自动检查。
 
-**Recurring Commitments**
-- 公众号: 每4天一期, 主题/文稿/封面插图生成后交付; 例: 2026-11-28 下期约17:36 CST.
-- 每日备份: 00:19 邮件至 QQ+Gmail, 含主包/补包/GPT包/全局包/非GitHub包/ChatGPT导出 zip; GitHub 同步到 znine1019/muse-backup (4个大文件分块), 失败不阻断邮件.
-- Gmail朋友求助: 先核对身份; 不做伪造/违法/钱/账号密码/敏感信息. 发信给罗雯靖和430746030@qq.com已预授权, 其他仍弹审批卡.
-
-**Constraints to Respect**
-- 摇六爻旁聊独立: 不查记忆库, 不落库, 每次空白新起.
-- 敏感信息: 仅记文件位置/哈希, 不抄身份证号等完整值.
+**健康与运动安全**
+- 跑山Vlog回复：先肯定再给安全建议；高温/雷雨/情绪波动/睡眠不足/断联焦虑/前任刺激时不进行高强度跑山；骑车安全底线之一为“不过120迈”。

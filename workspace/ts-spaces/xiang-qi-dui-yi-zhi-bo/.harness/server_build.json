@@ -1,0 +1,1 @@
+{"inputs_sha256":"b886fd744b67737ec0fa39e2d9318c2ce4d190df2d9bf633726aa5f8e35f4fbf","bundle_inputs":["server/src/actions.ts","server/src/schema.ts"],"has_server_actions":true,"unused_code_relaxed":false,"outputs":{"actions.js":"82d57f96fa2d555877eae7eb2a6ab75f316a660fe6f5642d62cd525df6184f9a","actions.meta.json":"09efb4feaed5628da4620fc5137171a7c697ae8542b5b6911587a5f8d436a9ac"}}

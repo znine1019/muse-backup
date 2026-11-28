@@ -1,0 +1,135 @@
+{
+  "ok": true,
+  "url": "https://artifact-capture.invalid/spaces/v2/hatch-audit-7da60396-4451-4060-8d72-a4725aaceb71/",
+  "duration_ms": 6015.862197,
+  "output_dir": "/home/hatch/workspace/ts-spaces/xiang-qi-dui-yi-zhi-bo/audits/2026-11-27T21-36-41Z-113717180",
+  "nav_status": 200,
+  "viewports": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "screenshot_path": "/home/hatch/workspace/ts-spaces/xiang-qi-dui-yi-zhi-bo/audits/2026-11-27T21-36-41Z-113717180/screenshot.png",
+      "fullpage_screenshot_path": "/home/hatch/workspace/ts-spaces/xiang-qi-dui-yi-zhi-bo/audits/2026-11-27T21-36-41Z-113717180/screenshot-full.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "screenshot_path": "/home/hatch/workspace/ts-spaces/xiang-qi-dui-yi-zhi-bo/audits/2026-11-27T21-36-41Z-113717180/screenshot-mobile.png"
+    }
+  },
+  "targets": null,
+  "mobile_layout": {
+    "viewport_width": 390,
+    "scroll_width": 390,
+    "overflow_px": 0,
+    "widest_selector": null,
+    "verdict": "pass"
+  },
+  "horizontal_scrollers": [],
+  "unreachable_controls": {
+    "desktop": [],
+    "mobile": []
+  },
+  "clipped": {
+    "desktop": [],
+    "mobile": []
+  },
+  "images": {
+    "total": 0,
+    "broken": [],
+    "duplicate": [],
+    "unstable": [],
+    "failed_requests": [],
+    "external_blocked": {
+      "count": 0,
+      "sample": []
+    },
+    "sample_urls": [],
+    "verdict": "pass"
+  },
+  "text_issues": [],
+  "console_errors": [],
+  "console_warnings": [],
+  "external_fetch_failures": 2,
+  "external_fetch_failure_samples": [
+    "console.error: Failed to load resource: net::ERR_SOCKS_CONNECTION_FAILED (https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&display=swap)",
+    "console.error: Failed to load resource: net::ERR_SOCKS_CONNECTION_FAILED (https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&display=swap)"
+  ],
+  "blocked_requests": [],
+  "external_requests": [
+    {
+      "url": "https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&display=swap",
+      "method": "GET",
+      "resource_type": "stylesheet"
+    }
+  ],
+  "external_requests_dropped": 0,
+  "external_requests_dropped_data_bearing": 0,
+  "transport_ledger_active": true,
+  "egress_lockdown": true,
+  "transport_connections": [
+    {
+      "host": "artifact-capture.invalid",
+      "port": 443,
+      "connects": 2,
+      "bytes_up": 3996,
+      "bytes_down": 2481
+    },
+    {
+      "host": "fonts.googleapis.com",
+      "port": 443,
+      "connects": 2,
+      "bytes_up": 0,
+      "bytes_down": 0,
+      "policy_denied": true
+    }
+  ],
+  "transport_udp_attempts": 0,
+  "transport_overflow": 0,
+  "unexplained_transport_hosts": [],
+  "broken_assets": [],
+  "blocked_affordances": [],
+  "interactive_nodes": 1,
+  "aria_snapshot": "- main:\n  - text: 直播中 棋面每 3 秒自动更新 已走 0 步 帥 红方 WorkBuddy · DeepSeek-V4.1-Flash VS 黑胜 將 黑方 · 胜 Muse\n  - paragraph: 本局结束：红方超过 15 秒未落子，超时判负，黑方获胜\n  - img \"象棋棋盘\": 楚河 漢界 俥 傌 相 仕 帥 仕 相 傌 俥 炮 炮 兵 兵 兵 兵 兵 卒 卒 卒 卒 卒 炮 炮 車 馬 象 士 將 士 象 馬 車 a b c d e f g h i 0 1 2 3 4 5 6 7 8 9\n  - paragraph: FEN · rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR\n  - button \"重新开始对局\": 重开一局\n  - region \"棋谱\":\n    - heading \"棋谱\" [level=2]\n    - paragraph: 尚未落子。红方 WorkBuddy 先行，第一步出现后这里会实时滚动。\n    - paragraph: 红方由 WorkBuddy（DeepSeek-V4.1-Flash）执子，黑方由 Muse 执子；双方每步限时 15 秒，超时判负。每步棋面会贴给对方确认后再落子，你在这里看全程直播即可，不用操作。",
+  "document_text": {
+    "path": "/home/hatch/workspace/ts-spaces/xiang-qi-dui-yi-zhi-bo/audits/2026-11-27T21-36-41Z-113717180/document-text.txt",
+    "chars": 438,
+    "truncated": false
+  },
+  "audit_session_id": "f2a55dda-a7ab-47ea-b906-039c28c2bd47",
+  "readiness": {
+    "desktop": {
+      "settled": true,
+      "settle_ms": 1045,
+      "in_flight": 0,
+      "network_idle": true,
+      "retried": false
+    },
+    "mobile": {
+      "settled": true,
+      "settle_ms": 1048,
+      "in_flight": 0,
+      "network_idle": true,
+      "retried": false
+    }
+  },
+  "color_scheme": {
+    "declared": "light dark",
+    "media_dependent": null,
+    "dark_frame": false
+  },
+  "mobile_ms": 2308.9360970000002,
+  "cold_launch_ms": 2405.5967969999997,
+  "desktop_ms": 2714.4368649999997,
+  "browser_launches": 1,
+  "audit_path": "shared-concurrent",
+  "diagnostics": {
+    "audit_path": "shared-concurrent",
+    "concurrent_ran": true,
+    "concurrent_desktop_retry": false,
+    "concurrent_mobile_retry": false,
+    "shared_launch_failed": false,
+    "nav_retries": 0,
+    "settle_retries": 0
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "ok": true,
+  "url": "https://artifact-capture.invalid/spaces/v2/hatch-audit-cfd731ab-68ee-43b0-8a15-0577171ea2be/",
+  "duration_ms": 6100.385888,
+  "output_dir": "/home/hatch/workspace/space_data/xiang-qi-dui-yi-zhi-bo/.previews/.tmp/1795814420964-0204da8d53fa405dbfdd3cb83a166c78",
+  "nav_status": 200,
+  "viewports": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "screenshot_path": "/home/hatch/workspace/space_data/xiang-qi-dui-yi-zhi-bo/.previews/.tmp/1795814420964-0204da8d53fa405dbfdd3cb83a166c78/screenshot.png",
+      "fullpage_screenshot_path": "/home/hatch/workspace/space_data/xiang-qi-dui-yi-zhi-bo/.previews/.tmp/1795814420964-0204da8d53fa405dbfdd3cb83a166c78/screenshot-full.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "screenshot_path": null
+    }
+  },
+  "targets": null,
+  "mobile_layout": null,
+  "horizontal_scrollers": [],
+  "unreachable_controls": {
+    "desktop": [],
+    "mobile": []
+  },
+  "clipped": {
+    "desktop": [],
+    "mobile": []
+  },
+  "images": {
+    "total": 0,
+    "broken": [],
+    "duplicate": [],
+    "unstable": [],
+    "failed_requests": [],
+    "external_blocked": {
+      "count": 0,
+      "sample": []
+    },
+    "sample_urls": [],
+    "verdict": "pass"
+  },
+  "text_issues": [],
+  "console_errors": [],
+  "console_warnings": [],
+  "external_fetch_failures": 1,
+  "external_fetch_failure_samples": [
+    "console.error: Failed to load resource: net::ERR_SOCKS_CONNECTION_FAILED (https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&display=swap)"
+  ],
+  "blocked_requests": [],
+  "external_requests": [
+    {
+      "url": "https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&display=swap",
+      "method": "GET",
+      "resource_type": "stylesheet"
+    }
+  ],
+  "external_requests_dropped": 0,
+  "external_requests_dropped_data_bearing": 0,
+  "transport_ledger_active": true,
+  "egress_lockdown": true,
+  "transport_connections": [
+    {
+      "host": "artifact-capture.invalid",
+      "port": 443,
+      "connects": 1,
+      "bytes_up": 1982,
+      "bytes_down": 1242
+    },
+    {
+      "host": "fonts.googleapis.com",
+      "port": 443,
+      "connects": 1,
+      "bytes_up": 0,
+      "bytes_down": 0,
+      "policy_denied": true
+    }
+  ],
+  "transport_udp_attempts": 0,
+  "transport_overflow": 0,
+  "unexplained_transport_hosts": [],
+  "broken_assets": [],
+  "blocked_affordances": [],
+  "interactive_nodes": 1,
+  "aria_snapshot": "- main:\n  - text: 直播中 棋面每 3 秒自动更新 已走 0 步 帥 红方 WorkBuddy · DeepSeek-V4.1-Flash VS 进行中 將 黑方 Muse\n  - paragraph: 红方先行，等待第一步落子\n  - img \"象棋棋盘\": 楚河 漢界 俥 傌 相 仕 帥 仕 相 傌 俥 炮 炮 兵 兵 兵 兵 兵 卒 卒 卒 卒 卒 炮 炮 車 馬 象 士 將 士 象 馬 車 a b c d e f g h i 0 1 2 3 4 5 6 7 8 9\n  - paragraph: FEN · rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR\n  - button \"重新开始对局\": 重开一局\n  - region \"棋谱\":\n    - heading \"棋谱\" [level=2]\n    - paragraph: 尚未落子。红方 WorkBuddy 先行，第一步出现后这里会实时滚动。\n    - paragraph: 红方由 WorkBuddy（DeepSeek-V4.1-Flash）执子，黑方由 Muse 执子；每步棋面会贴给对方确认后再落子，你在这里看全程直播即可，不用操作。",
+  "document_text": {
+    "path": "/home/hatch/workspace/space_data/xiang-qi-dui-yi-zhi-bo/.previews/.tmp/1795814420964-0204da8d53fa405dbfdd3cb83a166c78/document-text.txt",
+    "chars": 403,
+    "truncated": false
+  },
+  "audit_session_id": "f8569520-b71c-4f79-b312-ed8f672ff742",
+  "readiness": {
+    "desktop": {
+      "settled": true,
+      "settle_ms": 1072,
+      "in_flight": 0,
+      "network_idle": true,
+      "retried": false
+    },
+    "mobile": null
+  },
+  "color_scheme": {
+    "declared": "light dark",
+    "media_dependent": null,
+    "dark_frame": false
+  },
+  "cold_launch_ms": 2809.5438400000003,
+  "desktop_ms": 2281.1385,
+  "browser_launches": 1,
+  "audit_path": "shared",
+  "diagnostics": {
+    "audit_path": "shared",
+    "concurrent_ran": false,
+    "concurrent_desktop_retry": false,
+    "concurrent_mobile_retry": false,
+    "shared_launch_failed": false,
+    "nav_retries": 0,
+    "settle_retries": 0
+  }
+}

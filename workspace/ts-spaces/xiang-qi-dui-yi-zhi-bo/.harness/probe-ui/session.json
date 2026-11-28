@@ -1,0 +1,8 @@
+{
+  "schema_version": "hatch.probe_ui_session.v1",
+  "socket": "/home/hatch/workspace/ts-spaces/xiang-qi-dui-yi-zhi-bo/.harness/probe-ui/sock",
+  "slug": "xiang-qi-dui-yi-zhi-bo",
+  "url": "https://artifact-capture.invalid/spaces/v2/hatch-audit-0129a14b-6978-40d1-a72a-f5b4982c4405/",
+  "audit_session_id": "e6736a3d-6c9c-405f-9a55-6bd89d10cc37",
+  "pid": 3244
+}
