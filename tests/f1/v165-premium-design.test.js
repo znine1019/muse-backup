@@ -348,3 +348,19 @@ test('R9 进度生长条、错峰入场与视图转场已在多角色页面真�
     assert.match(wxml, /jg-stagger/, `${p} 应使用列表错峰入场 .jg-stagger`);
   }
 });
+
+test('R9-FIX 演示页三列瓦片容器同时含 jg-tiles 与 jg-tiles-3 且 app.wxss 具备独立 flex 容器规则', () => {
+  const demoWxml = read('miniprogram/pages/demo/demo.wxml');
+  const tileContainers = demoWxml.match(/class="[^"]*\bjg-tiles-3\b[^"]*"/g) || [];
+  assert.equal(tileContainers.length, 2, `demo.wxml 应存在 2 个 jg-tiles-3 瓦片容器（实际 ${tileContainers.length}）`);
+  for (const attr of tileContainers) {
+    assert.match(attr, /\bjg-tiles\b/, `瓦片容器 ${attr} 必须同时包含 jg-tiles`);
+    assert.match(attr, /\bjg-tiles-3\b/, `瓦片容器 ${attr} 必须包含 jg-tiles-3`);
+  }
+
+  const appWxss = read('miniprogram/app.wxss').replace(/\/\*[\s\S]*?\*\//g, '');
+  const standaloneRule = appWxss.match(/\.jg-tiles-3\s*\{[^}]*\}/);
+  assert.ok(standaloneRule, 'app.wxss 必须存在独立的 .jg-tiles-3 { ... } 容器规则');
+  assert.match(standaloneRule[0], /display\s*:\s*flex/, '.jg-tiles-3 独立容器规则必须包含 display: flex');
+  assert.match(standaloneRule[0], /flex-wrap\s*:\s*wrap/, '.jg-tiles-3 独立容器规则必须包含 flex-wrap: wrap');
+});

@@ -249,7 +249,7 @@
           <text class="jg-sect-t">常用功能</text>
           <text class="jg-sect-c">点击进入演示子页面</text>
         </view>
-        <view class="jg-tiles-3">
+        <view class="jg-tiles jg-tiles-3">
           <view wx:for="{{student.catalogGroups[0].items}}" wx:key="id" class="jg-tile jg-tile-{{item.tone}}">
             <view class="jg-tile-in" hover-class="jg-row-hover" data-module="{{item.id}}" bindtap="goModule">
               <view class="jg-tile-ic">{{item.icon}}</view>
@@ -258,7 +258,7 @@
             </view>
           </view>
         </view>
-        <view class="jg-tiles-3">
+        <view class="jg-tiles jg-tiles-3">
           <view wx:for="{{student.catalogGroups[1].items}}" wx:key="id" class="jg-tile jg-tile-{{item.tone}}">
             <view class="jg-tile-in" hover-class="jg-row-hover" data-module="{{item.id}}" bindtap="goModule">
               <view class="jg-tile-ic">{{item.icon}}</view>

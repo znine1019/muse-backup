@@ -978,12 +978,19 @@ page {
   flex-wrap: wrap;
   margin: 0 -8rpx;
 }
+.jg-tiles-3 {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -8rpx;
+}
 .jg-tile {
   width: 50%;
   padding: 8rpx;
   box-sizing: border-box;
 }
 .jg-tiles-3 .jg-tile { width: 33.3333%; }
+.jg-tiles-3 .jg-tile-in { padding: 18rpx 16rpx; height: 100%; }
+.jg-tiles-3 .jg-tile-t { font-size: 24rpx; white-space: nowrap; }
 .jg-tile-in {
   background: #FFFFFF;
   border: 2rpx solid var(--jg-line, #E3E8EF);
