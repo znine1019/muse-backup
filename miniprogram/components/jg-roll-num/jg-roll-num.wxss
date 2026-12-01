@@ -1,0 +1,60 @@
+/* V1.6.5 R9 等宽数字滚轮组件（纯 transform 驱动，不抖动，减弱动效自动退化静态） */
+.rn-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: 'DIN Alternate', 'SF Mono', Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+  font-weight: 800;
+  color: #0B1220;
+  line-height: 1;
+}
+
+.rn-tone-primary { color: #3B5BFF; }
+.rn-tone-accent { color: #7C5CFF; }
+
+.rn-hero { font-size: 72rpx; }
+.rn-lg { font-size: 52rpx; }
+.rn-md { font-size: 38rpx; }
+
+.rn-slot {
+  display: inline-block;
+  height: 1.08em;
+  overflow: hidden;
+  vertical-align: baseline;
+}
+
+.rn-reel {
+  display: flex;
+  flex-direction: column;
+  transition: transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.rn-digit {
+  display: block;
+  height: 1.08em;
+  line-height: 1.08em;
+  text-align: center;
+  min-width: 0.62em;
+}
+
+.rn-sep {
+  display: inline-block;
+  line-height: 1.08em;
+  padding: 0 2rpx;
+}
+
+.rn-unit {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #5A6678;
+  margin-left: 8rpx;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rn-reel {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}

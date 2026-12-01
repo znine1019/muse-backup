@@ -6,8 +6,7 @@ Component({
     unit: { type: String, value: '' },
     comparison: { type: String, value: 'higher' },
     emptyText: { type: String, value: '数据不足，暂时无法生成趋势。' },
-    series: { type: Array, value: [] },
-    daylight: { type: Boolean, value: false }
+    series: { type: Array, value: [] }
   },
 
   data: {
@@ -16,9 +15,6 @@ Component({
 
   observers: {
     'series, comparison': function () {
-      this.scheduleDraw();
-    },
-    daylight: function () {
       this.scheduleDraw();
     }
   },
@@ -86,18 +82,33 @@ Component({
           canvas.height = Math.round(height * dpr);
           context.scale(dpr, dpr);
 
-          const isDay = Boolean(this.data.daylight);
-          const pal = isDay
-            ? { bg: '#FFFFFF', axis: 'rgba(0,0,0,0.14)', line: '#006BB3', dot: '#005596', text: '#4B5563', label: '#000000', areaTop: 'rgba(0,107,179,0.16)', areaBot: 'rgba(0,107,179,0.01)' }
-            : { bg: '#000000', axis: 'rgba(255,255,255,0.14)', line: '#00A6FF', dot: '#38BDF8', text: '#A3ADB8', label: '#FFFFFF', areaTop: 'rgba(0,166,255,0.24)', areaBot: 'rgba(0,166,255,0.01)' };
+          const pal = {
+            bg: '#FFFFFF',
+            grid: '#E3E8EF',
+            line: '#3B5BFF',
+            dot: '#3B5BFF',
+            peak: '#7C5CFF',
+            text: '#5A6678',
+            label: '#0B1220',
+            areaTop: 'rgba(124, 92, 255, 0.16)',
+            areaBot: 'rgba(238, 240, 255, 0.02)'
+          };
 
           const values = series.map((item) => Number(item.value));
           const minValue = Math.min(...values);
           const maxValue = Math.max(...values);
           const span = maxValue - minValue || 1;
-          const padding = { left: 42, right: 14, top: 16, bottom: 36 };
+          const padding = { left: 42, right: 16, top: 20, bottom: 34 };
           const plotWidth = width - padding.left - padding.right;
           const plotHeight = height - padding.top - padding.bottom;
+
+          const isLowerBetter = this.data.comparison === 'lower';
+          let peakIndex = 0;
+          values.forEach((v, idx) => {
+            if (isLowerBetter ? v < values[peakIndex] : v > values[peakIndex]) {
+              peakIndex = idx;
+            }
+          });
 
           const points = series.map((item, index) => ({
             x:
@@ -108,7 +119,8 @@ Component({
             y:
               padding.top +
               ((maxValue - Number(item.value)) / span) * plotHeight,
-            val: item.displayValue || String(item.value)
+            val: item.displayValue || String(item.value),
+            isPeak: index === peakIndex
           }));
 
           const labelIndexes = series.length <= 3
@@ -128,18 +140,23 @@ Component({
               context.fillRect(0, 0, width, height);
             }
 
-            context.strokeStyle = pal.axis;
+            /* 柔细坐标轴与网格线 */
+            context.strokeStyle = pal.grid;
             context.lineWidth = 1;
             context.beginPath();
             context.moveTo(padding.left, padding.top);
             context.lineTo(padding.left, padding.top + plotHeight);
             context.lineTo(padding.left + plotWidth, padding.top + plotHeight);
+            if (hasRichCanvas) {
+              context.moveTo(padding.left, padding.top + plotHeight / 2);
+              context.lineTo(padding.left + plotWidth, padding.top + plotHeight / 2);
+            }
             context.stroke();
 
             if (hasRichCanvas) {
               context.save();
               context.beginPath();
-              context.rect(padding.left - 4, 0, (plotWidth + 12) * lineProgress, height);
+              context.rect(padding.left - 4, 0, (plotWidth + 14) * lineProgress, height);
               context.clip();
               if (typeof context.createLinearGradient === 'function') {
                 const grad = context.createLinearGradient(0, padding.top, 0, padding.top + plotHeight);
@@ -155,8 +172,11 @@ Component({
               }
             }
 
+            /* 主蓝曲线 */
             context.strokeStyle = pal.line;
-            context.lineWidth = 2;
+            context.lineWidth = 2.5;
+            context.lineJoin = 'round';
+            context.lineCap = 'round';
             context.beginPath();
             points.forEach((point, index) => {
               if (index === 0) {
@@ -167,10 +187,11 @@ Component({
             });
             context.stroke();
 
-            context.fillStyle = pal.dot;
+            /* 数据圆点与靛紫高点 */
             points.forEach((point) => {
               context.beginPath();
-              context.arc(point.x, point.y, 3, 0, Math.PI * 2);
+              context.arc(point.x, point.y, point.isPeak ? 4.5 : 3, 0, Math.PI * 2);
+              context.fillStyle = point.isPeak ? pal.peak : pal.dot;
               context.fill();
             });
 
@@ -204,22 +225,22 @@ Component({
               context.font = 'bold 11px sans-serif';
               context.textAlign = 'center';
               for (const index of uniqueLabelIndexes) {
-                context.fillText(points[index].val, points[index].x, Math.max(12, points[index].y - 8));
+                context.fillText(points[index].val, points[index].x, Math.max(12, points[index].y - 9));
               }
               context.restore();
             }
           };
 
-          /* 真实 Canvas 2D 支持自左向右 320ms 生长 + 标签延迟 100ms 淡入 */
+          /* 真实 Canvas 2D 支持自左向右 440ms 生长 + 数值标签渐显 */
           if (!hasRichCanvas || typeof canvas.requestAnimationFrame !== 'function') {
             renderFrame(1, 0);
             return;
           }
 
           const start = Date.now();
-          const lineDur = 320;
-          const labelDelay = 100;
-          const labelDur = 180;
+          const lineDur = 440;
+          const labelDelay = 80;
+          const labelDur = 200;
           const tick = () => {
             if (this._alive === false) return;
             const elapsed = Date.now() - start;

@@ -4,7 +4,6 @@ Component({
   properties: {
     items: { type: Array, value: [] },
     activeKey: { type: String, value: '' },
-    daylight: { type: Boolean, value: false },
     hidden: { type: Boolean, value: false }
   },
 

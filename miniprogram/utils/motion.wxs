@@ -1,6 +1,6 @@
-// V1.6.5 R8 Neo-Brutalist Deck 渲染层 WXS 手势与实时索引轨控制器（零 setData 逐帧通信）
-// 统一缓动：cubic-bezier(0.16, 1, 0.3, 1)
-var EASE = 'cubic-bezier(0.16, 1, 0.3, 1)';
+// V1.6.5 R9 Indigo-Violet 渲染层 WXS 交互与手势控制器（零 setData 逐帧通信）
+// 统一缓动：cubic-bezier(0.22, 1, 0.36, 1)
+var EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 var state = {
   startX: 0,
   startY: 0,
@@ -34,11 +34,10 @@ function onSwipeEnd(event) {
   var open = dx < -42;
   event.instance.setStyle({
     transform: open ? 'translateX(-104px)' : 'translateX(0px)',
-    transition: 'transform 220ms ' + EASE
+    transition: 'transform 240ms ' + EASE
   });
 }
 
-// 横向 Deck swiper 滑动跟手：在渲染层实时移动顶部索引游标（不触发 setData）
 function onDeckTransition(event, ownerInstance) {
   var detail = event && event.detail;
   var ds = event && event.currentTarget && event.currentTarget.dataset;
@@ -67,7 +66,7 @@ function onDeckFinish(event, ownerInstance) {
   if (cursor) {
     cursor.setStyle({
       transform: 'translateX(' + (current * 100) + '%)',
-      transition: 'transform 220ms ' + EASE
+      transition: 'transform 240ms ' + EASE
     });
   }
 }
@@ -96,22 +95,22 @@ function onDrawerEnd(event, ownerInstance) {
   if (dy > 64) {
     event.instance.setStyle({
       transform: 'translateY(100%)',
-      transition: 'transform 220ms ' + EASE
+      transition: 'transform 240ms ' + EASE
     });
     ownerInstance.callMethod('onCloseDrawer');
   } else {
     event.instance.setStyle({
       transform: 'translateY(0px)',
-      transition: 'transform 220ms ' + EASE
+      transition: 'transform 240ms ' + EASE
     });
   }
 }
 
 function onPressStart(event) {
   event.instance.setStyle({
-    transform: 'scale(0.98)',
-    opacity: '0.86',
-    transition: 'transform 90ms ' + EASE + ', opacity 90ms ' + EASE
+    transform: 'scale(0.975)',
+    opacity: '0.88',
+    transition: 'transform 100ms ' + EASE + ', opacity 100ms ' + EASE
   });
 }
 
@@ -119,7 +118,7 @@ function onPressEnd(event) {
   event.instance.setStyle({
     transform: 'scale(1)',
     opacity: '1',
-    transition: 'transform 140ms ' + EASE + ', opacity 140ms ' + EASE
+    transition: 'transform 160ms ' + EASE + ', opacity 160ms ' + EASE
   });
 }
 

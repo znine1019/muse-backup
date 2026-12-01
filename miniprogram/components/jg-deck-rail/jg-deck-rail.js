@@ -3,8 +3,7 @@
 Component({
   properties: {
     items: { type: Array, value: [] },
-    current: { type: Number, value: 0 },
-    daylight: { type: Boolean, value: false }
+    current: { type: Number, value: 0 }
   },
   methods: {
     onTapTab(event) {

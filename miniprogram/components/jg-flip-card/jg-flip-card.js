@@ -7,7 +7,6 @@ Component({
 
   properties: {
     flipped: { type: Boolean, value: false },
-    daylight: { type: Boolean, value: false },
     degrade2d: { type: Boolean, value: false },
     frontActionText: { type: String, value: '翻面查看明细' },
     backActionText: { type: String, value: '翻回正面结论' }

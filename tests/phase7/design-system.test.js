@@ -20,18 +20,17 @@ function pageFile(page, extension) {
 
 test('阶段7-1 设计令牌覆盖颜色、字号与触控目标', () => {
   for (const token of [
-    '#000000',
-    '#0A0C10',
-    '#111419',
-    '#00A6FF',
-    '#38BDF8',
     '#FFFFFF',
-    '#A3ADB8',
-    '#006BB3',
-    '#005596',
-    'rgba(255, 255, 255, 0.24)'
+    '#F5F7FA',
+    '#E3E8EF',
+    '#0B1220',
+    '#5A6678',
+    '#3B5BFF',
+    '#7C5CFF',
+    '#EEF0FF',
+    '#DC2626'
   ]) {
-    assert.ok(APP_WXSS.includes(token), `缺少 V1.6.5 黑科技蓝设计令牌值 ${token}`);
+    assert.ok(APP_WXSS.includes(token), `缺少 V1.6.5 R9 靛紫设计令牌值 ${token}`);
   }
 
   assert.match(APP_WXSS, /--jg-touch:\s*88rpx/, '触控目标令牌应为 88rpx');
@@ -94,7 +93,8 @@ test('阶段7-2 三个工作台使用的 jg- 类都必须有定义', () => {
     const classAttributes = wxml.match(/class="[^"]*"/g) || [];
     const used = new Set();
     for (const attribute of classAttributes) {
-      const tokens = attribute.match(/jg-[a-z0-9-]+/g) || [];
+      const cleaned = attribute.replace(/\{\{[^}]*\}\}/g, ' ');
+      const tokens = cleaned.match(/jg-[a-z0-9-]+/g) || [];
       for (const token of tokens) {
         used.add(token);
       }

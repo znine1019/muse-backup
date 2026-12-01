@@ -23,18 +23,17 @@ function read(relativePath) {
 const APP_JSON = JSON.parse(read('miniprogram/app.json'));
 const APP_WXSS = read('miniprogram/app.wxss');
 
-/* V1.6.5 黑+白+科技蓝 核心色值（禁用深海军蓝与任何第四色相） */
+/* V1.6.5 R9 白底+墨黑+主蓝+靛紫 单主题核心色值 */
 const APPROVED_COLORS = [
-  ['OLED纯黑画布', '#000000'],
-  ['碳黑承托', '#0A0C10'],
-  ['石墨面', '#111419'],
-  ['主电光科技蓝', '#00A6FF'],
-  ['高亮电光科技蓝', '#38BDF8'],
-  ['纯白主文字', '#FFFFFF'],
-  ['次级灰白', '#A3ADB8'],
-  ['日光纸白', '#F4F6F8'],
-  ['日光深灰次文', '#4B5563'],
-  ['日光加深科技蓝', '#006BB3']
+  ['页面底纯白', '#FFFFFF'],
+  ['承托区浅灰', '#F5F7FA'],
+  ['分割线', '#E3E8EF'],
+  ['墨黑主文字', '#0B1220'],
+  ['次要信息灰', '#5A6678'],
+  ['主蓝 Primary', '#3B5BFF'],
+  ['靛紫点缀 Accent', '#7C5CFF'],
+  ['淡紫轻底 Tint', '#EEF0FF'],
+  ['错误态红', '#DC2626']
 ];
 
 /* F1-A 范围内页面 */
@@ -113,11 +112,11 @@ function classTokens(source) {
 test('F1-A 全局导航栏与窗口背景统一为品牌色', () => {
   assert.equal(
     APP_JSON.window.navigationBarBackgroundColor,
-    '#000000',
-    '导航栏背景应为 OLED 纯黑 #000000（禁用深海军蓝）'
+    '#FFFFFF',
+    '导航栏背景应为白底单主题 #FFFFFF'
   );
-  assert.equal(APP_JSON.window.navigationBarTextStyle, 'white', '导航栏文字应为白色');
-  assert.equal(APP_JSON.window.backgroundColor, '#000000', '窗口背景应为 OLED 纯黑 #000000');
+  assert.equal(APP_JSON.window.navigationBarTextStyle, 'black', '导航栏文字应为黑色');
+  assert.equal(APP_JSON.window.backgroundColor, '#FFFFFF', '窗口背景应为纯白 #FFFFFF');
 });
 
 test('F1-A 不存在页面级导航栏/窗口覆盖（改动 app.json 即可全站统一）', () => {
@@ -146,17 +145,17 @@ test('F1-A 设计令牌包含本轮批准的全部核心色值', () => {
   }
 });
 
-test('F1-A V1.6.5 彻底清除橙色与深海军蓝，使用黑+白+科技蓝令牌', () => {
+test('F1-A V1.6.5 彻底清除橙色与深海军蓝，使用白底+墨黑+主蓝+靛紫令牌', () => {
   assert.ok(
-    APP_WXSS.includes('--jg-accent: #00A6FF') && APP_WXSS.includes('--jg-accent-hi: #38BDF8'),
-    '主科技蓝与高亮科技蓝令牌必须为 #00A6FF / #38BDF8'
+    APP_WXSS.includes('--jg-primary: #3B5BFF') && APP_WXSS.includes('--jg-accent: #7C5CFF'),
+    '主蓝与靛紫令牌必须为 #3B5BFF / #7C5CFF'
   );
   for (const file of [
     'miniprogram/app.wxss',
     'miniprogram/components/jg-page-head/jg-page-head.wxss'
   ]) {
     const css = read(file);
-    assert.ok(!/#D95F0E|#F2711C|#B54A07|#EE8300|#16304F|#132D49/i.test(css), `${file} 不应再残留任何橙色或深海军蓝`);
+    assert.ok(!/#D95F0E|#F2711C|#B54A07|#EE8300|#16304F|#132D49|#00A6FF|#38BDF8/i.test(css), `${file} 不应再残留旧主题色`);
   }
 });
 
@@ -179,20 +178,16 @@ function contrastRatio(foreground, background) {
 
 test('F1-A 文字对比度不低于 AA 4.5:1', () => {
   const pairs = [
-    ['主文字/OLED纯黑', '#FFFFFF', '#000000'],
-    ['主文字/石墨面', '#FFFFFF', '#111419'],
-    ['次文字/OLED纯黑', '#A3ADB8', '#000000'],
-    ['次文字/石墨面', '#A3ADB8', '#111419'],
-    ['主按钮黑字/纯白底', '#000000', '#FFFFFF'],
-    ['黑字/电光科技蓝', '#000000', '#00A6FF'],
-    ['电光科技蓝/纯黑底', '#00A6FF', '#000000'],
-    ['高亮科技蓝/纯黑底', '#38BDF8', '#000000'],
-    ['高亮科技蓝/石墨面', '#38BDF8', '#111419'],
-    ['日光正文/纯白画布', '#000000', '#FFFFFF'],
-    ['日光次文/纯白画布', '#4B5563', '#FFFFFF'],
-    ['日光次文/纸白带', '#4B5563', '#F4F6F8'],
-    ['日光加深科技蓝/纯白', '#006BB3', '#FFFFFF'],
-    ['日光数值科技蓝/纯白', '#005596', '#FFFFFF']
+    ['墨黑主文/纯白页面底', '#0B1220', '#FFFFFF'],
+    ['墨黑主文/浅灰承托区', '#0B1220', '#F5F7FA'],
+    ['墨黑主文/淡紫轻底', '#0B1220', '#EEF0FF'],
+    ['次要灰文/纯白页面底', '#5A6678', '#FFFFFF'],
+    ['次要灰文/浅灰承托区', '#5A6678', '#F5F7FA'],
+    ['主蓝链接/纯白页面底', '#3B5BFF', '#FFFFFF'],
+    ['主蓝链接/浅灰承托区', '#3B5BFF', '#F5F7FA'],
+    ['纯白主按钮字/主蓝底', '#FFFFFF', '#3B5BFF'],
+    ['错误红文案/纯白页面底', '#DC2626', '#FFFFFF'],
+    ['错误深红文案/浅红错误底', '#B91C1C', '#FEF2F2']
   ];
   for (const [label, fg, bg] of pairs) {
     const ratio = contrastRatio(fg, bg);

@@ -1,9 +1,9 @@
-<view wx:if="{{!hidden && items.length > 0}}" class="ad-dock {{daylight ? 'ad-daylight' : ''}}">
+<view wx:if="{{!hidden && items.length > 0}}" class="ad-wrap">
   <view class="ad-row">
     <view
       wx:for="{{items}}"
       wx:key="key"
-      class="ad-item {{activeKey === item.key ? 'is-active' : ''}}"
+      class="ad-item {{activeKey === item.key ? 'ad-item-on' : ''}}"
       data-item="{{item}}"
       bindtap="onTapItem"
     >

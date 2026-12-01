@@ -38,45 +38,45 @@ function contrastRatio(hex1, hex2) {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-test('V1.6.5 品牌色板与全局窗口配置为黑+白+科技蓝，无 native tabBar', () => {
+test('V1.6.5 品牌色板与全局窗口配置为白底+墨黑+主蓝+靛紫单主题，无日夜切换与 native tabBar', () => {
   const appJson = JSON.parse(read('miniprogram/app.json'));
-  assert.equal(appJson.window.navigationBarBackgroundColor, '#000000');
-  assert.equal(appJson.window.navigationBarTextStyle, 'white');
-  assert.equal(appJson.window.backgroundColor, '#000000');
+  assert.equal(appJson.window.navigationBarBackgroundColor, '#FFFFFF');
+  assert.equal(appJson.window.navigationBarTextStyle, 'black');
+  assert.equal(appJson.window.backgroundColor, '#FFFFFF');
   assert.equal(appJson.tabBar, undefined, '禁止引入原生 tabBar');
   assert.equal(appJson.pages.length, 37, '应保持 37 个已注册页面');
 
   const appWxss = read('miniprogram/app.wxss');
   const tokens = [
-    '--jg-void: #000000',
-    '--jg-base: #0A0C10',
-    '--jg-surface: #111419',
-    '--jg-accent: #00A6FF',
-    '--jg-accent-hi: #38BDF8',
-    '--jg-line: rgba(255, 255, 255, 0.24)',
-    '--jg-text-hi: #FFFFFF',
-    '--jg-text-mid: #A3ADB8',
-    '--jg-cta-bg: #FFFFFF',
-    '--jg-cta-text: #000000'
+    '--jg-bg: #FFFFFF',
+    '--jg-tray: #F5F7FA',
+    '--jg-line: #E3E8EF',
+    '--jg-ink: #0B1220',
+    '--jg-muted: #5A6678',
+    '--jg-primary: #3B5BFF',
+    '--jg-accent: #7C5CFF',
+    '--jg-tint: #EEF0FF',
+    '--jg-cta-bg: #3B5BFF',
+    '--jg-cta-text: #FFFFFF'
   ];
   for (const token of tokens) {
-    assert.ok(appWxss.includes(token), `app.wxss 缺少 V1.6.5 令牌：${token}`);
+    assert.ok(appWxss.includes(token), `app.wxss 缺少 V1.6.5 R9 令牌：${token}`);
   }
-  assert.ok(appWxss.includes('.jg-page.jg-daylight'), '必须定义日光高对比模式 .jg-page.jg-daylight');
+  assert.ok(!appWxss.includes('.jg-daylight'), 'R9 白底单主题禁止保留 .jg-daylight 日夜切换');
 });
 
-test('V1.6.5 暗夜与日光高对比核心配色对比度均满足 WCAG AA (>= 4.5:1)', () => {
+test('V1.6.5 R9 白底单主题核心配色对比度均满足 WCAG AA (>= 4.5:1)', () => {
   const pairs = [
-    ['暗夜主文/OLED纯黑', '#FFFFFF', '#000000'],
-    ['暗夜次文/石墨面', '#A3ADB8', '#111419'],
-    ['暗夜主科技蓝/纯黑', '#00A6FF', '#000000'],
-    ['暗夜高亮科技蓝/纯黑', '#38BDF8', '#000000'],
-    ['暗夜主按钮黑字/纯白底', '#000000', '#FFFFFF'],
-    ['日光正文/纯白面', '#000000', '#FFFFFF'],
-    ['日光次文/纯白面', '#4B5563', '#FFFFFF'],
-    ['日光加深科技蓝/纯白', '#006BB3', '#FFFFFF'],
-    ['日光数值科技蓝/纯白', '#005596', '#FFFFFF'],
-    ['日光主按钮白字/纯黑底', '#FFFFFF', '#000000']
+    ['墨黑主文/纯白底', '#0B1220', '#FFFFFF'],
+    ['墨黑主文/承托区', '#0B1220', '#F5F7FA'],
+    ['墨黑主文/淡紫底', '#0B1220', '#EEF0FF'],
+    ['次要灰文/纯白底', '#5A6678', '#FFFFFF'],
+    ['次要灰文/承托区', '#5A6678', '#F5F7FA'],
+    ['主蓝/纯白底', '#3B5BFF', '#FFFFFF'],
+    ['主蓝/承托区', '#3B5BFF', '#F5F7FA'],
+    ['纯白按钮字/主蓝底', '#FFFFFF', '#3B5BFF'],
+    ['错误红/纯白底', '#DC2626', '#FFFFFF'],
+    ['错误深红/浅红底', '#B91C1C', '#FEF2F2']
   ];
   for (const [label, fg, bg] of pairs) {
     const ratio = contrastRatio(fg, bg);
@@ -123,7 +123,8 @@ test('V1.6.5 动效类齐全、曲线统一、禁用 CSS 清零、含减弱动�
   for (const cls of motionClasses) {
     assert.ok(appWxss.includes(cls), `app.wxss 缺少动效类 ${cls}`);
   }
-  assert.ok(appWxss.includes('cubic-bezier(0.16, 1, 0.3, 1)'), '必须使用统一缓动曲线 cubic-bezier(0.16, 1, 0.3, 1)');
+  assert.ok(appWxss.includes('.jg-prog-bar') && appWxss.includes('.jg-prog-fill'), 'app.wxss 必须含进度条生长动效类');
+  assert.ok(appWxss.includes('cubic-bezier(0.22, 1, 0.36, 1)'), '必须使用 R9 轻盈缓动曲线 cubic-bezier(0.22, 1, 0.36, 1)');
   assert.ok(appWxss.includes('@supports not (transform-style: preserve-3d)'), 'app.wxss 必须含 3D 翻面 2D 降级');
   assert.ok(appWxss.includes('@media (prefers-reduced-motion: reduce)'), 'app.wxss 必须含减弱动效降级');
 
@@ -131,6 +132,7 @@ test('V1.6.5 动效类齐全、曲线统一、禁用 CSS 清零、含减弱动�
     'miniprogram/app.wxss',
     'miniprogram/components/jg-flip-card/jg-flip-card.wxss',
     'miniprogram/components/jg-stat-ring/jg-stat-ring.wxss',
+    'miniprogram/components/jg-roll-num/jg-roll-num.wxss',
     'miniprogram/components/jg-action-dock/jg-action-dock.wxss',
     'miniprogram/components/jg-page-head/jg-page-head.wxss',
     'miniprogram/components/jg-empty/jg-empty.wxss'
@@ -143,13 +145,16 @@ test('V1.6.5 动效类齐全、曲线统一、禁用 CSS 清零、含减弱动�
   }
 });
 
-test('V1.6.5 三大自包含新组件与 WXS 手势层、Canvas DPR 限制符合规范', () => {
-  for (const comp of ['jg-flip-card', 'jg-stat-ring', 'jg-action-dock']) {
+test('V1.6.5 自包含动效组件与 WXS 手势层、Canvas DPR 限制符合规范', () => {
+  for (const comp of ['jg-flip-card', 'jg-stat-ring', 'jg-roll-num', 'jg-action-dock']) {
     for (const ext of ['js', 'json', 'wxml', 'wxss']) {
       const full = path.join(ROOT, `miniprogram/components/${comp}/${comp}.${ext}`);
       assert.ok(fs.existsSync(full), `缺少组件文件 ${comp}.${ext}`);
     }
   }
+  const ringJs = read('miniprogram/components/jg-stat-ring/jg-stat-ring.js');
+  assert.match(ringJs, /requestAnimationFrame/, 'jg-stat-ring 应支持 Canvas 2D 环形递增动画');
+  assert.match(ringJs, /detached\s*\(\)/, 'jg-stat-ring 必须在 detached 清理动画帧');
   const flipJs = read('miniprogram/components/jg-flip-card/jg-flip-card.js');
   const flipWxss = read('miniprogram/components/jg-flip-card/jg-flip-card.wxss');
   assert.match(flipJs, /SDKVersion/, 'jg-flip-card 必须检查基础库版本以自动降级 2D');

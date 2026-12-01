@@ -1,65 +1,55 @@
-/* V1.6.5 R8 Neo-Brutalist 原生 Canvas 趋势图（零圆角 + 4rpx 实线框） */
-.chart-box {
-  margin-top: 12rpx;
-  border: 4rpx solid #FFFFFF;
-  border-radius: 0;
-  padding: 18rpx;
-  background: #000000;
+/* V1.6.5 R9 靛紫轻盈 Canvas 趋势图（白底单主题） */
+.trend-chart {
+  width: 100%;
   box-sizing: border-box;
 }
-
-.chart-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 10rpx;
-  padding-bottom: 8rpx;
-  border-bottom: 2rpx solid rgba(255, 255, 255, 0.24);
-}
-
-.chart-title {
+.trend-title {
   font-size: 27rpx;
-  font-weight: 900;
-  color: #FFFFFF;
+  font-weight: 700;
+  color: #0B1220;
+  margin-bottom: 12rpx;
 }
-
-.chart-summary {
-  font-family: 'DIN Alternate', 'SF Mono', Consolas, monospace;
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: 'tnum';
-  font-size: 24rpx;
-  font-weight: 900;
-  color: #38BDF8;
-}
-
 .chart-canvas {
   width: 100%;
   height: 360rpx;
   display: block;
 }
-
-.chart-empty {
-  padding: 28rpx 16rpx;
-  color: #A3ADB8;
+.trend-empty {
+  padding: 36rpx 20rpx;
+  color: #5A6678;
   font-size: 24rpx;
   text-align: center;
-  background: #0A0C10;
-  border: 2rpx solid rgba(255, 255, 255, 0.24);
-  border-radius: 0;
+  background: #F5F7FA;
+  border: 2rpx solid #E3E8EF;
+  border-radius: 18rpx;
 }
-
-.chart-caption {
-  margin-top: 10rpx;
+.trend-single {
+  padding: 28rpx 20rpx;
+  text-align: center;
+  background: #F5F7FA;
+  border: 2rpx solid #E3E8EF;
+  border-radius: 18rpx;
+}
+.trend-single-value {
+  font-family: 'DIN Alternate', 'SF Mono', Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+  font-size: 40rpx;
+  font-weight: 800;
+  color: #3B5BFF;
+}
+.trend-single-date {
+  margin-top: 6rpx;
+  font-size: 23rpx;
+  color: #5A6678;
+}
+.trend-single-note {
+  margin-top: 8rpx;
   font-size: 22rpx;
-  color: #A3ADB8;
+  color: #5A6678;
 }
-
-.chart-box.is-daylight {
-  background: #FFFFFF;
-  border-color: #000000;
+.trend-note {
+  margin-top: 12rpx;
+  font-size: 22rpx;
+  color: #5A6678;
 }
-.chart-box.is-daylight .chart-header { border-bottom-color: rgba(0, 0, 0, 0.24); }
-.chart-box.is-daylight .chart-title { color: #000000; }
-.chart-box.is-daylight .chart-summary { color: #005596; }
-.chart-box.is-daylight .chart-empty { background: #F4F6F8; border-color: rgba(0, 0, 0, 0.24); color: #4B5563; }
-.chart-box.is-daylight .chart-caption { color: #4B5563; }

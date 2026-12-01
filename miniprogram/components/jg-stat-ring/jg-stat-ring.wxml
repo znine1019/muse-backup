@@ -1,4 +1,5 @@
-<view class="sr-wrap {{daylight ? 'sr-daylight' : ''}}" style="{{ringStyle}}">
+<view class="sr-wrap {{canvasActive ? 'sr-wrap-canvas' : ''}}" style="{{canvasActive ? '' : fallbackStyle}}">
+  <canvas type="2d" class="sr-canvas"></canvas>
   <view class="sr-core">
     <text class="sr-val">{{displayText}}</text>
     <text class="sr-lbl">{{empty ? '无数据' : (incomplete ? '估算口径' : label)}}</text>

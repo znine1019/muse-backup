@@ -66,14 +66,14 @@ for (const file of [
 const appWxss = readText('miniprogram/app.wxss');
 
 for (const token of [
-  '#000000', // V1.6.5 OLED 纯黑画布
-  '#0A0C10', // V1.6.5 碳黑承托
-  '#111419', // V1.6.5 石墨面
-  '#00A6FF', // V1.6.5 主电光科技蓝
-  '#38BDF8', // V1.6.5 高亮科技蓝
-  '#FFFFFF', // V1.6.5 纯白主文字与主按钮
-  '#A3ADB8', // V1.6.5 次级文字
-  '#006BB3'  // V1.6.5 日光加深科技蓝
+  '#FFFFFF', // V1.6.5 R9 纯白页面底
+  '#F5F7FA', // V1.6.5 R9 承托区浅灰
+  '#E3E8EF', // V1.6.5 R9 分割线
+  '#0B1220', // V1.6.5 R9 墨黑主文字
+  '#5A6678', // V1.6.5 R9 次要信息灰
+  '#3B5BFF', // V1.6.5 R9 主蓝
+  '#7C5CFF', // V1.6.5 R9 靛紫点缀
+  '#EEF0FF'  // V1.6.5 R9 淡紫轻底
 ]) {
   check(appWxss.includes(token), `设计令牌已定义：${token}`);
 }

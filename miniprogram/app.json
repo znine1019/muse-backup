@@ -40,10 +40,10 @@
   ],
   "window": {
     "navigationBarTitleText": "乔格体育",
-    "navigationBarBackgroundColor": "#000000",
-    "navigationBarTextStyle": "white",
-    "backgroundColor": "#000000",
-    "backgroundTextStyle": "light"
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FFFFFF",
+    "backgroundTextStyle": "dark"
   },
   "style": "v2",
   "permission": {

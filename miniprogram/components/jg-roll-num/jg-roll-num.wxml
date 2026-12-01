@@ -1,0 +1,14 @@
+<view class="rn-wrap rn-{{size}} rn-tone-{{tone}}">
+  <block wx:for="{{chars}}" wx:key="key">
+    <view wx:if="{{item.isDigit}}" class="rn-slot">
+      <view
+        class="rn-reel"
+        style="transform:translateY(-{{item.offset}}%);transition-delay:{{item.delay}}ms"
+      >
+        <text wx:for="{{digits}}" wx:for-item="d" wx:key="*this" class="rn-digit">{{d}}</text>
+      </view>
+    </view>
+    <text wx:else class="rn-sep">{{item.ch}}</text>
+  </block>
+  <text wx:if="{{unit}}" class="rn-unit">{{unit}}</text>
+</view>

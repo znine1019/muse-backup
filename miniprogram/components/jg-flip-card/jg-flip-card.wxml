@@ -1,4 +1,4 @@
-<view class="fc-scene {{daylight ? 'fc-daylight' : ''}} {{(degrade2d || autoDegrade) ? 'fc-2d' : ''}} {{innerFlipped ? 'is-flipped' : ''}}">
+<view class="fc-scene {{(degrade2d || autoDegrade) ? 'fc-2d' : ''}} {{innerFlipped ? 'is-flipped' : ''}}">
   <view class="fc-inner">
     <view class="fc-face fc-front">
       <slot name="front"></slot>

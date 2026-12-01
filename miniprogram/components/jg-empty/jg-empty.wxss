@@ -1,58 +1,71 @@
-/* V1.6.5 R8 Neo-Brutalist 空状态块（零圆角 + 4rpx 边框） */
+/* V1.6.5 R9 靛紫轻盈空状态块（圆角承托面 + 淡紫图标 + 主蓝胶囊按钮） */
 .empty {
-  background: #0A0C10;
-  border: 4rpx solid #FFFFFF;
-  border-top: 8rpx solid #00A6FF;
-  border-radius: 0;
-  padding: 40rpx 28rpx;
+  background: #F5F7FA;
+  border: 2rpx solid #E3E8EF;
+  border-radius: 24rpx;
+  padding: 44rpx 32rpx;
   text-align: center;
-  animation: empty-in 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: empty-in 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 @keyframes empty-in {
-  from { opacity: 0; transform: translateY(12rpx); }
+  from { opacity: 0; transform: translateY(14rpx); }
   to { opacity: 1; transform: translateY(0); }
 }
 .empty-ic {
-  width: 68rpx;
-  height: 68rpx;
-  margin: 0 auto 18rpx;
-  border: 4rpx solid #00A6FF;
-  border-radius: 0;
-  background: #000000;
+  width: 76rpx;
+  height: 76rpx;
+  margin: 0 auto 20rpx;
+  border: 2rpx solid rgba(124, 92, 255, 0.28);
+  border-radius: 22rpx;
+  background: #EEF0FF;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
 }
 .empty-ic-lid {
-  width: 24rpx;
+  width: 26rpx;
   height: 10rpx;
-  border: 4rpx solid #38BDF8;
+  border: 3rpx solid #3B5BFF;
   border-bottom: none;
+  border-radius: 6rpx 6rpx 0 0;
 }
 .empty-ic-body {
-  width: 36rpx;
+  width: 38rpx;
   height: 18rpx;
-  border: 4rpx solid #38BDF8;
+  border: 3rpx solid #3B5BFF;
+  border-radius: 4rpx;
 }
-.empty-t { font-size: 28rpx; font-weight: 900; color: #FFFFFF; }
-.empty-m { font-size: 24rpx; color: #A3ADB8; margin-top: 8rpx; line-height: 1.5; }
+.empty-t {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #0B1220;
+}
+.empty-m {
+  font-size: 24rpx;
+  color: #5A6678;
+  margin-top: 8rpx;
+  line-height: 1.5;
+}
 .empty-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 88rpx;
-  padding: 0 32rpx;
-  margin-top: 22rpx;
-  border-radius: 0;
-  border: 4rpx solid #00A6FF;
-  background: #00A6FF;
-  color: #000000;
+  padding: 0 36rpx;
+  margin-top: 24rpx;
+  border-radius: 999rpx;
+  border: 2rpx solid #3B5BFF;
+  background: #3B5BFF;
+  color: #FFFFFF;
   font-size: 25rpx;
-  font-weight: 900;
-  box-shadow: 6rpx 6rpx 0 #FFFFFF;
+  font-weight: 700;
+  box-shadow: 0 10rpx 24rpx rgba(59, 91, 255, 0.22);
 }
-.empty-btn-hover { transform: translate(2rpx, 2rpx); opacity: 0.86; }
+.empty-btn-hover {
+  transform: scale(0.97);
+  opacity: 0.9;
+}
 @media (prefers-reduced-motion: reduce) {
   .empty { animation-duration: 0.01ms !important; }
 }

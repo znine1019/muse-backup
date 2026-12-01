@@ -36,27 +36,25 @@ function contrastRatio(fg, bg) {
   return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
 }
 
-test('R6 黑+白+科技蓝 色板完整，且全站 miniprogram 禁用深海军蓝及第四色相', () => {
+test('R9 白底+墨黑+主蓝+靛紫 色板完整，且全站 miniprogram 禁用旧海军蓝与杂色', () => {
   const appWxss = read('miniprogram/app.wxss');
   const required = [
-    '#000000',
-    '#0A0C10',
-    '#111419',
-    '#00A6FF',
-    '#38BDF8',
     '#FFFFFF',
-    '#A3ADB8',
-    'rgba(255, 255, 255, 0.24)',
-    '#F4F6F8',
-    '#4B5563',
-    '#006BB3',
-    '#005596'
+    '#F5F7FA',
+    '#E3E8EF',
+    '#0B1220',
+    '#5A6678',
+    '#3B5BFF',
+    '#7C5CFF',
+    '#EEF0FF',
+    '#DC2626'
   ];
   for (const token of required) {
-    assert.ok(appWxss.includes(token), `app.wxss 缺少黑科技蓝令牌 ${token}`);
+    assert.ok(appWxss.includes(token), `app.wxss 缺少 R9 靛紫令牌 ${token}`);
   }
+  assert.ok(!appWxss.includes('.jg-daylight'), 'app.wxss 不得保留日夜切换 .jg-daylight');
 
-  /* 全站扫描：禁用深海军蓝、藏青、旧版 R4/R5/F1 暗蓝及橙/紫/金/绿/旧红等第四色相 */
+  /* 全站扫描：禁用深海军蓝、藏青、旧版橙/绿/金等第四色相 */
   const bannedRe = /#(16304F|132D49|103A6B|0F172A|1E293B|04060A|0A0E14|0F141C|2E6BFF|8FB6FF|2B5FCC|FF5A5F|C53030|05070A|0B1219|101A24|2F6FBF|7FB2FF|1E2C3A|B9C6D4|FF6B6B|F2711C|B54A07|D95F0E|EE8300|FF9E2C|FDEDE2|FFF6E5|FEF6E7|B45309|7A4308|8A5A12|FFC46B|F1DDB6|F7D0B4|00A7C4|123C4D|207788|8B5CF6|A855F7|D4AF37|FFD700|22C55E|16A34A)\b/i;
   const allFiles = walkFiles(path.join(ROOT, 'miniprogram'), ['.wxss', '.wxml', '.js', '.json']);
   const hits = [];
@@ -67,7 +65,7 @@ test('R6 黑+白+科技蓝 色板完整，且全站 miniprogram 禁用深海军�
       hits.push(`${path.relative(ROOT, file)} => ${m[0]}`);
     }
   }
-  assert.deepEqual(hits, [], `miniprogram 全站存在禁用深蓝或第四色相残留：${hits.join('; ')}`);
+  assert.deepEqual(hits, [], `miniprogram 全站存在禁用色相残留：${hits.join('; ')}`);
 });
 
 test('R6 全站所有 miniprogram/**/*.wxss 零禁用 CSS（Grid/backdrop-filter/blur/sticky/通配符*）', () => {
@@ -128,12 +126,11 @@ test('R6 按钮五变体四态、去卡片化结构类与统一动效令牌齐�
     assert.ok(appWxss.includes(cls), `app.wxss 缺少结构或组件类 ${cls}`);
   }
   assert.match(appWxss, /--jg-touch:\s*88rpx/);
-  assert.ok(appWxss.includes('cubic-bezier(0.16, 1, 0.3, 1)'));
-  assert.doesNotMatch(appWxss, /cubic-bezier\(0\.22,\s*1,\s*0\.36,\s*1\)/);
+  assert.ok(appWxss.includes('cubic-bezier(0.22, 1, 0.36, 1)'));
   assert.match(appWxss, /--jg-dur-press:\s*90ms/);
-  assert.match(appWxss, /--jg-dur-fast:\s*140ms/);
-  assert.match(appWxss, /--jg-dur-base:\s*220ms/);
-  assert.match(appWxss, /--jg-dur-slow:\s*320ms/);
+  assert.match(appWxss, /--jg-dur-fast:\s*160ms/);
+  assert.match(appWxss, /--jg-dur-base:\s*260ms/);
+  assert.match(appWxss, /--jg-dur-slow:\s*380ms/);
   assert.match(appWxss, /--jg-dur-sig:\s*480ms/);
 });
 
@@ -172,17 +169,17 @@ test('R6 翻面双分支降级、单排操作坞 <=112rpx、日光模式零低�
   assert.match(dockWxss, /height:\s*88rpx/);
   assert.match(dockWxss, /max-height:\s*112rpx/);
 
-  const daylightPairs = [
-    ['日光纯黑正文/纯白', '#000000', '#FFFFFF'],
-    ['日光纯黑正文/纸白', '#000000', '#F4F6F8'],
-    ['日光深灰次文/纯白', '#4B5563', '#FFFFFF'],
-    ['日光深灰次文/纸白', '#4B5563', '#F4F6F8'],
-    ['日光加深科技蓝/纯白', '#006BB3', '#FFFFFF'],
-    ['日光加深科技蓝/纸白', '#006BB3', '#F4F6F8'],
-    ['日光数值科技蓝/纯白', '#005596', '#FFFFFF'],
-    ['日光白字/加深科技蓝', '#FFFFFF', '#006BB3']
+  const lightPairs = [
+    ['墨黑主文/纯白页面底', '#0B1220', '#FFFFFF'],
+    ['墨黑主文/承托区', '#0B1220', '#F5F7FA'],
+    ['墨黑主文/淡紫轻底', '#0B1220', '#EEF0FF'],
+    ['次要灰文/纯白页面底', '#5A6678', '#FFFFFF'],
+    ['次要灰文/承托区', '#5A6678', '#F5F7FA'],
+    ['主蓝/纯白页面底', '#3B5BFF', '#FFFFFF'],
+    ['主蓝/承托区', '#3B5BFF', '#F5F7FA'],
+    ['白字/主蓝按钮', '#FFFFFF', '#3B5BFF']
   ];
-  for (const [label, fg, bg] of daylightPairs) {
+  for (const [label, fg, bg] of lightPairs) {
     const ratio = contrastRatio(fg, bg);
     assert.ok(ratio >= 4.5, `${label} 对比度 ${ratio.toFixed(2)}:1 < 4.5:1`);
   }
@@ -241,19 +238,18 @@ test('R8 四大角色工作台全部采用 4 页横向 swiper Deck + 顶部 jg-d
   }
 });
 
-test('R8 Neo-Brutalist 零圆角与双栏表格/底部抽屉/全屏图表舞台落地验证', () => {
+test('R9 Bento 圆角柔阴影与双栏表格/底部抽屉/全屏图表舞台落地验证', () => {
   const appWxss = read('miniprogram/app.wxss').replace(/\/\*[\s\S]*?\*\//g, '');
-  const nonZeroRadius = [...appWxss.matchAll(/border-radius\s*:\s*([^;]+);/gi)]
-    .map((m) => m[1].trim())
-    .filter((v) => v !== '0' && v !== '0px' && v !== '0rpx');
-  assert.deepEqual(nonZeroRadius, [], `app.wxss 应保持严格 0 圆角，发现：${nonZeroRadius.join(', ')}`);
-
-  const railWxss = read('miniprogram/components/jg-deck-rail/jg-deck-rail.wxss').replace(/\/\*[\s\S]*?\*\//g, '');
-  assert.doesNotMatch(railWxss, /border-radius\s*:\s*[1-9]/i, 'jg-deck-rail 不得使用非零圆角');
+  assert.match(appWxss, /--jg-radius-card:\s*24rpx/, 'app.wxss 应采用 24rpx 圆角成品卡片语言');
+  assert.match(appWxss, /--jg-shadow-card:/, 'app.wxss 应采用柔和多层软阴影');
+  assert.match(appWxss, /\.jg-bento-row/, 'app.wxss 应提供 Bento 非对称网格类');
+  assert.match(appWxss, /\.jg-seg-bar/, 'app.wxss 应提供胶囊分段切换类');
+  assert.match(appWxss, /\.jg-podium/, 'app.wxss 应提供领奖台类');
+  assert.match(appWxss, /\.jg-stepper/, 'app.wxss 应提供连线步骤条类');
 
   const motionWxs = read('miniprogram/utils/motion.wxs');
-  assert.match(motionWxs, /onDeckTransition/, 'motion.wxs 必须提供渲染层横向 Deck 游标跟手函数');
-  assert.match(motionWxs, /onDeckFinish/, 'motion.wxs 必须提供渲染层横向 Deck 结束对齐函数');
+  assert.match(motionWxs, /onPressStart/, 'motion.wxs 必须提供渲染层按钮按压反馈函数');
+  assert.match(motionWxs, /onDrawerStart/, 'motion.wxs 必须提供渲染层底部抽屉下滑手势函数');
 
   const tablePages = [
     'pages/student/student',

@@ -1,26 +1,39 @@
-/* V1.6.5 R8 Neo-Brutalist 方形遥测仪表（零圆角 + 4rpx 边框） */
+/* V1.6.5 R9 靛紫渐变环形仪表（Canvas 2D 0°->目标角度递增 + CSS 回退） */
 .sr-wrap {
-  width: 152rpx;
-  height: 152rpx;
-  border-radius: 0;
-  border: 4rpx solid #FFFFFF;
-  background: rgba(255, 255, 255, 0.14);
+  position: relative;
+  width: 156rpx;
+  height: 156rpx;
+  border-radius: 999rpx;
+  background: #EEF0FF;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   box-sizing: border-box;
-  animation: sr-in 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: sr-in 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.sr-wrap-canvas {
+  background: transparent;
 }
 @keyframes sr-in {
-  from { opacity: 0; transform: scale(0.94); }
+  from { opacity: 0; transform: scale(0.92); }
   to { opacity: 1; transform: scale(1); }
 }
+.sr-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 156rpx;
+  height: 156rpx;
+  pointer-events: none;
+}
 .sr-core {
-  width: 124rpx;
-  height: 124rpx;
-  border-radius: 0;
-  background: #000000;
+  position: relative;
+  z-index: 2;
+  width: 118rpx;
+  height: 118rpx;
+  border-radius: 999rpx;
+  background: #FFFFFF;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -31,20 +44,16 @@
   font-variant-numeric: tabular-nums;
   font-feature-settings: 'tnum';
   font-size: 32rpx;
-  font-weight: 900;
-  color: #38BDF8;
-  line-height: 1.05;
+  font-weight: 800;
+  color: #0B1220;
+  line-height: 1.08;
 }
 .sr-lbl {
   font-size: 19rpx;
-  font-weight: 700;
-  color: #A3ADB8;
+  font-weight: 600;
+  color: #5A6678;
   margin-top: 4rpx;
 }
-.sr-daylight { border-color: #000000; }
-.sr-daylight .sr-core { background: #FFFFFF; }
-.sr-daylight .sr-val { color: #005596; }
-.sr-daylight .sr-lbl { color: #4B5563; }
 @media (prefers-reduced-motion: reduce) {
   .sr-wrap { animation-duration: 0.01ms !important; }
 }
