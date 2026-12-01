@@ -121,6 +121,7 @@ project.config.json    微信小程序工程配置
 - [开发进度](docs/开发进度.md)
 - [V1.6.1 教练实名注册与账号管理](docs/V1.6.1_教练实名注册与账号管理.md)
 - [V1.6.5 蓝黑白高级感设计规范](docs/V1.6.5_蓝黑白高级感设计规范.md)
+- [V1.6.5 靛紫设计规范](docs/V1.6.5_靛紫设计规范.md)
 - [V1.6.5 前端设计系统与动效规范](docs/V1.6.5_前端设计系统与动效规范.md)
 - [阶段T真实微信账号综合联调清单](docs/阶段T_V1.6真实微信账号综合联调清单.md)
 - [阶段2-C可视化报告可行性评估](docs/阶段2C_自动可视化报告可行性评估.md)
@@ -138,3 +139,15 @@ project.config.json    微信小程序工程配置
 ## 安全边界
 
 不要把 AppSecret、云函数密钥、一次性初始化码、私钥或真实学生个人信息写入代码、日志或仓库。阶段1测试必须使用模拟数据，未经确认不得部署正式环境或修改云端正式数据。
+
+## DEMO 同步守则
+
+为防止开发者端演示视图与正式业务页面出现体验漂移，所有后续前端改动必须严格遵守以下硬性规则（由 `tests/f1/demo-parity.test.js` 自动兜底校验）：
+
+1. **同一提交同步更新**：凡修改正式页面的布局、组件、展示字段、增删业务模块或交互路径，必须在**同一个 Git 提交**中同步更新 `miniprogram/demo/student-demo.js`、`miniprogram/demo/parent-demo.js`、`miniprogram/pages/demo/*` 以及 `miniprogram/config/feature-catalog.js`。
+2. **复用真实能力与统一样式**：
+   - 学生端演示中的「运动数据报告」必须直跳真实页面 `/pages/student-report/student-report?demo=1`，禁止维护简化版文本详情。
+   - 家长端演示的 7 个只读分区（`sec-overview` → `sec-plans` → `sec-performance` → `sec-attendance` → `sec-feedback` → `sec-events` → `sec-account`）、共享组件（`<jg-flip-card>`、`<jg-stat-ring>`、`<jg-roll-num>`、`.jg-prog-bar`、`.jg-seg-bar`、`.jg-tbl`）及只读约束必须与 `pages/parent/parent` 保持严格一致。
+   - 演示页与正式页共享 `jg-` 组件类和语义化内联 SVG 瓦片图标（`.jg-tile-ic.jg-ic-*`），禁止新增演示专用简化样式类或退回单字图标。
+3. **虚构数据与零接口边界**：演示数据必须 100% 保持本地虚构，严禁引入 `services/api` 或读写任何正式数据库集合，且演示守卫与 `student-report` 自身的 `isDemoAllowed` 校验不得绕过。
+4. **例外声明**：确实不涉及演示层的改动（例如纯云函数后端逻辑修复或文档调整），必须在 Git 提交说明中显式注明 `不涉及 demo`。

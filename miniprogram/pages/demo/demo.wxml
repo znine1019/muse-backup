@@ -125,7 +125,7 @@
         <view class="jg-tiles jg-mb-12">
           <view wx:for="{{item.items}}" wx:for-item="feature" wx:key="id" class="jg-tile jg-tile-{{feature.tone}}">
             <view class="jg-tile-in" hover-class="jg-row-hover" data-module="{{feature.id}}" bindtap="goModule">
-              <view class="jg-tile-ic">{{feature.icon}}</view>
+              <view class="jg-tile-ic jg-ic-{{feature.icon}}"></view>
               <view class="jg-tile-t">{{feature.name}}</view>
               <view class="jg-tile-d jg-clamp-2">{{feature.desc}}</view>
             </view>
@@ -154,7 +154,7 @@
           <view class="jg-body-s jg-mt-8">签到窗口：{{item.windowText}}</view>
           <button
             class="jg-btn jg-btn-block jg-mt-12 {{item.canCheckIn ? 'jg-btn-accent' : 'jg-btn-ghost'}}"
-            data-module="attendance"
+            data-module="student-attendance"
             bindtap="goModule"
           >{{item.statusLabel}}</button>
         </view>
@@ -252,7 +252,7 @@
         <view class="jg-tiles jg-tiles-3">
           <view wx:for="{{student.catalogGroups[0].items}}" wx:key="id" class="jg-tile jg-tile-{{item.tone}}">
             <view class="jg-tile-in" hover-class="jg-row-hover" data-module="{{item.id}}" bindtap="goModule">
-              <view class="jg-tile-ic">{{item.icon}}</view>
+              <view class="jg-tile-ic jg-ic-{{item.icon}}"></view>
               <view class="jg-tile-t">{{item.name}}</view>
               <view class="jg-tile-d jg-clamp-2">{{item.desc}}</view>
             </view>
@@ -261,7 +261,7 @@
         <view class="jg-tiles jg-tiles-3">
           <view wx:for="{{student.catalogGroups[1].items}}" wx:key="id" class="jg-tile jg-tile-{{item.tone}}">
             <view class="jg-tile-in" hover-class="jg-row-hover" data-module="{{item.id}}" bindtap="goModule">
-              <view class="jg-tile-ic">{{item.icon}}</view>
+              <view class="jg-tile-ic jg-ic-{{item.icon}}"></view>
               <view class="jg-tile-t">{{item.name}}</view>
               <view class="jg-tile-d jg-clamp-2">{{item.desc}}</view>
             </view>
@@ -280,163 +280,305 @@
       </view>
     </block>
 
-    <!-- ========== 4. 家长演示工作台 ========== -->
+    <!-- ========== 4. 家长演示工作台（与正式版 pages/parent/parent 结构、组件、分区顺序严格一致） ========== -->
     <block wx:else>
-      <view class="jg-card">
-        <view class="jg-card-h">
-          <text class="jg-card-t">关联学生（演示）</text>
-          <text class="jg-card-c">共 {{parent.students.length}} 人</text>
+      <!-- 1. 关联学生切换卡 -->
+      <view id="sec-overview" class="jg-bento-tile jg-bento-tile-tint jg-mb-20 jg-stagger jg-stagger-0">
+        <view class="jg-flex-between jg-mb-12">
+          <view class="jg-flex-row">
+            <text class="jg-dot-live"></text>
+            <text class="jg-h3">正在查看关联学生</text>
+          </view>
+          <text class="jg-delta"><text class="jg-delta-dot"></text>共 {{parent.students.length}} 人 · 只读</text>
         </view>
         <picker range="{{parent.students}}" range-key="name" value="{{parent.studentIndex}}" bindchange="onStudentChange">
-          <view class="jg-input jg-picker">{{parent.currentStudent.name}}</view>
+          <view class="jg-input jg-picker pr-picker">
+            <text class="jg-strong">{{parent.currentStudent.name}} · {{parent.currentStudent.primaryEventName || '未填写主项'}}</text>
+            <text class="jg-cap">切换 ▾</text>
+          </view>
         </picker>
         <view class="jg-sub jg-mt-8">
-          {{parent.currentStudent.primaryEventName}} · {{parent.currentStudent.trainingGroupName}} · {{parent.linkStateLabel}}
+          {{parent.currentStudent.trainingGroupName}} · 关联状态：{{parent.linkStateLabel}}
         </view>
       </view>
 
-      <!-- 关联已生效：才展示受保护的学生业务数据 -->
+      <!-- 关联已生效：才展示快捷分区与受保护的学生业务数据 -->
       <block wx:if="{{parent.linkActive}}">
-      <view class="jg-jump">
-        <text class="jg-jump-chip {{activeSection === 'performance' ? 'jg-jump-chip-active' : ''}}" data-section="performance" bindtap="goSection">成绩</text>
-        <text class="jg-jump-chip {{activeSection === 'attendance' ? 'jg-jump-chip-active' : ''}}" data-section="attendance" bindtap="goSection">考勤</text>
-        <text class="jg-jump-chip {{activeSection === 'events' ? 'jg-jump-chip-active' : ''}}" data-section="events" bindtap="goSection">赛事通知</text>
-      </view>
+        <view wx:if="{{parent.jumpItems.length}}" class="jg-jump">
+          <block wx:for="{{parent.jumpItems}}" wx:key="key">
+            <text
+              class="jg-jump-chip {{item.key === activeSection ? 'jg-chip-brand' : ''}}"
+              data-section="{{item.key}}"
+              bindtap="goSection"
+            >{{item.label}}</text>
+          </block>
+        </view>
 
-      <view class="jg-data-card">
-        <view class="jg-data-k">个人最好成绩 PB</view>
-        <view class="jg-data-v">
-          <text class="jg-data-num">{{parent.overview.pb.value}}</text>
-          <text class="jg-data-unit">{{parent.overview.pb.unit}}</text>
+        <!-- 2. 概览卡：切换学生时触发遮罩揭示，包含 PB 3D 只读翻面卡 + Canvas 环形出勤仪表 + 生长进度条 -->
+        <view class="jg-reveal jg-mb-20 {{scopeRevealing ? 'is-revealing' : ''}}">
+          <view wx:if="{{scopeRevealing}}" class="jg-reveal-mask"></view>
+          <block wx:if="{{parent.overview}}">
+            <jg-flip-card front-action-text="翻面查看演示周期出勤拆解" back-action-text="翻回 PB 与出勤概览">
+              <view slot="front">
+                <view class="jg-flex-between">
+                  <view class="jg-flex-1">
+                    <view class="jg-hero-k">个人最好成绩 PB（只读）</view>
+                    <block wx:if="{{parent.overview.performance.personalBests.length}}">
+                      <view class="jg-mt-8">
+                        <jg-roll-num
+                          value="{{parent.overview.performance.personalBests[0].value}}"
+                          unit="{{parent.overview.performance.personalBests[0].unit}}"
+                          size="lg"
+                          tone="primary"
+                        />
+                      </view>
+                      <view class="jg-data-meta">{{parent.overview.performance.personalBests[0].eventName}} · 教练已审核正式成绩</view>
+                    </block>
+                    <view wx:else class="jg-data-meta jg-mt-12">暂无已审核的正式成绩</view>
+                  </view>
+                  <view class="jg-ml-16">
+                    <jg-stat-ring
+                      percent="{{parent.attendanceRatePercent}}"
+                      value-text="{{parent.attendanceRateText}}"
+                      label="周期出勤"
+                      empty="{{parent.overview.attendance.actualExpected === 0}}"
+                    />
+                  </view>
+                </view>
+                <view class="jg-prog-bar jg-mt-16">
+                  <view class="jg-prog-fill" style="width:{{parent.attendanceRatePercent}}%"></view>
+                </view>
+                <view class="jg-data-foot">
+                  <text class="jg-data-chip">正式成绩 {{parent.overview.performance.approvedCount}} 条</text>
+                  <text class="jg-data-chip">{{parent.currentStudent.trainingGroupName || '未标注训练组'}}</text>
+                </view>
+              </view>
+              <view slot="back">
+                <view class="jg-hero-k">演示周期训练出勤摘要（只读）</view>
+                <view class="jg-kv-grid jg-mt-12">
+                  <view class="jg-kv">
+                    <view class="jg-kv-l">有效出勤 / 应签</view>
+                    <view class="jg-kv-v jg-mono">{{parent.overview.attendance.validAttendance}} / {{parent.overview.attendance.actualExpected}}</view>
+                  </view>
+                  <view class="jg-kv">
+                    <view class="jg-kv-l">迟到 / 未签</view>
+                    <view class="jg-kv-v jg-mono">{{parent.overview.attendance.late}} / {{parent.overview.attendance.absent}}</view>
+                  </view>
+                  <view class="jg-kv">
+                    <view class="jg-kv-l">已批请假</view>
+                    <view class="jg-kv-v jg-mono">{{parent.overview.attendance.approvedLeave}}</view>
+                  </view>
+                  <view class="jg-kv">
+                    <view class="jg-kv-l">待核实</view>
+                    <view class="jg-kv-v jg-mono">{{parent.overview.attendance.pendingVerification}}</view>
+                  </view>
+                </view>
+              </view>
+            </jg-flip-card>
+          </block>
         </view>
-        <view class="jg-data-meta">{{parent.overview.pb.eventName}} · 教练已审核的正式成绩</view>
-        <view class="jg-data-foot">
-          <text class="jg-data-chip">已审核成绩 {{parent.overview.approvedCount}} 条</text>
-        </view>
-      </view>
 
-      <view class="jg-kpi-row">
-        <view class="jg-kpi">
-          <view class="jg-kpi-l">演示周期有效出勤</view>
-          <view class="jg-kpi-v">{{parent.overview.attendance.validAttendance}}</view>
-          <view class="jg-kpi-s">应签到 {{parent.overview.attendance.actualExpected}} · 迟到 {{parent.overview.attendance.late}} · 未签到 {{parent.overview.attendance.absent}}</view>
+        <!-- 3. 家长四段只读胶囊导航：训练计划 / 正式成绩 / 考勤记录 / 反馈与赛事 -->
+        <view class="jg-seg-bar">
+          <view class="jg-seg-pill {{parentTab === 0 ? 'jg-seg-pill-on' : ''}}" data-index="0" bindtap="onParentTabSelect">计划</view>
+          <view class="jg-seg-pill {{parentTab === 1 ? 'jg-seg-pill-on' : ''}}" data-index="1" bindtap="onParentTabSelect">成绩</view>
+          <view class="jg-seg-pill {{parentTab === 2 ? 'jg-seg-pill-on' : ''}}" data-index="2" bindtap="onParentTabSelect">考勤</view>
+          <view class="jg-seg-pill {{parentTab === 3 ? 'jg-seg-pill-on' : ''}}" data-index="3" bindtap="onParentTabSelect">反馈与赛</view>
         </view>
-        <view class="jg-kpi">
-          <view class="jg-kpi-l">已批准请假</view>
-          <view class="jg-kpi-v">{{parent.overview.attendance.approvedLeave}}</view>
-          <view class="jg-kpi-s">待核实 {{parent.overview.attendance.pendingVerification}}</view>
-        </view>
-      </view>
 
-      <view class="jg-sect">
-        <view class="jg-sect-h">
-          <text class="jg-sect-t">训练计划（演示周期）</text>
-          <text class="jg-sect-c">{{parent.plans.length}} 份</text>
-        </view>
-        <view class="jg-list">
-          <view wx:for="{{parent.plans}}" wx:key="planId" class="jg-row">
-            <view class="jg-row-main">
-              <view class="jg-row-t">{{item.title}}</view>
-              <view class="jg-row-m">{{item.rangeText}} · {{item.itemCountText}}</view>
+        <!-- TAB 0：训练计划（演示周期，可展开只读明细） -->
+        <view wx:if="{{parentTab === 0}}" id="sec-plans" class="jg-view-in">
+          <view class="jg-band">
+            <view class="jg-band-head">
+              <view class="jg-band-title-wrap">
+                <text class="jg-band-idx">01</text>
+                <text class="jg-band-title">训练计划（演示周期）</text>
+              </view>
+              <text class="jg-band-meta jg-mono">{{parent.plans.length}} 份</text>
+            </view>
+            <jg-empty wx:if="{{!parent.plans.length}}" title="暂无训练安排" message="教练发布训练计划后会显示在这里。" />
+            <view wx:else class="jg-list">
+              <view wx:for="{{parent.plans}}" wx:key="planId" class="plan-block">
+                <view
+                  class="jg-tbl-row plan-row"
+                  hover-class="jg-tbl-row-hover"
+                  data-plan-id="{{item.planId}}"
+                  bindtap="togglePlanDetail"
+                >
+                  <view class="jg-tbl-gutter {{expandedPlanId === item.planId ? 'jg-tbl-gutter-tech' : ''}}">
+                    <text class="jg-tbl-gutter-num">{{item.itemCount}}</text>
+                    <text class="jg-tbl-gutter-sub">项</text>
+                  </view>
+                  <view class="jg-tbl-body">
+                    <view class="jg-tbl-t">{{item.title}}</view>
+                    <view class="jg-tbl-m jg-mono">{{item.startDate}} 至 {{item.endDate}}</view>
+                  </view>
+                  <view class="jg-tbl-end">
+                    <text class="plan-toggle">{{expandedPlanId === item.planId ? '收起' : '查看'}}</text>
+                    <text class="jg-chev">{{expandedPlanId === item.planId ? '▾' : '›'}}</text>
+                  </view>
+                </view>
+
+                <view wx:if="{{expandedPlanId === item.planId}}" class="plan-detail">
+                  <view wx:if="{{item.items.length}}">
+                    <view
+                      wx:for="{{item.items}}"
+                      wx:for-item="trainingItem"
+                      wx:key="key"
+                      class="jg-row plan-item"
+                    >
+                      <view class="jg-row-ic jg-row-ic-brand">{{index + 1}}</view>
+                      <view class="jg-row-main">
+                        <view class="jg-row-t">{{trainingItem.name}}</view>
+                        <view wx:if="{{trainingItem.requirementText}}" class="jg-row-m">{{trainingItem.requirementText}}</view>
+                      </view>
+                    </view>
+                  </view>
+                  <view wx:else class="jg-sub">当前演示条目未配置训练明细。</view>
+                </view>
+              </view>
+            </view>
+            <view class="jg-note jg-mt-16">
+              <view class="jg-note-m">家长端仅展示教练已公开发布的训练计划，不展示草稿与内部备忘。</view>
             </view>
           </view>
         </view>
-      </view>
 
-      <view class="jg-sect" id="sec-performance">
-        <view class="jg-sect-h">
-          <text class="jg-sect-t">运动成绩（已审核）</text>
-          <text class="jg-sect-c">{{parent.performanceRows.length}} 项</text>
-        </view>
-        <view class="jg-list">
-          <view wx:for="{{parent.performanceRows}}" wx:key="eventName" class="jg-row">
-            <view class="jg-row-main">
-              <view class="jg-row-t">{{item.eventName}}</view>
-              <view class="jg-row-m">{{item.dateText}}</view>
+        <!-- TAB 1：运动成绩（已审核） -->
+        <view wx:elif="{{parentTab === 1}}" id="sec-performance" class="jg-view-in">
+          <view class="jg-band">
+            <view class="jg-band-head">
+              <view class="jg-band-title-wrap">
+                <text class="jg-band-idx">02</text>
+                <text class="jg-band-title">运动成绩（已审核）</text>
+              </view>
+              <text class="jg-band-meta jg-mono">{{parent.performanceRows.length}} 项</text>
             </view>
-            <view class="jg-row-e"><text class="jg-row-v">{{item.valueText}}</text></view>
+            <jg-empty wx:if="{{!parent.performanceRows.length}}" title="暂无正式成绩" message="只有教练审核通过的成绩会展示给家长。" />
+            <view wx:else class="jg-tbl">
+              <view wx:for="{{parent.performanceRows}}" wx:key="eventCode" class="jg-tbl-row jg-stagger" style="animation-delay:{{index < 6 ? index * 55 : 300}}ms">
+                <view class="jg-tbl-gutter">
+                  <text class="jg-tbl-gutter-sub">{{item.date}}</text>
+                </view>
+                <view class="jg-tbl-body">
+                  <view class="jg-tbl-t">{{item.eventName}}</view>
+                  <view class="jg-tbl-m">教练审核通过正式成绩</view>
+                </view>
+                <view class="jg-tbl-end">
+                  <text class="jg-tbl-val">{{item.valueText}}</text>
+                </view>
+              </view>
+            </view>
+            <view class="jg-note">
+              <view class="jg-note-m">未审核、已驳回的成绩不会展示给家长。</view>
+            </view>
           </view>
         </view>
-        <view class="jg-note"><view><view class="jg-note-m">未审核、已驳回的成绩不会展示给家长。</view></view></view>
-      </view>
 
-      <view class="jg-sect" id="sec-attendance">
-        <view class="jg-sect-h">
-          <text class="jg-sect-t">演示周期考勤记录</text>
-          <text class="jg-sect-c">{{parent.attendanceRows.length}} 条</text>
-        </view>
-        <view class="jg-list">
-          <view wx:for="{{parent.attendanceRows}}" wx:key="dateText" class="jg-row">
-            <view class="jg-row-main">
-              <view class="jg-row-t">{{item.dateText}}</view>
-              <view class="jg-row-m">不展示精确位置，仅显示签到状态</view>
+        <!-- TAB 2：演示周期考勤记录 -->
+        <view wx:elif="{{parentTab === 2}}" id="sec-attendance" class="jg-view-in">
+          <view class="jg-band">
+            <view class="jg-band-head">
+              <view class="jg-band-title-wrap">
+                <text class="jg-band-idx">03</text>
+                <text class="jg-band-title">演示周期考勤记录</text>
+              </view>
+              <text class="jg-band-meta jg-mono">{{parent.attendanceRows.length}} 条</text>
             </view>
-            <view class="jg-row-e"><text class="jg-chip">{{item.chip}}</text></view>
+            <jg-empty wx:if="{{!parent.attendanceRows.length}}" title="暂无考勤记录" message="教练创建考勤场次后会显示在这里。" />
+            <view wx:else class="jg-tbl">
+              <view wx:for="{{parent.attendanceRows}}" wx:key="attendanceDate" class="jg-tbl-row jg-stagger" style="animation-delay:{{index < 6 ? index * 55 : 300}}ms">
+                <view class="jg-tbl-gutter">
+                  <text class="jg-tbl-gutter-sub">{{item.status}}</text>
+                </view>
+                <view class="jg-tbl-body">
+                  <view class="jg-tbl-t jg-mono">{{item.attendanceDate}}</view>
+                  <view class="jg-tbl-m">不展示精确位置，仅显示签到状态</view>
+                </view>
+              </view>
+            </view>
           </view>
         </view>
-      </view>
 
-      <view class="jg-sect">
-        <view class="jg-sect-h">
-          <text class="jg-sect-t">训练反馈</text>
-          <text class="jg-sect-c">{{parent.feedbackRows.length}} 条</text>
-        </view>
-        <view class="jg-list">
-          <view wx:for="{{parent.feedbackRows}}" wx:key="dateText" class="jg-row">
-            <view class="jg-row-main">
-              <view class="jg-row-t">{{item.dateText}}</view>
-              <view class="jg-row-m">{{item.metaText}}</view>
+        <!-- TAB 3：训练反馈与赛事通知 -->
+        <view wx:else id="sec-feedback" class="jg-view-in">
+          <view class="jg-band">
+            <view class="jg-band-head">
+              <view class="jg-band-title-wrap">
+                <text class="jg-band-idx">RPE</text>
+                <text class="jg-band-title">训练反馈</text>
+              </view>
+              <text class="jg-band-meta jg-mono">{{parent.feedbackRows.length}} 条</text>
+            </view>
+            <jg-empty wx:if="{{!parent.feedbackRows.length}}" title="暂无训练反馈" message="学生提交反馈后会显示在这里。" />
+            <view wx:else class="jg-tbl">
+              <view wx:for="{{parent.feedbackRows}}" wx:key="attendanceDate" class="jg-tbl-row">
+                <view class="jg-tbl-gutter">
+                  <text class="jg-tbl-gutter-num">{{item.rpe || '-'}}</text>
+                  <text class="jg-tbl-gutter-sub">RPE</text>
+                </view>
+                <view class="jg-tbl-body">
+                  <view class="jg-tbl-t jg-mono">{{item.attendanceDate}}</view>
+                  <view class="jg-tbl-m">{{item.completionLabel}}</view>
+                </view>
+              </view>
+            </view>
+            <view class="jg-note">
+              <view class="jg-note-m">仅共享完成情况与学生自评强度，教练内部评价默认不向家长展示。</view>
             </view>
           </view>
-        </view>
-        <view class="jg-note"><view><view class="jg-note-m">教练内部评价默认不向家长展示。</view></view></view>
-      </view>
 
-      <view class="jg-sect" id="sec-events">
-        <view class="jg-sect-h">
-          <text class="jg-sect-t">赛事与通知</text>
-          <text class="jg-sect-c">{{parent.competitionRows.length}} / {{parent.noticeRows.length}}</text>
-        </view>
-        <view class="jg-list">
-          <view
-            wx:for="{{parent.competitionRows}}"
-            wx:key="id"
-            class="jg-row"
-            hover-class="jg-row-hover"
-            data-detail="competition"
-            data-id="{{item.id}}"
-            bindtap="openDetail"
-          >
-            <view class="jg-row-main">
-              <view class="jg-row-t">{{item.title}}</view>
-              <view class="jg-row-m">{{item.metaText}}</view>
+          <view id="sec-events" class="jg-band">
+            <view class="jg-band-head">
+              <view class="jg-band-title-wrap">
+                <text class="jg-band-idx">MSG</text>
+                <text class="jg-band-title">赛事与通知</text>
+              </view>
+              <text class="jg-band-meta jg-mono">{{parent.competitionRows.length}} / {{parent.noticeRows.length}}</text>
             </view>
-            <view class="jg-row-e">
-              <text class="jg-chip">{{item.chip}}</text>
-              <text class="jg-chev">›</text>
+            <view wx:if="{{parent.competitionRows.length || parent.noticeRows.length}}" class="jg-tbl">
+              <view
+                wx:for="{{parent.competitionRows}}"
+                wx:key="competitionId"
+                class="jg-tbl-row"
+                hover-class="jg-tbl-row-hover"
+                data-detail="competition"
+                data-id="{{item.id}}"
+                bindtap="openDetail"
+              >
+                <view class="jg-tbl-gutter jg-tbl-gutter-tech">
+                  <text class="jg-tbl-gutter-sub">{{item.statusLabel}}</text>
+                </view>
+                <view class="jg-tbl-body">
+                  <view class="jg-tbl-t">{{item.title}}</view>
+                  <view class="jg-tbl-m">{{item.itemsText || '未选择项目'}}</view>
+                </view>
+                <view class="jg-tbl-end"><text class="jg-chev">›</text></view>
+              </view>
+              <view
+                wx:for="{{parent.noticeRows}}"
+                wx:key="noticeId"
+                class="jg-tbl-row"
+                hover-class="jg-tbl-row-hover"
+                data-detail="notice"
+                data-id="{{item.id}}"
+                bindtap="openDetail"
+              >
+                <view class="jg-tbl-gutter">
+                  <text class="jg-tbl-gutter-sub">{{item.priority === 'important' ? '重要' : '通知'}}</text>
+                </view>
+                <view class="jg-tbl-body">
+                  <view class="jg-tbl-t">{{item.title}}</view>
+                  <view class="jg-tbl-m">俱乐部通知 · {{item.publishedAt}}</view>
+                </view>
+                <view class="jg-tbl-end"><text class="jg-chev">›</text></view>
+              </view>
+            </view>
+            <view class="jg-note">
+              <view class="jg-note-m"><text class="jg-strong">报名意向不等于官方报名成功</text>，正式报名由教练在赛事官方渠道完成并回填进度。</view>
             </view>
           </view>
-          <view
-            wx:for="{{parent.noticeRows}}"
-            wx:key="id"
-            class="jg-row"
-            hover-class="jg-row-hover"
-            data-detail="notice"
-            data-id="{{item.id}}"
-            bindtap="openDetail"
-          >
-            <view class="jg-row-main">
-              <view class="jg-row-t">{{item.title}}</view>
-              <view class="jg-row-m">{{item.categoryLabel}} · {{item.publishedAt}}</view>
-            </view>
-            <view class="jg-row-e">
-              <text class="jg-chip">{{item.chip}}</text>
-              <text class="jg-chev">›</text>
-            </view>
-          </view>
         </view>
-        <view class="jg-note"><view><view class="jg-note-m">报名意向不等于官方报名成功。</view></view></view>
-      </view>
       </block>
 
       <!-- 关联未生效：只展示学生标识、当前状态与授权进度，不展示任何受保护数据 -->
@@ -466,22 +608,26 @@
         </view>
       </block>
 
-      <view class="jg-sect">
-        <view class="jg-sect-h"><text class="jg-sect-t">个人中心（演示）</text></view>
+      <!-- 个人中心 -->
+      <view id="sec-account" class="jg-sect">
+        <view class="jg-sect-h">
+          <text class="jg-sect-t">个人中心</text>
+          <text class="jg-sect-c">只读权限</text>
+        </view>
         <view class="jg-list">
-          <view class="jg-row" hover-class="jg-row-hover" data-module="link" bindtap="goModule">
-            <view class="jg-row-ic jg-row-ic-brand">联</view>
+          <view class="jg-row" hover-class="jg-row-hover" data-module="parent-bind" bindtap="goModule">
+            <view class="jg-row-ic jg-row-ic-brand">亲</view>
             <view class="jg-row-main">
               <view class="jg-row-t">关联学生管理</view>
-              <view class="jg-row-m">查看关联状态（演示两种授权状态）</view>
+              <view class="jg-row-m">查看关联状态、申请与解除（演示两种授权状态）</view>
             </view>
             <view class="jg-row-e"><text class="jg-chev">›</text></view>
           </view>
           <view class="jg-row" hover-class="jg-row-hover" bindtap="goCatalog">
-            <view class="jg-row-ic jg-row-ic-accent">全</view>
+            <view class="jg-row-ic">全</view>
             <view class="jg-row-main">
               <view class="jg-row-t">全部功能</view>
-              <view class="jg-row-m">按业务分类查看全部家长端演示页面</view>
+              <view class="jg-row-m">按业务分类查看已授权的家长端功能（只读演示）</view>
             </view>
             <view class="jg-row-e"><text class="jg-chev">›</text></view>
           </view>

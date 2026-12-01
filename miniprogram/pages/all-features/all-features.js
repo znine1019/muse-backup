@@ -56,7 +56,7 @@ function tileOf(item) {
     desc: item.desc || '',
     url: item.url,
     tone: item.tone || 'plain',
-    badge: (item.name || '·').slice(0, 1)
+    icon: item.icon || ''
   };
 }
 

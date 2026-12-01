@@ -289,8 +289,8 @@ test('F1-A 全部 jg- 类都有定义（防止用了未定义的样式）', () =
     for (const attribute of attributes) {
       const cleaned = attribute.replace(/\{\{[^}]*\}\}/g, ' ');
       for (const token of cleaned.match(/jg-[a-z0-9-]+/g) || []) {
-        /* jg-tile-{{tone}} 为动态拼接，静态侧无法判定具体 tone */
-        if (token === 'jg-tile-') {
+        /* jg-tile-{{tone}} 与 jg-ic-{{icon}} 为动态拼接，静态侧无法判定具体值 */
+        if (token === 'jg-tile-' || token === 'jg-ic-') {
           continue;
         }
         assert.ok(defined.has(token), `${page}.wxml 使用了未定义的样式 .${token}`);

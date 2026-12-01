@@ -57,7 +57,7 @@
               data-url="{{feature.url}}"
               bindtap="onItemTap"
             >
-              <view class="jg-tile-ic">{{feature.badge}}</view>
+              <view class="jg-tile-ic jg-ic-{{feature.icon}}"></view>
               <view class="jg-tile-t">{{feature.name}}</view>
               <view class="jg-tile-d jg-clamp-2">{{feature.desc}}</view>
             </view>

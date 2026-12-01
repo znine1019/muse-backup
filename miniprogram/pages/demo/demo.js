@@ -1,16 +1,16 @@
 'use strict';
 
 /**
- * 开发者专用演示预览页（学生端 / 家长端 DEMO）
+ * 开发者专用演示预览页（学生端 / 家长端）
  *
- * 安全模型（每次进入都执行，含直接以路径打开）：
- *   1. 环境必须是 develop / trial；
- *   2. 会话必须是真实 developer；
- *   3. 校验通过前不构建、不渲染任何演示数据。
- *
- * 数据来源：miniprogram/demo/student-demo.js 与 parent-demo.js 的本地虚构数据。
- * 本页**不引入 services/api**，因此不存在调用正式业务接口（含写入）的可能。
- * 演示中的"模拟提交"只改变页面内存状态。
+ * 硬性安全约束：
+ *   1. 不引入 services/api，不直接或间接调用任何业务读写接口。
+ *   2. 仅在 develop / trial 环境，且 getApp().ensureSession({ force: true }) 返回的真实身份
+ *      包含已启用的 developer 角色时才允许渲染；否则显示拒绝说明并不构建任何演示数据。
+ *   3. 不修改真实账号角色，不写业务存储；退出演示时清理演示临时状态并回到开发者工作台。
+ *   4. 学生端「运动数据报告（student-report）」直跳真实报告页 /pages/student-report/student-report?demo=1，
+ *      与开发者工作台入口完全一致，不保留简化演示版详情。
+ *   5. 家长端演示结构、组件、7 个分区锚点与 4 段只读切换与正式版 pages/parent/parent 严格一致。
  */
 
 const {
@@ -21,435 +21,485 @@ const {
   isSupportedDemoRole,
   roleLabel
 } = require('../../demo/demo-guard');
-const {
-  buildStudentWorkbench,
-  buildStudentModule,
-  getStudentNotice,
-  catalog: STUDENT_CATALOG
-} = require('../../demo/student-demo');
-const {
-  buildParentWorkbench,
-  buildParentModule,
-  getParentNotice,
-  getParentCompetition,
-  catalog: PARENT_CATALOG
-} = require('../../demo/parent-demo');
+const STUDENT_DEMO = require('../../demo/student-demo');
+const PARENT_DEMO = require('../../demo/parent-demo');
 const { getSessionDestination } = require('../../utils/session');
 
-const ROLE_TONES = Object.freeze({
-  student: 'brand',
-  parent: 'accent'
-});
+function parseStudentIndex(raw) {
+  const value = Number(raw);
+  return Number.isInteger(value) && value >= 0 ? value : 0;
+}
+
+const PARENT_SECTION_KEYS = PARENT_DEMO.JUMP_SECTIONS.map((item) => item.key);
+
+function sectionToTabIndex(section) {
+  if (section === 'performance') {
+    return 1;
+  }
+  if (section === 'attendance') {
+    return 2;
+  }
+  if (section === 'feedback' || section === 'events') {
+    return 3;
+  }
+  return 0;
+}
 
 Page({
   data: {
-    ready: false,
     loading: true,
+    ready: false,
     error: '',
-    denied: false,
-
+    deniedDestination: '/pages/index/index',
     demoMarker: DEMO_MARKER,
     demoNotice: DEMO_NOTICE,
-
     role: '',
-    roleLabel: '',
-    roleTone: 'brand',
     isParent: false,
     view: 'workbench',
     pageTitle: '演示预览',
     pageMeta: '',
-    detail: null,
-    localRead: false,
-
+    roleLabel: '',
+    roleTone: 'brand',
     student: null,
     parent: null,
-    module: null,
+    parentTab: 0,
+    expandedPlanId: '',
+    scopeRevealing: false,
     catalogGroups: [],
-    activeSection: '',
-    simulatedSubmit: ''
+    module: null,
+    detail: null,
+    localRead: false,
+    simulatedSubmit: '',
+    activeSection: ''
   },
 
   onLoad(options = {}) {
-    const role = isSupportedDemoRole(options.role) ? options.role : '';
-    const moduleId = options.module || '';
-    /* 详情类型：notice（通知正文）/ competition（赛事意向），均在同一演示页内渲染 */
-    const detailType = options.detail || '';
-    const detailId = options.id || '';
-    const view = detailType
-      ? 'detail'
-      : moduleId
-      ? 'module'
-      : options.view === 'catalog'
-      ? 'catalog'
-      : 'workbench';
-    const studentIndex = Number(options.student) || 0;
-    const section = options.section || '';
+    this.routeOptions = {
+      role: String(options.role || '').trim(),
+      view: String(options.view || '').trim(),
+      module: String(options.module || '').trim(),
+      detail: String(options.detail || '').trim(),
+      id: String(options.id || '').trim(),
+      studentIndex: parseStudentIndex(options.student)
+    };
+    this.initDemo();
+  },
 
-    this.routeState = { role, moduleId, detailType, detailId, studentIndex, section };
+  onHide() {
+    this.clearUiTimers();
+  },
 
+  onUnload() {
+    this.clearUiTimers();
+  },
+
+  clearUiTimers() {
+    if (this._revealTimer) {
+      if (typeof clearTimeout === 'function') {
+        clearTimeout(this._revealTimer);
+      }
+      this._revealTimer = null;
+    }
+  },
+
+  async initDemo() {
     this.setData({
-      role,
-      roleLabel: roleLabel(role),
-      roleTone: ROLE_TONES[role] || 'brand',
-      isParent: role === 'parent',
-      view,
-      activeSection: section,
       loading: true,
       ready: false,
       error: '',
-      denied: false,
+      student: null,
+      parent: null,
+      catalogGroups: [],
+      module: null,
       detail: null,
-      localRead: false
+      localRead: false,
+      simulatedSubmit: '',
+      activeSection: '',
+      parentTab: 0,
+      expandedPlanId: '',
+      scopeRevealing: false
     });
-
-    this.loadDemo();
-  },
-
-  async loadDemo() {
-    const { role } = this.routeState;
-    if (!role) {
-      this.setData({
-        loading: false,
-        ready: false,
-        denied: true,
-        error: '演示参数不正确：仅支持 role=student 或 role=parent。'
-      });
-      return;
-    }
 
     try {
       const session = await getApp().ensureSession({ force: true });
       const access = checkDemoAccess(session);
       if (!access.ok) {
-        /* 拒绝进入：不构建任何演示数据 */
+        const destination = getSessionDestination(session);
         this.setData({
           loading: false,
           ready: false,
-          denied: true,
           error: access.reason,
-          demoDestination: getSessionDestination(session).url
+          deniedDestination: (destination && destination.url) || '/pages/index/index'
         });
         return;
       }
+
+      const { role } = this.routeOptions;
+      if (!isSupportedDemoRole(role)) {
+        this.setData({
+          loading: false,
+          ready: false,
+          error: '演示参数无效，仅支持预览学生端或家长端界面。',
+          deniedDestination: '/pages/admin/admin'
+        });
+        return;
+      }
+
       this.applyDemoData();
     } catch (error) {
       this.setData({
         loading: false,
         ready: false,
-        error: error.message || '演示数据加载失败。'
+        error: (error && error.message) || '演示预览加载失败，请返回开发者工作台重试。',
+        deniedDestination: '/pages/admin/admin'
       });
     }
   },
 
   applyDemoData() {
-    const { role, moduleId, detailType, studentIndex } = this.routeState;
+    const { role, view, module, detail, id, studentIndex } = this.routeOptions;
     const isParent = role === 'parent';
-    const catalog = isParent ? PARENT_CATALOG : STUDENT_CATALOG;
-    const catalogGroups = groupCatalog(catalog);
+    const label = `${roleLabel(role)} · 演示`;
+    const tone = isParent ? 'accent' : 'brand';
 
-    /* 演示详情（通知正文 / 赛事意向）：同样复用本演示页 */
-    if (detailType) {
-      const detail = this.buildDemoDetail();
+    /* 学生端运动数据报告：已通过开发者守卫校验后，直接跳转真实报告页 ?demo=1（无简化版） */
+    if (!isParent && module && STUDENT_DEMO.isStudentReportModule(module)) {
+      const target = STUDENT_DEMO.STUDENT_REPORT_DEMO_URL;
+      if (typeof wx.redirectTo === 'function') {
+        wx.redirectTo({ url: target });
+      } else {
+        wx.navigateTo({ url: target });
+      }
+      return;
+    }
+
+    /* 详情视图：通知正文 / 家长赛事意向详情（均来自本地演示数据集，禁止回落串台） */
+    if (detail) {
+      const detailData = isParent
+        ? PARENT_DEMO.buildParentDetail(detail, id, studentIndex)
+        : detail === 'notice'
+          ? STUDENT_DEMO.buildStudentNoticeDetail(id)
+          : null;
+      if (!detailData) {
+        this.setData({
+          loading: false,
+          ready: false,
+          error: '未找到对应的演示详情内容，或当前关联状态无权查看。',
+          deniedDestination: `/pages/demo/demo?role=${role}`
+        });
+        return;
+      }
       this.setData({
         loading: false,
         ready: true,
-        error: '',
-        denied: false,
+        role,
         isParent,
-        catalogGroups,
-        module: null,
-        detail,
-        localRead: detail.isRead === true,
-        pageTitle: detail.title,
-        pageMeta: detail.metaLine
+        view: 'detail',
+        pageTitle: detailData.title,
+        pageMeta: detailData.metaLine,
+        roleLabel: label,
+        roleTone: tone,
+        detail: detailData,
+        localRead: Boolean(detailData.initialRead)
       });
       return;
     }
 
-    if (moduleId) {
-      const module = isParent
-        ? buildParentModule(moduleId, studentIndex)
-        : buildStudentModule(moduleId);
+    if (view === 'catalog') {
+      const groups = isParent
+        ? PARENT_DEMO.groupCatalog(PARENT_DEMO.catalog)
+        : STUDENT_DEMO.groupCatalog(STUDENT_DEMO.catalog);
       this.setData({
         loading: false,
         ready: true,
-        error: '',
-        denied: false,
+        role,
         isParent,
-        catalogGroups,
-        module,
-        pageTitle: module.name,
-        pageMeta: module.subtitle || '',
-        simulatedSubmit: ''
+        view: 'catalog',
+        pageTitle: isParent ? '家长端全部功能（演示）' : '学生端全部功能（演示）',
+        pageMeta: '按业务分类浏览演示入口，点击任意条目查看模拟界面',
+        roleLabel: label,
+        roleTone: tone,
+        catalogGroups: groups
       });
       return;
     }
 
-    if (this.data.view === 'catalog') {
+    if (module) {
+      const canonicalParentModule = isParent ? PARENT_DEMO.resolveParentModuleId(module) : '';
+      if (isParent && canonicalParentModule === 'parent-workbench') {
+        const parentData = PARENT_DEMO.buildParentWorkbench(studentIndex);
+        this.setData({
+          loading: false,
+          ready: true,
+          role,
+          isParent: true,
+          view: 'workbench',
+          pageTitle: '家长工作台（演示）',
+          pageMeta: '只读演示视图 · 可切换两名虚构学生查看页面排版',
+          roleLabel: label,
+          roleTone: tone,
+          parent: parentData,
+          parentTab: 0,
+          activeSection: 'overview',
+          expandedPlanId: ''
+        });
+        return;
+      }
+      const moduleData = isParent
+        ? PARENT_DEMO.buildParentModule(module, studentIndex)
+        : STUDENT_DEMO.buildStudentModule(module);
       this.setData({
         loading: false,
         ready: true,
-        error: '',
-        denied: false,
+        role,
         isParent,
-        catalogGroups,
-        module: null,
-        pageTitle: `${roleLabel(role)}全部功能`,
-        pageMeta: `共 ${catalog.length} 项已实现的演示功能`
+        view: 'module',
+        pageTitle: moduleData.title,
+        pageMeta: moduleData.subtitle,
+        roleLabel: label,
+        roleTone: tone,
+        module: moduleData
       });
       return;
     }
 
     if (isParent) {
-      const parent = buildParentWorkbench(studentIndex);
+      const parentData = PARENT_DEMO.buildParentWorkbench(studentIndex);
       this.setData({
         loading: false,
         ready: true,
-        error: '',
-        denied: false,
-        isParent,
-        catalogGroups,
-        module: null,
-        parent,
+        role,
+        isParent: true,
+        view: 'workbench',
         pageTitle: '家长工作台（演示）',
-        pageMeta: `仅可查看 ${parent.students.length} 名虚构学生的训练情况（只读）`
+        pageMeta: '只读演示视图 · 可切换两名虚构学生查看页面排版',
+        roleLabel: label,
+        roleTone: tone,
+        parent: parentData,
+        parentTab: 0,
+        activeSection: parentData.linkActive ? 'overview' : '',
+        expandedPlanId: ''
       });
       return;
     }
 
-    const student = buildStudentWorkbench();
+    const studentData = STUDENT_DEMO.buildStudentWorkbench();
     this.setData({
       loading: false,
       ready: true,
-      error: '',
-      denied: false,
-      isParent,
-      catalogGroups,
-      module: null,
-      student,
+      role,
+      isParent: false,
+      view: 'workbench',
       pageTitle: '学生工作台（演示）',
-      pageMeta: `${student.student.name}（虚构） · ${student.student.primaryEventName} · ${student.student.trainingGroupName}`
+      pageMeta: `${studentData.profile.name} · ${studentData.profile.trainingGroupName}`,
+      roleLabel: label,
+      roleTone: tone,
+      student: studentData,
+      catalogGroups: studentData.catalogGroups
     });
   },
 
-  /*
-   * 构建演示详情（学生端通知正文 / 家长端通知与赛事意向）。
-   * 数据全部来自本地演示层；找不到条目直接报错，不返回空壳内容。
-   */
-  buildDemoDetail() {
-    const { role, detailType, detailId } = this.routeState;
-
-    if (role === 'parent') {
-      if (detailType === 'competition') {
-        const found = getParentCompetition(detailId);
-        return {
-          isNotice: false,
-          typeLabel: '赛事意向',
-          title: found.entry.title,
-          chip: found.entry.chip,
-          tone: 'accent',
-          metaLine: `${found.student.name}（虚构）· ${found.entry.metaText}`,
-          body: found.entry.detailText,
-          isRead: true
-        };
-      }
-      if (detailType !== 'notice') {
-        throw new Error('演示详情类型不支持。');
-      }
-      const found = getParentNotice(detailId);
-      return {
-        isNotice: true,
-        typeLabel: '俱乐部通知',
-        title: found.entry.title,
-        chip: found.entry.chip === '重要' ? '重要通知' : '普通通知',
-        tone: found.entry.chip === '重要' ? 'danger' : '',
-        metaLine: `${found.entry.categoryLabel} · 发布于 ${found.entry.publishedAt} · ${found.student.name}（虚构）`,
-        body: found.entry.detailText,
-        isRead: true
-      };
+  onStudentChange(event) {
+    if (!this.data.isParent) {
+      return;
     }
-
-    if (detailType !== 'notice') {
-      throw new Error('演示详情类型不支持。');
+    const index = parseStudentIndex(event && event.detail && event.detail.value);
+    this.routeOptions.studentIndex = index;
+    const parentData = PARENT_DEMO.buildParentWorkbench(index);
+    this.clearUiTimers();
+    this.setData({
+      parent: parentData,
+      parentTab: 0,
+      expandedPlanId: '',
+      scopeRevealing: true,
+      activeSection: parentData.linkActive ? 'overview' : ''
+    });
+    if (typeof setTimeout === 'function') {
+      this._revealTimer = setTimeout(() => {
+        this._revealTimer = null;
+        this.setData({ scopeRevealing: false });
+      }, 240);
+    } else {
+      this.setData({ scopeRevealing: false });
     }
-    const notice = getStudentNotice(detailId);
-    return {
-      isNotice: true,
-      typeLabel: '俱乐部通知',
-      title: notice.title,
-      chip: notice.isImportant ? '重要通知' : notice.isRead ? '已读' : '未读',
-      tone: notice.isImportant ? 'danger' : notice.isRead ? '' : 'brand',
-      metaLine: `${notice.categoryLabel} · 发布于 ${notice.publishedAt} · ${notice.publisherText}`,
-      body: notice.content,
-      isRead: notice.isRead
-    };
   },
 
-  /* 进入演示子模块（同一演示页 + module 参数，返回上一级可用） */
+  onParentTabSelect(event) {
+    if (!this.data.isParent || !this.data.parent || !this.data.parent.linkActive) {
+      return;
+    }
+    const index = Number(
+      event && event.currentTarget && event.currentTarget.dataset && event.currentTarget.dataset.index
+    );
+    const keys = ['plans', 'performance', 'attendance', 'feedback'];
+    if (Number.isFinite(index) && index !== this.data.parentTab) {
+      this.setData({
+        parentTab: index,
+        activeSection: keys[index] || 'plans'
+      });
+    }
+  },
+
+  togglePlanDetail(event) {
+    const planId =
+      event && event.currentTarget && event.currentTarget.dataset && event.currentTarget.dataset.planId;
+    if (!planId) {
+      return;
+    }
+    this.setData({
+      expandedPlanId: this.data.expandedPlanId === planId ? '' : planId
+    });
+  },
+
+  goSection(event) {
+    const section = event && event.currentTarget && event.currentTarget.dataset.section;
+    if (!section || PARENT_SECTION_KEYS.indexOf(section) === -1) {
+      return;
+    }
+    /* 未生效关联不允许定位到受保护分区，与数据隔离保持一致 */
+    if (!this.data.parent || !this.data.parent.linkActive) {
+      return;
+    }
+    const nextTab = sectionToTabIndex(section);
+    const tabChanged = nextTab !== this.data.parentTab;
+    this.setData({
+      activeSection: section,
+      parentTab: nextTab
+    });
+    const runScroll = () => this.scrollToParentSection(section);
+    if (tabChanged && typeof wx !== 'undefined' && typeof wx.nextTick === 'function') {
+      wx.nextTick(runScroll);
+    } else {
+      runScroll();
+    }
+  },
+
+  scrollToParentSection(section) {
+    const selector = `#sec-${section}`;
+    const fallbackScroll = () => {
+      if (typeof wx.createSelectorQuery !== 'function') {
+        return;
+      }
+      const query = wx.createSelectorQuery();
+      let rectTop = null;
+      let scrollTop = 0;
+      let done = 0;
+      const commit = () => {
+        done += 1;
+        if (done < 2 || rectTop === null) {
+          return;
+        }
+        const targetTop = Math.max(0, Math.round(scrollTop + rectTop - 12));
+        wx.pageScrollTo({ scrollTop: targetTop, duration: 240 });
+      };
+      query.select(selector).boundingClientRect((rect) => {
+        if (rect && typeof rect.top === 'number') {
+          rectTop = rect.top;
+        }
+        commit();
+      }).exec();
+      query.selectViewport().scrollOffset((viewport) => {
+        if (viewport && typeof viewport.scrollTop === 'number') {
+          scrollTop = viewport.scrollTop;
+        }
+        commit();
+      }).exec();
+    };
+
+    if (typeof wx.pageScrollTo === 'function') {
+      wx.pageScrollTo({
+        selector,
+        duration: 240,
+        fail: fallbackScroll
+      });
+    } else {
+      fallbackScroll();
+    }
+  },
+
   goModule(event) {
-    const moduleId = event.currentTarget.dataset.module || event.currentTarget.dataset.id;
+    const moduleId = event && event.currentTarget && event.currentTarget.dataset.module;
     if (!moduleId) {
       return;
     }
-    this.navigateDemo({ module: moduleId });
-  },
-
-  goCatalog() {
-    this.navigateDemo({ view: 'catalog' });
-  },
-
-  goWorkbench() {
-    this.navigateDemo({ view: 'workbench' });
-  },
-
-  navigateDemo(extra = {}) {
-    const { role, studentIndex } = this.routeState;
-    const student = this.data.parent ? this.data.parent.studentIndex : studentIndex;
-    const parts = [`role=${encodeURIComponent(role)}`];
-    if (extra.module) {
-      parts.push(`module=${encodeURIComponent(extra.module)}`);
-    } else if (extra.view === 'catalog') {
-      parts.push('view=catalog');
+    /* 学生端「运动数据报告」直跳真实报告页 ?demo=1，与开发者端入口完全一致 */
+    if (!this.data.isParent && STUDENT_DEMO.isStudentReportModule(moduleId)) {
+      wx.navigateTo({ url: STUDENT_DEMO.STUDENT_REPORT_DEMO_URL });
+      return;
     }
-    if (role === 'parent') {
-      parts.push(`student=${student}`);
+    const query = [`role=${this.data.role}`, `module=${encodeURIComponent(moduleId)}`];
+    if (this.data.isParent && this.data.parent) {
+      query.push(`student=${this.data.parent.studentIndex}`);
     }
-    wx.navigateTo({ url: `/pages/demo/demo?${parts.join('&')}` });
+    wx.navigateTo({ url: `/pages/demo/demo?${query.join('&')}` });
   },
 
-  /*
-   * 打开演示详情（通知正文 / 赛事意向）：仍跳回本演示页，
-   * 因此上一页（通知列表/工作台）的状态会被小程序原生保留。
-   */
   openDetail(event) {
-    const dataset = event.currentTarget.dataset;
-    const detailType = dataset.detail || dataset.detailType;
-    const detailId = dataset.id || dataset.detailId;
+    const dataset = (event && event.currentTarget && event.currentTarget.dataset) || {};
+    const detailType = String(dataset.detail || '').trim();
+    const detailId = String(dataset.id || '').trim();
     if (!detailType || !detailId) {
       return;
     }
-    const { role } = this.routeState;
-    const student = this.data.parent ? this.data.parent.studentIndex : this.routeState.studentIndex;
-    const parts = [
-      `role=${encodeURIComponent(role)}`,
+    const query = [
+      `role=${this.data.role}`,
       `detail=${encodeURIComponent(detailType)}`,
       `id=${encodeURIComponent(detailId)}`
     ];
-    if (role === 'parent') {
-      parts.push(`student=${student}`);
+    if (this.data.isParent && this.data.parent) {
+      query.push(`student=${this.data.parent.studentIndex}`);
     }
-    wx.navigateTo({ url: `/pages/demo/demo?${parts.join('&')}` });
+    wx.navigateTo({ url: `/pages/demo/demo?${query.join('&')}` });
   },
 
-  /* 从详情返回列表：优先走原生返回以保留上一页状态；直接打开详情时退回工作台 */
+  goCatalog() {
+    const query = [`role=${this.data.role}`, 'view=catalog'];
+    if (this.data.isParent && this.data.parent) {
+      query.push(`student=${this.data.parent.studentIndex}`);
+    }
+    wx.navigateTo({ url: `/pages/demo/demo?${query.join('&')}` });
+  },
+
+  goWorkbench() {
+    const query = [`role=${this.data.role}`];
+    if (this.data.isParent) {
+      query.push(`student=${this.routeOptions.studentIndex || 0}`);
+    }
+    wx.navigateTo({ url: `/pages/demo/demo?${query.join('&')}` });
+  },
+
+  /* 详情页返回列表：存在上一页时原生返回以保留列表状态，否则回到当前角色演示工作台 */
   goBackToList() {
     const pages = typeof getCurrentPages === 'function' ? getCurrentPages() : [];
-    if (pages && pages.length > 1) {
+    if (pages && pages.length > 1 && typeof wx.navigateBack === 'function') {
       wx.navigateBack({ delta: 1 });
       return;
     }
-    this.navigateDemo({ view: 'workbench' });
+    this.goWorkbench();
   },
 
-  /* 标记已读：只改本地模拟状态，不写入任何业务数据 */
+  /* 通知演示详情标记已读：仅改变本地演示状态，绝不调用正式已读接口 */
   simulateMarkRead() {
+    if (!this.data.detail || !this.data.detail.isNotice) {
+      return;
+    }
     this.setData({ localRead: true });
   },
 
-  /* 家长端本地切换学生：只切换本地演示数据，不发起任何请求 */
-  onStudentChange(event) {
-    const index = Number(event.detail.value);
-    if (!Number.isFinite(index)) {
-      return;
-    }
-    this.routeState.studentIndex = index;
-    const parent = buildParentWorkbench(index);
-    this.setData({ parent, simulatedSubmit: '' });
-  },
-
-  /* 家长端快捷定位：切换选中态，并真实滚动到对应分区 */
-  goSection(event) {
-    const section = event.currentTarget.dataset.section;
-    if (!section) {
-      return;
-    }
-    /* 关联未生效时快捷入口不会渲染；此处再兜一层，避免被直接调用触发定位 */
-    if (this.data.parent && this.data.parent.linkActive === false) {
-      return;
-    }
-    this.setData({ activeSection: section });
-    this.scrollToSection(section);
-  },
-
-  /*
-   * 页面级定位：优先用 wx.pageScrollTo 的 selector（基础库 2.7.3+）；
-   * 该能力不可用时退回“测量元素偏移 + scrollTop”的兼容路径。
-   * 每次点击都重新执行，因此连续点同一分区或快速切换分区均能生效。
-   */
-  scrollToSection(section) {
-    if (typeof wx === 'undefined' || typeof wx.pageScrollTo !== 'function') {
-      return;
-    }
-    const selector = `#sec-${section}`;
-    wx.pageScrollTo({
-      selector,
-      duration: 300,
-      fail: () => this.scrollToSectionByOffset(selector)
+  /* 仅用于学生演示表单的纯本地交互反馈，不触达任何接口或存储 */
+  simulateSubmit() {
+    this.setData({
+      simulatedSubmit: '已完成本地模拟提交（演示模式不发送网络请求，不写入任何正式数据）。'
     });
   },
 
-  /* 兼容路径：旧基础库不支持 selector 时，按元素相对偏移计算目标 scrollTop */
-  scrollToSectionByOffset(selector) {
-    if (typeof wx.createSelectorQuery !== 'function') {
-      return;
-    }
-    wx.createSelectorQuery()
-      .select(selector)
-      .boundingClientRect((rect) => {
-        if (!rect) {
-          return;
-        }
-        wx.createSelectorQuery()
-          .selectViewport()
-          .scrollOffset((viewport) => {
-            const current = viewport && viewport.scrollTop ? Number(viewport.scrollTop) : 0;
-            const target = current + Number(rect.top || 0) - 12;
-            wx.pageScrollTo({ scrollTop: target > 0 ? target : 0, duration: 300 });
-          })
-          .exec();
-      })
-      .exec();
-  },
-
-  /* 演示中的"模拟提交"：只改变本地状态，绝不调用业务接口 */
-  simulateSubmit() {
-    this.setData({ simulatedSubmit: '本地模拟已完成（未写入任何业务数据）' });
-  },
-
-  retry() {
-    this.loadDemo();
-  },
-
-  goDeniedDestination() {
-    wx.reLaunch({ url: this.data.demoDestination || '/pages/index/index' });
-  },
-
-  /* 退出演示：清理本地演示状态并回到开发者工作台，真实角色不变 */
   goAdmin() {
     clearDemoState();
     wx.reLaunch({ url: '/pages/admin/admin' });
+  },
+
+  goDeniedDestination() {
+    clearDemoState();
+    wx.reLaunch({ url: this.data.deniedDestination || '/pages/index/index' });
   }
 });
-
-function groupCatalog(items) {
-  const groups = [];
-  for (const item of items) {
-    let group = groups.find((entry) => entry.label === item.group);
-    if (!group) {
-      group = { label: item.group, items: [] };
-      groups.push(group);
-    }
-    group.items.push({ ...item });
-  }
-  return groups;
-}

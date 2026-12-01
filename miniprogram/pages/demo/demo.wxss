@@ -1,4 +1,4 @@
-/* 开发者专用演示预览页（V1.6.5 R9 白底+墨黑+主蓝+靛紫 单主题） */
+/* 开发者专用演示预览页（V1.6.5 R9 白底+墨黑+主蓝+靛紫 单主题，复用正式版 jg- 与家长计划明细样式） */
 .demo-banner {
   background: var(--jg-tint, #EEF0FF);
   border: 2rpx solid rgba(124, 92, 255, 0.28);
@@ -29,4 +29,28 @@
   display: flex;
   justify-content: center;
   margin-top: 12rpx;
+}
+
+/* 与正式版 pages/parent/parent.wxss 完全一致的训练计划展开明细样式 */
+.pr-picker { background: #FFFFFF; }
+.plan-block {
+  border-bottom: 2rpx solid var(--jg-line, #E3E8EF);
+}
+.plan-block:last-child { border-bottom: none; }
+.plan-row { border-bottom: none; }
+.plan-toggle {
+  color: var(--jg-primary, #3B5BFF);
+  font-size: 24rpx;
+  font-weight: 700;
+}
+.plan-detail {
+  padding: 14rpx 24rpx 22rpx;
+  background: var(--jg-tray, #F5F7FA);
+  border-top: 2rpx solid var(--jg-line, #E3E8EF);
+}
+.plan-item {
+  border-bottom: none;
+  padding-left: 0;
+  padding-right: 0;
+  background: transparent;
 }

@@ -82,12 +82,13 @@ test('F1-D2d demo 页面组件注册与实际引用一致', () => {
   const config = JSON.parse(read(DEMO_JSON));
   const wxml = read(DEMO_WXML);
   const usingComponents = config.usingComponents;
+  const expected = ['jg-page-head', 'jg-empty', 'jg-flip-card', 'jg-stat-ring', 'jg-roll-num'];
 
-  assert.deepEqual(Object.keys(usingComponents), ['jg-page-head']);
-  assert.equal(usingComponents['jg-page-head'], '/components/jg-page-head/jg-page-head');
-  assert.ok(!Object.prototype.hasOwnProperty.call(usingComponents, 'jg-empty'));
-  assert.ok(!wxml.includes('<jg-empty'));
-  assert.match(wxml, /<jg-page-head/);
+  assert.deepEqual(Object.keys(usingComponents), expected);
+  for (const tag of expected) {
+    assert.equal(usingComponents[tag], `/components/${tag}/${tag}`);
+    assert.ok(wxml.includes(`<${tag}`), `demo.json 注册的组件 <${tag}> 必须在 demo.wxml 中真实引用`);
+  }
 });
 
 test('F1-D2d demo 页面路由与原有交互事件保持不变', () => {

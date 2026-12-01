@@ -101,9 +101,22 @@ test('演示守卫：未知角色参数不被支持', () => {
 
 /* --------------------------------------------------------- 演示数据与隔离 */
 
-test('演示数据：学生端目录每一项都能构建（入口全部可达）', () => {
+test('演示数据：学生端目录每一项都能构建或直跳真实演示页（入口全部可达）', () => {
   assert.ok(STUDENT_DEMO.catalog.length >= 12, '学生端演示模块应覆盖主要业务');
   for (const item of STUDENT_DEMO.catalog) {
+    if (item.id === 'student-report') {
+      assert.equal(
+        item.directUrl,
+        '/pages/student-report/student-report?demo=1',
+        '学生端运动数据报告必须直跳真实报告页 ?demo=1'
+      );
+      assert.throws(
+        () => STUDENT_DEMO.buildStudentModule(item.id),
+        /student-report\?demo=1/,
+        '运动数据报告不保留简化版详情模板'
+      );
+      continue;
+    }
     const module = STUDENT_DEMO.buildStudentModule(item.id);
     assert.equal(module.id, item.id);
     assert.ok(module.subtitle, `${item.id} 应有副标题`);
@@ -783,13 +796,16 @@ test('家长端快捷定位：三个按钮都产生真实页面滚动，而不�
   }
 });
 
-test('家长端快捷定位：滚动选择器与模板锚点一一对应', () => {
+test('家长端快捷定位：滚动选择器与模板 7 个分区锚点一一对应', () => {
   const wxml = read('miniprogram/pages/demo/demo.wxml');
-  const sectionAttrs = wxml.match(/data-section="[a-z]+"/g) || [];
-  assert.equal(sectionAttrs.length, 3, '应只有三个快捷分区按钮');
-
-  for (const section of ['performance', 'attendance', 'events']) {
-    assert.ok(wxml.includes(`data-section="${section}"`), `缺少按钮 data-section=${section}`);
+  const keys = PARENT_DEMO.JUMP_SECTIONS.map((item) => item.key);
+  assert.deepEqual(
+    keys,
+    ['overview', 'plans', 'performance', 'attendance', 'feedback', 'events', 'account'],
+    '家长演示快捷分区应与正式版 7 个分区顺序一致'
+  );
+  assert.ok(wxml.includes('data-section="{{item.key}}"'), '应使用 jumpItems 动态渲染快捷分区按钮');
+  for (const section of keys) {
     assert.ok(wxml.includes(`id="sec-${section}"`), `模板缺少对应锚点 sec-${section}`);
   }
 });

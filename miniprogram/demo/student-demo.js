@@ -1,390 +1,547 @@
 'use strict';
 
 /**
- * 学生端 DEMO 本地虚构数据（不读取 CloudBase，不调用任何业务接口）
+ * 学生端演示数据（开发者专用，100% 本地虚构数据）
  *
- * 只提供"展示用"的模拟数据；所有数值均为虚构，用于 UI 检查与模拟交互。
- * 涉及写入的模块（成绩申报 / 请假申请）在演示页中只改变本地模拟状态。
+ * 严格约束：
+ *   1. 完全离线本地数据，不访问云端数据库、不引入业务接口层、不读写真实业务集合。
+ *   2. 姓名、成绩、日期、场次均为固定虚构示例，与真实学生无关。
+ *   3. CATALOG 的 12 个模块 ID 与 config/feature-catalog.js 的 student 角色严格一一对应。
+ *   4. 「运动数据报告（student-report）」不再保留简化演示模板，统一直跳真实报告页
+ *      /pages/student-report/student-report?demo=1，与开发者端入口完全一致。
+ *   5. 所有瓦片图标均为语义化 SVG 图标 key，与 app.wxss 的 .jg-ic-* 一一对应。
  */
 
-const STUDENT = Object.freeze({
-  name: '林越',
-  tag: '虚构演示学生',
-  primaryEventName: '100米',
-  secondaryEventText: '跳远',
-  trainingGroupName: '短跑组（虚构）',
-  trainingYears: 2,
-  birthDate: '2009-04-12',
-  genderLabel: '男',
-  heightCm: 172.0,
-  weightKg: 59.0,
-  examGoalText: '100米 11.50秒 · 2027 体考',
-  targetValueText: '11.50 秒'
+const DEMO_PERIOD_LABEL = '演示周期';
+const STUDENT_REPORT_DEMO_URL = '/pages/student-report/student-report?demo=1';
+const PLAN_STATUS = Object.freeze({
+  DRAFT: 'draft',
+  PUBLISHED: 'published'
 });
 
-const TODAY_SESSIONS = Object.freeze([
+const STUDENT_PROFILE = Object.freeze({
+  name: '林晨（演示学生）',
+  trainingGroupName: '短跑提高组（演示）',
+  primaryEventName: '100米',
+  goalText: '目标 11.20 秒（演示）'
+});
+
+/* 训练计划数据源：同时包含已发布与未发布草稿，用于验证学生端可见性边界 */
+const TRAINING_PLANS = Object.freeze([
   {
-    sessionId: 'demo_session_1',
-    title: '速度课 · 60米加速跑',
-    locationName: '田径场（虚构）',
-    windowText: '16:00 – 18:00',
-    /* 不声称“签到中”：演示不获取定位，也不受真实签到窗口约束 */
-    phaseLabel: '模拟签到状态',
-    statusLabel: '去签到',
-    canCheckIn: true
+    planId: 'demo_plan_1',
+    title: '短跑速度耐力周计划（演示）',
+    status: 'published',
+    rangeText: '2026-06-08 至 2026-06-14',
+    itemsCount: 4,
+    summary: '加速跑 6×30m · 节奏跑 4×150m · 核心稳定',
+    coach: '示例教练'
   },
   {
-    sessionId: 'demo_session_2',
-    title: '力量课 · 下肢力量',
-    locationName: '力量房（虚构）',
-    windowText: '18:30 – 20:00',
-    phaseLabel: '未开始',
-    statusLabel: '查看详情',
-    canCheckIn: false
+    planId: 'demo_plan_2',
+    title: '起跑反应与途中跑强化（演示）',
+    status: 'published',
+    rangeText: '2026-06-15 至 2026-06-21',
+    itemsCount: 3,
+    summary: '蹲踞式起跑 8×20m · 弯道衔接 3×120m',
+    coach: '示例教练'
+  },
+  {
+    planId: 'demo_plan_draft_1',
+    title: '暑期周期备选草稿（未发布）',
+    status: 'draft',
+    rangeText: '2026-07-01 至 2026-07-07',
+    itemsCount: 5,
+    summary: '教练内部草稿，未发布前不得出现在学生端',
+    coach: '示例教练'
   }
 ]);
 
-const PB = Object.freeze({
-  eventName: '100米',
-  value: '11.70',
-  unit: '秒',
-  achievedAt: '2026-06-11',
-  approvedCount: 7,
-  goalText: '体考目标 11.50 秒',
-  achieved: false
-});
+/* 学生端只允许看到已发布计划（与正式业务规则一致） */
+function getVisiblePlans() {
+  return TRAINING_PLANS.filter((item) => item.status === 'published');
+}
 
-const MONTH_STATS = Object.freeze({
-  attendanceRateText: '92%',
-  attendanceRatePercent: 92,
-  validAttendance: 11,
-  actualExpected: 12,
-  late: 1,
-  absent: 0,
-  pendingVerification: 1
-});
-
-const PROGRESS = Object.freeze([
-  { eventName: '100米', metaText: '12.20 → 11.95 秒 · 06-11', changeText: '-0.25 秒', improved: true },
-  { eventName: '跳远', metaText: '5.10 → 5.35 米 · 06-05', changeText: '+0.25 米', improved: true },
-  { eventName: '800米', metaText: '2分35秒 → 2分28秒 · 05-20', changeText: '-7 秒', improved: true }
-]);
-
-/* 通知演示数据：preview 用于列表，content 为完整正文（供通知详情展示） */
+/* 演示公告数据源：工作台列表、通知模块与详情页共用同一份数据 */
 const NOTICES = Object.freeze([
   {
     id: 'demo_notice_1',
-    title: '本周训练调整',
+    title: '周六测验安排通知（演示）',
     categoryLabel: '训练安排',
-    publishedAt: '2026-06-15 09:20',
-    publisherText: '短跑组教练（虚构）',
-    preview: '周三改至室内力量房，注意带好训练鞋。',
-    content:
-      '因田径场维护，本周三（06-17）原定在田径场进行的速度课调整至室内力量房。' +
-      '集合时间不变（16:00），请提前 10 分钟到场完成热身。' +
-      '请穿训练鞋并自带饮用水；如因伤病无法参加，请提前提交请假申请。',
+    publishedAt: '2026-06-15 18:00',
+    author: '示例教练',
+    scopeText: '短跑提高组（演示）',
     isImportant: true,
-    isRead: false
+    isRead: false,
+    preview: '请提前 20 分钟到田径场热身，并带齐钉鞋与饮水。',
+    content:
+      '本周六上午 08:30 在示例田径场进行 100 米与立定跳远阶段测验。\n' +
+      '1. 请提前 20 分钟到场完成动态热身与起跑器调试。\n' +
+      '2. 测验成绩将由教练现场核对，通过审核后才会计入个人最好成绩与排行榜。\n' +
+      '3. 如因伤病无法参加，请提前在考勤模块提交请假申请。\n' +
+      '（本条为演示通知正文，不代表真实训练安排。）'
   },
   {
     id: 'demo_notice_2',
-    title: '队内测试通知',
-    categoryLabel: '测试安排',
-    publishedAt: '2026-06-12 18:05',
-    publisherText: '俱乐部（虚构）',
-    preview: '月底将进行 100 米与跳远队内测试。',
-    content:
-      '月底将进行 100 米与跳远队内测试，测试成绩经教练审核后计入正式成绩。' +
-      '测试当天请按训练组集合时间到场，服从现场安排；测试前请保持正常作息与饮食。',
+    title: '夏季训练补水提醒（演示）',
+    categoryLabel: '安全提示',
+    publishedAt: '2026-06-12 09:30',
+    author: '俱乐部安全组（演示）',
+    scopeText: '全体训练组（演示）',
     isImportant: false,
-    isRead: true
+    isRead: true,
+    preview: '气温升高，训练间隙请少量多次补水，避免剧烈暴饮。',
+    content:
+      '近期室外训练温度较高，请所有同学随身携带足够饮水或淡盐水。\n' +
+      '1. 每组高强度跑后先慢走放松 3–5 分钟，再小口补充水分。\n' +
+      '2. 如出现头晕、恶心或抽筋前兆，请立即向当场教练报告并停止训练。\n' +
+      '（本条为演示通知正文，不代表真实俱乐部公告。）'
   }
 ]);
 
-/** 取一条演示通知（详情页使用；不存在则报错，不返回空壳数据） */
-function getStudentNotice(noticeId) {
-  const notice = NOTICES.find((item) => item.id === noticeId);
-  if (!notice) {
-    throw new DemoModuleError(`演示通知不存在：${noticeId}`);
-  }
-  return { ...notice };
-}
-
-/*
- * 训练计划演示数据：刻意保留一份“教练草稿”。
- * 正式系统 plan.list_student 使用 statuses:[published]、详情也要求 published，
- * 因此学生端演示一律只展示已发布计划，草稿不得出现在任何学生可见区域。
- */
-const PLAN_STATUS = Object.freeze({
-  DRAFT: 'draft',
-  PUBLISHED: 'published',
-  ARCHIVED: 'archived'
+const WORKBENCH = Object.freeze({
+  profile: STUDENT_PROFILE,
+  todaySessions: [
+    {
+      sessionId: 'demo_sess_1',
+      title: '短跑起跑与加速训练（演示）',
+      locationName: '示例田径场 1 号跑道',
+      windowText: '16:30–18:00',
+      phaseLabel: '模拟签到状态',
+      statusLabel: '演示 GPS 签到',
+      canCheckIn: true
+    },
+    {
+      sessionId: 'demo_sess_2',
+      title: '核心稳定与放松拉伸（演示）',
+      locationName: '示例体能馆 2 号区',
+      windowText: '19:00–19:45',
+      phaseLabel: '模拟未开始',
+      statusLabel: '查看模拟考勤',
+      canCheckIn: false
+    }
+  ],
+  pb: {
+    eventName: '100米',
+    value: '11.48',
+    unit: '秒',
+    achievedAt: '2026-06-14',
+    approvedCount: 6,
+    goalText: '距演示目标 0.28 秒'
+  },
+  monthStats: {
+    periodLabel: DEMO_PERIOD_LABEL,
+    attendanceRateText: '86%',
+    attendanceRatePercent: 86,
+    validAttendance: 12,
+    actualExpected: 14,
+    late: 1,
+    absent: 0,
+    pendingVerification: 1
+  },
+  progress: [
+    {
+      eventName: '100米',
+      metaText: '首条 11.82 秒 → 最新 11.48 秒',
+      changeText: '提升 0.34 秒'
+    },
+    {
+      eventName: '立定跳远',
+      metaText: '首条 2.58 米 → 最新 2.71 米',
+      changeText: '提升 0.13 米'
+    }
+  ],
+  notices: NOTICES
 });
 
-const ALL_PLANS = Object.freeze([
-  { title: '周一 · 速度耐力', meta: '60米 × 6 组，组间 3 分钟', status: PLAN_STATUS.PUBLISHED },
-  { title: '周三 · 下肢力量', meta: '深蹲 4×6、跳箱 4×5', status: PLAN_STATUS.PUBLISHED },
-  { title: '周五 · 技术课', meta: '起跑与加速跑技术', status: PLAN_STATUS.PUBLISHED },
-  { title: '周六 · 补强课', meta: '教练尚未发布（草稿）', status: PLAN_STATUS.DRAFT }
+/* 学生端全部 12 个功能模块：与 config/feature-catalog.js 的 student 角色严格一一对应 */
+const CATALOG = Object.freeze([
+  {
+    id: 'student-plans',
+    group: '训练与计划',
+    name: '训练计划',
+    desc: '查看本人训组已发布的训练安排',
+    tone: 'brand',
+    icon: 'plan'
+  },
+  {
+    id: 'student-attendance',
+    group: '训练与计划',
+    name: '签到与请假',
+    desc: 'GPS 签到、请假申请与历史记录',
+    tone: 'ok',
+    icon: 'checkin'
+  },
+  {
+    id: 'student-feedback',
+    group: '训练与计划',
+    name: '训练反馈',
+    desc: '提交完成情况与主观用力程度',
+    tone: 'plain',
+    icon: 'feedback'
+  },
+  {
+    id: 'performance',
+    group: '成绩与数据',
+    name: '成绩申报',
+    desc: '申报成绩，需教练审核后生效',
+    tone: 'accent',
+    icon: 'submit'
+  },
+  {
+    id: 'student-report',
+    group: '成绩与数据',
+    name: '运动数据报告',
+    desc: '身体指标与正式成绩趋势',
+    tone: 'brand',
+    icon: 'report',
+    directUrl: STUDENT_REPORT_DEMO_URL
+  },
+  {
+    id: 'student-statistics',
+    group: '成绩与数据',
+    name: '训练统计',
+    desc: '个人考勤、成绩与反馈统计',
+    tone: 'ok',
+    icon: 'stats'
+  },
+  {
+    id: 'performance-leaderboard',
+    group: '成绩与数据',
+    name: '成绩排行榜',
+    desc: '仅使用已审核的正式成绩',
+    tone: 'plain',
+    icon: 'rank'
+  },
+  {
+    id: 'attendance-statistics',
+    group: '成绩与数据',
+    name: '考勤统计与排行',
+    desc: '出勤率与最低样本口径',
+    tone: 'brand',
+    icon: 'attendance'
+  },
+  {
+    id: 'student-competitions',
+    group: '赛事与通知',
+    name: '赛事意向',
+    desc: '提交参赛意向并查看教练办理进度',
+    tone: 'accent',
+    icon: 'event'
+  },
+  {
+    id: 'student-notices',
+    group: '赛事与通知',
+    name: '俱乐部通知',
+    desc: '重要通知置顶与已读状态',
+    tone: 'brand',
+    icon: 'notice'
+  },
+  {
+    id: 'profile-edit',
+    group: '个人中心',
+    name: '完善个人档案',
+    desc: '身高体重、主项与体考目标',
+    tone: 'brand',
+    icon: 'profile'
+  },
+  {
+    id: 'link-manage',
+    group: '个人中心',
+    name: '亲子关联',
+    desc: '生成家长关联凭证、确认或解除关联',
+    tone: 'ok',
+    icon: 'parent'
+  }
 ]);
 
-/** 学生可见计划：仅正式发布（与正式系统可见性规则一致） */
-function visibleStudentPlans() {
-  return ALL_PLANS.filter((item) => item.status === PLAN_STATUS.PUBLISHED);
+/* 向后兼容旧短模块别名（历史测试与内部链接使用），统一归口到 feature-catalog 正式 ID */
+const MODULE_ALIASES = Object.freeze({
+  plans: 'student-plans',
+  attendance: 'student-attendance',
+  feedback: 'student-feedback',
+  'performance-submit': 'performance',
+  report: 'student-report',
+  statistics: 'student-statistics',
+  leaderboard: 'performance-leaderboard',
+  competitions: 'student-competitions',
+  notices: 'student-notices',
+  profile: 'profile-edit',
+  link: 'link-manage'
+});
+
+function resolveStudentModuleId(moduleId) {
+  const key = String(moduleId || '').trim();
+  return MODULE_ALIASES[key] || key;
 }
 
-const CATALOG = Object.freeze([
-  { id: 'plans', name: '训练计划', group: '训练与计划', tone: 'brand', icon: '计', desc: '本周安排与训练内容' },
-  { id: 'attendance', name: '签到与请假', group: '训练与计划', tone: 'ok', icon: '勤', desc: '签到记录与请假申请' },
-  { id: 'feedback', name: '训练反馈', group: '训练与计划', tone: 'plain', icon: '馈', desc: '完成情况与主观强度' },
-  { id: 'performance', name: '运动成绩', group: '成绩与数据', tone: 'accent', icon: '绩', desc: '已审核成绩与 PB' },
-  { id: 'performance-submit', name: '成绩申报', group: '成绩与数据', tone: 'accent', icon: '报', desc: '模拟提交，不写入' },
-  { id: 'report', name: '运动报告', group: '成绩与数据', tone: 'brand', icon: '析', desc: 'PB 趋势与阶段变化' },
-  { id: 'statistics', name: '训练统计', group: '成绩与数据', tone: 'ok', icon: '统', desc: '考勤与反馈统计' },
-  { id: 'leaderboard', name: '成绩排行榜', group: '成绩与数据', tone: 'plain', icon: '榜', desc: '正式成绩排名' },
-  { id: 'attendance-statistics', name: '考勤统计与排行', group: '成绩与数据', tone: 'brand', icon: '考', desc: '出勤率与样本口径' },
-  { id: 'competitions', name: '赛事意向', group: '赛事与通知', tone: 'accent', icon: '赛', desc: '参赛报名与进度' },
-  { id: 'notices', name: '俱乐部通知', group: '赛事与通知', tone: 'brand', icon: '通', desc: '重要通知与已读状态' },
-  { id: 'profile', name: '个人档案', group: '个人中心', tone: 'brand', icon: '档', desc: '身体数据与体考目标' },
-  { id: 'link', name: '亲子关联', group: '个人中心', tone: 'ok', icon: '亲', desc: '关联凭证与家长绑定' }
-]);
+function isStudentReportModule(moduleId) {
+  return resolveStudentModuleId(moduleId) === 'student-report';
+}
 
-class DemoModuleError extends Error {}
+/* 每个演示子页面对应的数据（student-report 不保留简化版，由页面直跳真实报告页 ?demo=1） */
+const MODULE_BUILDERS = Object.freeze({
+  'student-plans': () => {
+    const visible = getVisiblePlans();
+    return {
+      subtitle: '仅展示教练已正式发布的虚构训练计划（未发布草稿不可见）',
+      summary: {
+        label: '已发布计划（演示）',
+        value: String(visible.length),
+        unit: '份',
+        meta: '固定示例周期 2026-06-08 至 2026-06-21 · 草稿对学生不可见'
+      },
+      rows: visible.map((plan) => ({
+        t: plan.title,
+        m: `${plan.rangeText} · ${plan.itemsCount} 项训练内容 · ${plan.summary}`,
+        chip: '已发布',
+        tone: 'ok'
+      })),
+      note: '学生端只显示教练已正式发布的计划；草稿或归档前未发布的计划不会出现在学生视图。'
+    };
+  },
 
-function row(t, m, options = {}) {
-  return {
-    t,
-    m,
-    v: options.v || '',
-    chip: options.chip || '',
-    tone: options.tone || '',
-    /* 可选：点击该行打开演示详情（如通知正文） */
-    detailType: options.detail ? options.detail.type : '',
-    detailId: options.detail ? options.detail.id : ''
-  };
+  'student-attendance': () => ({
+    subtitle: '模拟签到窗口、请假申请与历史考勤（不调用定位接口）',
+    summary: {
+      label: `${DEMO_PERIOD_LABEL}出勤率（演示）`,
+      value: '86',
+      unit: '%',
+      meta: '有效出勤 12 / 应签到 14 · 迟到 1 · 请假 1（固定示例数据）'
+    },
+    rows: [
+      { t: '2026-06-15 · 短跑起跑与加速训练', m: '16:30–18:00 · 模拟签到窗口（不代表实时场次）', chip: '模拟签到状态', tone: 'brand' },
+      { t: '2026-06-14 · 周末合练', m: '示例田径场 · 模拟 GPS 距离 35 米', chip: '已签到', tone: 'ok' },
+      { t: '2026-06-11 · 速度耐力课', m: '学校活动请假 · 教练已批准', chip: '已请假', tone: 'plain' },
+      { t: '2026-06-09 · 核心与起跑', m: '距场次开始 12 分钟签到', chip: '迟到', tone: 'warn' }
+    ],
+    note: '演示模式不会调用 wx.getLocation，也不会写入任何真实考勤或请假记录。'
+  }),
+
+  'student-feedback': () => ({
+    subtitle: '查看虚拟训练反馈与教练公开评价',
+    summary: {
+      label: '已提交反馈（演示）',
+      value: '5',
+      unit: '条',
+      meta: '近 5 次平均 RPE 7.2 / 10'
+    },
+    rows: [
+      { t: '2026-06-14 · 全部完成', m: '自评 RPE 7 · 教练公开评语：后程步频保持稳定', chip: '已评阅', tone: 'ok' },
+      { t: '2026-06-12 · 部分完成', m: '自评 RPE 8 · 小腿轻微紧绷，减量完成最后两组', chip: '已关注', tone: 'warn' }
+    ],
+    note: '演示反馈仅用于界面浏览，不写入正式记录。'
+  }),
+
+  performance: () => ({
+    subtitle: '模拟成绩申报与已审核历史记录（仅本地展示，不提交真实数据）',
+    summary: {
+      label: '100米 PB（演示）',
+      value: '11.48',
+      unit: '秒',
+      meta: '2026-06-14 取得 · 仅教练审核通过才计入正式成绩'
+    },
+    form: [
+      { label: '测试项目', value: '100米（示例）' },
+      { label: '申报成绩', value: '11.42 秒（示例）' },
+      { label: '测试日期', value: '2026-06-15' },
+      { label: '补充说明', value: '手计时模拟填报（不会写入正式库）' }
+    ],
+    submitText: '模拟提交申报（仅本地提示）',
+    rows: [
+      { t: '100米 · 11.48 秒', m: '2026-06-14 · 阶段测验 · 教练已审核', chip: '已审核', tone: 'ok' },
+      { t: '立定跳远 · 2.71 米', m: '2026-06-10 · 队内测试 · 教练已审核', chip: '已审核', tone: 'ok' },
+      { t: '100米 · 11.42 秒', m: '2026-06-15 · 学生自报 · 等待教练审核', chip: '待审核', tone: 'warn' }
+    ],
+    note: '待审核与已驳回的成绩不会计入 PB 或排行榜；演示模式不提交任何真实数据。'
+  }),
+
+  'student-statistics': () => ({
+    subtitle: '固定演示周期的考勤、成绩与反馈汇总',
+    summary: {
+      label: `${DEMO_PERIOD_LABEL}出勤率（演示）`,
+      value: '86',
+      unit: '%',
+      meta: '固定示例周期 2026-06 · 有效出勤 12 / 应签到 14 · 迟到 1 · 待核实 1'
+    },
+    rows: [
+      { t: '已审核成绩', m: '100米 4 条 · 立定跳远 2 条', v: '6 条' },
+      { t: '训练反馈平均 RPE', m: '近 5 次训练自评强度均值', v: '7.2' },
+      { t: '未审核成绩说明', m: '待审核或已驳回记录不计入统计与榜单', chip: '口径说明', tone: 'plain' }
+    ],
+    note: '统计口径与正式页面一致，样本不足或未结束场次不计入缺勤。'
+  }),
+
+  'performance-leaderboard': () => ({
+    subtitle: '虚构同学示例榜单（仅使用已审核的正式成绩）',
+    summary: {
+      label: '100米组内示例排名',
+      value: '第 2',
+      unit: '名',
+      meta: '虚构样本 6 人 · 未审核成绩禁止上榜'
+    },
+    rows: [
+      { t: '1. 陈宇（演示）', m: '短跑提高组 · 2026-06-12 已审核', v: '11.35 秒', chip: 'PB', tone: 'brand' },
+      { t: '2. 林晨（演示）', m: '短跑提高组 · 2026-06-14 已审核', v: '11.48 秒', chip: '本人', tone: 'ok' },
+      { t: '3. 周航（演示）', m: '短跑提高组 · 2026-06-10 已审核', v: '11.62 秒' }
+    ],
+    note: '所有姓名与成绩均为本地虚构数据，不来自任何真实排行榜接口。'
+  }),
+
+  'attendance-statistics': () => ({
+    subtitle: '演示周期出勤率分布与最低样本口径说明',
+    summary: {
+      label: '最低样本门槛（演示）',
+      value: '5',
+      unit: '场',
+      meta: '当前虚构应签到 14 场，已达到上榜样本门槛'
+    },
+    rows: [
+      { t: '1. 周航（演示）', m: '有效出勤 13 / 应签到 14', v: '93%' },
+      { t: '2. 林晨（演示）', m: '有效出勤 12 / 应签到 14', v: '86%', chip: '本人', tone: 'ok' },
+      { t: '3. 陈宇（演示）', m: '有效出勤 11 / 应签到 14', v: '79%' }
+    ],
+    note: '未签到不等同于无故缺勤，已批准请假不计入缺勤惩罚。'
+  }),
+
+  'student-competitions': () => ({
+    subtitle: '虚构赛事列表与教练代办进度演示',
+    summary: {
+      label: '已提交意向（演示）',
+      value: '1',
+      unit: '项',
+      meta: '报名意向不等于官方报名成功'
+    },
+    rows: [
+      { t: '2026 市青少年田径测试赛（演示）', m: '意向项目：100米 · 教练处理中', chip: '处理中', tone: 'brand' },
+      { t: '2026 夏季体考模拟赛（演示）', m: '报名窗口开放中 · 仅演示', chip: '可填报', tone: 'plain' }
+    ],
+    note: '正式报名由教练在赛事官方渠道完成并回填进度，系统内部审核通过不等于官方报名成功。'
+  }),
+
+  'student-notices': () => ({
+    subtitle: '重要通知置顶与已读状态演示（点击任一条查看演示正文）',
+    summary: {
+      label: '未读通知（演示）',
+      value: String(NOTICES.filter((item) => !item.isRead).length),
+      unit: '条',
+      meta: '重要通知自动置顶展示'
+    },
+    rows: NOTICES.map((item) => ({
+      t: item.title,
+      m: `${item.publishedAt} · ${item.categoryLabel} · ${item.preview}`,
+      chip: item.isImportant ? '重要' : item.isRead ? '已读' : '未读',
+      tone: item.isImportant ? 'danger' : item.isRead ? 'plain' : 'brand',
+      detailType: 'notice',
+      detailId: item.id
+    })),
+    note: '点击通知可查看本地演示正文，标记已读只改变本地模拟状态，不写入正式通知记录。'
+  }),
+
+  'profile-edit': () => ({
+    subtitle: '虚构个人档案展示（不读取也不修改任何真实资料）',
+    rows: [
+      { t: '姓名', m: '林晨（演示学生）' },
+      { t: '所属训练组', m: '短跑提高组（演示）' },
+      { t: '主项', m: '100米' },
+      { t: '身高 / 体重（最近一次示例）', m: '176.5 cm / 63.2 kg' },
+      { t: '体考目标', m: '100米 11.20 秒（演示）' }
+    ],
+    note: '演示页面仅用于预览信息排版，不提供保存修改。'
+  }),
+
+  'link-manage': () => ({
+    subtitle: '家长关联凭证与授权状态演示（不生成真实一次性凭证）',
+    rows: [
+      { t: '林家长（演示）', m: '关联状态：已生效（只读查看范围）', chip: '已关联', tone: 'ok' },
+      { t: '一次性绑定凭证', m: '演示模式不生成真实凭证，正式流程需学生确认与俱乐部核验' }
+    ],
+    note: '关联管理涉及隐私授权，演示模式下全部按钮均不写入数据库。'
+  })
+});
+
+function groupCatalog(items) {
+  const map = new Map();
+  for (const item of items) {
+    if (!map.has(item.group)) {
+      map.set(item.group, { label: item.group, items: [] });
+    }
+    map.get(item.group).items.push({ ...item });
+  }
+  return Array.from(map.values());
 }
 
 function buildStudentWorkbench() {
+  const visiblePlans = getVisiblePlans();
   return {
-    student: { ...STUDENT },
-    todaySessions: TODAY_SESSIONS.map((item) => ({ ...item })),
-    pb: { ...PB },
-    monthStats: { ...MONTH_STATS },
-    progress: PROGRESS.map((item) => ({ ...item })),
-    notices: NOTICES.map((item) => ({ ...item })),
-    /* 今日/本周训练计划概览：与训练计划列表使用同一份可见性过滤，草稿不会出现 */
+    ...WORKBENCH,
     planOverview: {
-      publishedCount: visibleStudentPlans().length,
-      items: visibleStudentPlans().map((item) => ({ title: item.title, meta: item.meta }))
+      publishedCount: visiblePlans.length,
+      items: visiblePlans.map((plan) => ({
+        title: plan.title,
+        meta: `${plan.rangeText} · ${plan.itemsCount} 项`
+      }))
     },
     catalogGroups: groupCatalog(CATALOG)
   };
 }
 
-function groupCatalog(items) {
-  const groups = [];
-  for (const item of items) {
-    let group = groups.find((entry) => entry.label === item.group);
-    if (!group) {
-      group = { label: item.group, items: [] };
-      groups.push(group);
-    }
-    group.items.push({ ...item });
-  }
-  return groups;
-}
-
 function buildStudentModule(moduleId) {
-  const definition = CATALOG.find((item) => item.id === moduleId);
-  if (!definition) {
-    throw new DemoModuleError(`演示模块不存在：${moduleId}`);
+  const canonicalId = resolveStudentModuleId(moduleId);
+  if (canonicalId === 'student-report') {
+    throw new Error('运动数据报告演示请直接前往 /pages/student-report/student-report?demo=1');
   }
-  const builder = MODULE_BUILDERS[moduleId];
-  if (!builder) {
-    throw new DemoModuleError(`演示模块尚未实现：${moduleId}`);
+  const meta = CATALOG.find((item) => item.id === canonicalId);
+  const builder = MODULE_BUILDERS[canonicalId];
+  if (!meta || !builder) {
+    throw new Error(`学生端演示模块不存在：${moduleId}`);
   }
-  return Object.assign(
-    {
-      id: definition.id,
-      name: definition.name,
-      group: definition.group,
-      icon: definition.icon,
-      tone: definition.tone
-    },
-    builder()
-  );
+  return {
+    id: meta.id,
+    title: meta.name,
+    group: meta.group,
+    ...builder()
+  };
 }
 
-const MODULE_BUILDERS = {
-  plans() {
-    const visible = visibleStudentPlans();
-    return {
-      subtitle: '训练安排（演示周期）',
-      summary: {
-        label: '已发布计划',
-        value: String(visible.length),
-        unit: '份',
-        meta: '短跑组（虚构）'
-      },
-      rows: visible.map((item) => row(item.title, item.meta, { chip: '已发布', tone: 'ok' })),
-      note: '仅展示教练已正式发布的计划；未发布草稿不会出现在学生端。'
-    };
-  },
-  attendance() {
-    return {
-      subtitle: '签到与请假（虚构）',
-      summary: { label: '演示周期有效出勤', value: '11', unit: '/ 12', meta: '出勤率 92%' },
-      rows: [
-        row('06-11 速度课', '16:00 – 18:00 · 田径场（虚构）', { chip: '已签到', tone: 'ok' }),
-        row('06-13 力量课', '18:30 – 20:00 · 力量房（虚构）', { chip: '迟到', tone: 'warn' }),
-        row('06-16 技术课', '已提交请假申请', { chip: '已批准', tone: 'ok' }),
-        row('06-18 速度课', '定位偏差待教练核实', { chip: '待核实', tone: 'warn' })
-      ],
-      note: '演示环境不获取真实定位，也不产生正式考勤记录。'
-    };
-  },
-  feedback() {
-    return {
-      subtitle: '训练反馈（虚构）',
-      rows: [
-        row('06-11 速度课', '全部完成 · RPE 7/10', { chip: '已提交', tone: 'ok' }),
-        row('06-13 力量课', '部分完成 · RPE 8/10', { chip: '已提交', tone: 'ok' }),
-        row('06-16 技术课', '尚未提交反馈', { chip: '待提交', tone: 'warn' })
-      ],
-      note: '提交操作在演示中只改变本地模拟状态。'
-    };
-  },
-  performance() {
-    return {
-      subtitle: '已审核成绩（虚构）',
-      summary: { label: '正式 PB', value: '11.70', unit: '秒', meta: '100米 · 06-11 审核通过' },
-      rows: [
-        row('100米', '2026-06-11 · 教练已审核', { v: '11.70 秒' }),
-        row('跳远', '2026-06-05 · 教练已审核', { v: '5.35 米' }),
-        row('800米', '2026-05-20 · 教练已审核', { v: '2分28秒' })
-      ],
-      note: '仅展示已审核成绩；未审核与已驳回成绩不计入 PB。'
-    };
-  },
-  'performance-submit'() {
-    return {
-      subtitle: '成绩申报（本地模拟，不提交）',
-      form: [
-        { label: '项目', value: '100米' },
-        { label: '成绩', value: '11.65' },
-        { label: '单位', value: '秒' },
-        { label: '取得日期', value: '2026-06-20' }
-      ],
-      submitText: '模拟提交申报',
-      note: '演示环境不会写入成绩记录，也不会进入教练审核队列。'
-    };
-  },
-  report() {
-    return {
-      subtitle: '运动数据报告（虚构）',
-      summary: { label: '100米 阶段变化', value: '-0.25', unit: '秒', meta: '12.20 → 11.95 秒' },
-      rows: [
-        row('身高趋势', '3 月至 6 月共 6 次测量', { v: '172.0 cm' }),
-        row('体重趋势', '3 月至 6 月共 6 次测量', { v: '59.0 kg' }),
-        row('体考目标', '100米 11.50 秒 · 2027', { chip: '未达标', tone: 'warn' })
-      ],
-      note: '演示数据已隔离，与正式运动报告互不影响。'
-    };
-  },
-  statistics() {
-    return {
-      subtitle: '训练统计（虚构）',
-      summary: { label: '演示周期出勤率', value: '92', unit: '%', meta: '应签到 12 次' },
-      rows: [
-        row('有效出勤', '已结束场次口径', { v: '11 次' }),
-        row('迟到', '迟到线之后签到', { v: '1 次' }),
-        row('未签到', '不等于无故缺勤', { v: '0 次' }),
-        row('待核实', '定位异常待教练确认', { v: '1 次' })
-      ],
-      note: '统计口径与正式口径一致，但数值为虚构演示数据。'
-    };
-  },
-  leaderboard() {
-    return {
-      subtitle: '成绩排行榜（虚构）',
-      rows: [
-        row('第 1 名 · 赵X（虚构）', '100米 · 短跑组', { v: '11.42 秒' }),
-        row('第 2 名 · 林越（虚构）', '100米 · 短跑组', { v: '11.70 秒', chip: '本人', tone: 'brand' }),
-        row('第 3 名 · 周X（虚构）', '100米 · 短跑组', { v: '11.88 秒' })
-      ],
-      note: '仅使用已审核的正式成绩；演示名次为虚构。'
-    };
-  },
-  'attendance-statistics'() {
-    return {
-      subtitle: '考勤统计与排行（虚构）',
-      summary: { label: '本人出勤率', value: '92', unit: '%', meta: '样本 12 次' },
-      rows: [
-        row('第 1 名 · 赵X（虚构）', '出勤率', { v: '100%' }),
-        row('第 2 名 · 林越（虚构）', '出勤率', { v: '92%', chip: '本人', tone: 'brand' }),
-        row('第 3 名 · 周X（虚构）', '出勤率', { v: '83%' })
-      ],
-      note: '样本不足的训练组会标记为估算口径。'
-    };
-  },
-  competitions() {
-    return {
-      subtitle: '赛事意向（虚构）',
-      rows: [
-        row('春季田径公开赛（虚构）', '2026-04-18 · 已提交意向', { chip: '教练处理中', tone: 'warn' }),
-        row('市青少年锦标赛（虚构）', '2026-06-02 · 已提交意向', { chip: '教练已代报', tone: 'ok' })
-      ],
-      note: '内部意向不等于官方报名成功，正式报名由教练在赛事官方渠道完成。'
-    };
-  },
-  notices() {
-    return {
-      subtitle: '俱乐部通知（演示周期）',
-      rows: NOTICES.map((item) =>
-        row(item.title, `${item.categoryLabel} · ${item.publishedAt}`, {
-          chip: item.isImportant ? '重要 · 未读' : item.isRead ? '已读' : '未读',
-          tone: item.isImportant ? 'danger' : item.isRead ? '' : 'brand',
-          detail: { type: 'notice', id: item.id }
-        })
-      ),
-      note: '点击任意通知可查看完整正文（演示数据，不影响正式通知）。'
-    };
-  },
-  profile() {
-    return {
-      subtitle: '个人档案（虚构）',
-      rows: [
-        row('姓名', '演示学生（虚构）', { v: '林越' }),
-        row('主项 / 兼项', '100米 / 跳远', { v: '' }),
-        row('出生日期', '2009-04-12', { v: '17 岁' }),
-        row('身高 / 体重', '最新一次测量', { v: '172.0 cm / 59.0 kg' }),
-        row('训练年限', '入队时间', { v: '2 年' }),
-        row('体考目标', '2027 体考', { chip: '11.50 秒', tone: 'brand' })
-      ],
-      note: '演示数据不包含任何真实学生档案信息。'
-    };
-  },
-  link() {
-    return {
-      subtitle: '亲子关联（虚构）',
-      rows: [
-        row('家长 林X（虚构）', '已确认关联（虚构）', { chip: '已生效', tone: 'ok' }),
-        row('家长 苏X（虚构）', '等待学生确认（虚构）', { chip: '待确认', tone: 'warn' })
-      ],
-      note: '演示环境不生成真实关联凭证，也不修改任何授权关系。'
-    };
+function getStudentNotice(noticeId) {
+  return NOTICES.find((entry) => entry.id === noticeId) || null;
+}
+
+/* 按 id 获取单条演示通知详情（不存在时返回 null，不回落到其他通知） */
+function buildStudentNoticeDetail(noticeId) {
+  const item = getStudentNotice(noticeId);
+  if (!item) {
+    return null;
   }
-};
+  return {
+    id: item.id,
+    isNotice: true,
+    typeLabel: '俱乐部通知（演示）',
+    title: item.title,
+    chip: item.isImportant ? '重要通知' : '普通通知',
+    tone: item.isImportant ? 'danger' : 'brand',
+    metaLine: `${item.publishedAt} · ${item.categoryLabel} · ${item.author} · ${item.scopeText}`,
+    body: item.content,
+    initialRead: Boolean(item.isRead)
+  };
+}
 
 module.exports = {
-  ALL_PLANS,
-  NOTICES,
+  ALL_PLANS: TRAINING_PLANS,
+  DEMO_PERIOD_LABEL,
   PLAN_STATUS,
-  STUDENT,
-  buildStudentModule,
-  buildStudentWorkbench,
+  STUDENT_REPORT_DEMO_URL,
+  TRAINING_PLANS,
+  NOTICES,
   catalog: CATALOG,
+  buildStudentModule,
+  buildStudentNoticeDetail,
+  buildStudentWorkbench,
   getStudentNotice,
-  visibleStudentPlans,
-  DemoModuleError
+  getVisiblePlans,
+  groupCatalog,
+  isStudentReportModule,
+  resolveStudentModuleId,
+  visibleStudentPlans: getVisiblePlans
 };

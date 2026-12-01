@@ -23,21 +23,24 @@ const FEATURE_CATALOG = Object.freeze({
             name: '训练计划',
             desc: '查看本人训组已发布的训练安排',
             url: '/pages/student-plans/student-plans',
-            tone: 'brand'
+            tone: 'brand',
+            icon: 'plan'
           },
           {
             id: 'student-attendance',
             name: '签到与请假',
             desc: 'GPS 签到、请假申请与历史记录',
             url: '/pages/student-attendance/student-attendance',
-            tone: 'ok'
+            tone: 'ok',
+            icon: 'checkin'
           },
           {
             id: 'student-feedback',
             name: '训练反馈',
             desc: '提交完成情况与主观用力程度',
             url: '/pages/student-feedback/student-feedback',
-            tone: 'plain'
+            tone: 'plain',
+            icon: 'feedback'
           }
         ]
       },
@@ -50,35 +53,40 @@ const FEATURE_CATALOG = Object.freeze({
             name: '成绩申报',
             desc: '申报成绩，需教练审核后生效',
             url: '/pages/performance/performance',
-            tone: 'accent'
+            tone: 'accent',
+            icon: 'submit'
           },
           {
             id: 'student-report',
             name: '运动数据报告',
             desc: '身体指标与正式成绩趋势',
             url: '/pages/student-report/student-report',
-            tone: 'brand'
+            tone: 'brand',
+            icon: 'report'
           },
           {
             id: 'student-statistics',
             name: '训练统计',
             desc: '个人考勤、成绩与反馈统计',
             url: '/pages/student-statistics/student-statistics',
-            tone: 'ok'
+            tone: 'ok',
+            icon: 'stats'
           },
           {
             id: 'performance-leaderboard',
             name: '成绩排行榜',
             desc: '仅使用已审核的正式成绩',
             url: '/pages/performance-leaderboard/performance-leaderboard',
-            tone: 'plain'
+            tone: 'plain',
+            icon: 'rank'
           },
           {
             id: 'attendance-statistics',
             name: '考勤统计与排行',
             desc: '出勤率与最低样本口径',
             url: '/pages/attendance-statistics/attendance-statistics',
-            tone: 'brand'
+            tone: 'brand',
+            icon: 'attendance'
           }
         ]
       },
@@ -91,14 +99,16 @@ const FEATURE_CATALOG = Object.freeze({
             name: '赛事意向',
             desc: '提交参赛意向并查看教练办理进度',
             url: '/pages/student-competitions/student-competitions',
-            tone: 'accent'
+            tone: 'accent',
+            icon: 'event'
           },
           {
             id: 'student-notices',
             name: '俱乐部通知',
             desc: '重要通知置顶与已读状态',
             url: '/pages/student-notices/student-notices',
-            tone: 'brand'
+            tone: 'brand',
+            icon: 'notice'
           }
         ]
       },
@@ -111,14 +121,16 @@ const FEATURE_CATALOG = Object.freeze({
             name: '完善个人档案',
             desc: '身高体重、主项与体考目标',
             url: '/pages/profile-edit/profile-edit',
-            tone: 'brand'
+            tone: 'brand',
+            icon: 'profile'
           },
           {
             id: 'link-manage',
             name: '亲子关联',
             desc: '生成家长关联凭证、确认或解除关联',
             url: '/pages/link-manage/link-manage',
-            tone: 'ok'
+            tone: 'ok',
+            icon: 'parent'
           }
         ]
       }
@@ -138,14 +150,16 @@ const FEATURE_CATALOG = Object.freeze({
             name: '训练计划',
             desc: '创建、发布、归档与复制计划',
             url: '/pages/coach-plan-list/coach-plan-list',
-            tone: 'brand'
+            tone: 'brand',
+            icon: 'plan'
           },
           {
             id: 'attendance-manage',
             name: '考勤管理',
             desc: '建场次、名单、人工核实与请假审批',
             url: '/pages/attendance-manage/attendance-manage',
-            tone: 'ok'
+            tone: 'ok',
+            icon: 'attendance'
           }
         ]
       },
@@ -158,14 +172,16 @@ const FEATURE_CATALOG = Object.freeze({
             name: '成绩审核',
             desc: '审核通过后才计入正式成绩与 PB',
             url: '/pages/coach-performance-review/coach-performance-review',
-            tone: 'ok'
+            tone: 'ok',
+            icon: 'review'
           },
           {
             id: 'stats-workbench',
             name: '统计与排行',
             desc: '授权训练组统计与 XLSX 导出',
             url: '/pages/stats-workbench/stats-workbench',
-            tone: 'brand'
+            tone: 'brand',
+            icon: 'stats'
           }
         ]
       },
@@ -178,21 +194,24 @@ const FEATURE_CATALOG = Object.freeze({
             name: '赛事管理',
             desc: '发布赛事、办理报名与导出名单',
             url: '/pages/competition-manage/competition-manage',
-            tone: 'accent'
+            tone: 'accent',
+            icon: 'event'
           },
           {
             id: 'notice-manage',
             name: '通知管理',
             desc: '发布与撤回训练组通知',
             url: '/pages/notice-manage/notice-manage',
-            tone: 'brand'
+            tone: 'brand',
+            icon: 'notice'
           },
           {
             id: 'feedback-manage',
             name: '训练反馈管理',
             desc: '查看反馈并补充教练评价',
             url: '/pages/feedback-manage/feedback-manage',
-            tone: 'plain'
+            tone: 'plain',
+            icon: 'feedback'
           }
         ]
       }
@@ -214,49 +233,56 @@ const FEATURE_CATALOG = Object.freeze({
             name: '学生概览',
             desc: '关联学生的 PB、出勤与关键指标（只读）',
             url: '/pages/parent/parent?section=overview',
-            tone: 'accent'
+            tone: 'accent',
+            icon: 'overview'
           },
           {
             id: 'parent-plans',
             name: '训练计划',
             desc: '本月已发布训练安排（只读）',
             url: '/pages/parent/parent?section=plans',
-            tone: 'brand'
+            tone: 'brand',
+            icon: 'plan'
           },
           {
             id: 'parent-performance',
             name: '运动成绩',
             desc: '仅展示教练已审核的正式成绩（只读）',
             url: '/pages/parent/parent?section=performance',
-            tone: 'ok'
+            tone: 'ok',
+            icon: 'result'
           },
           {
             id: 'parent-attendance',
             name: '考勤记录',
             desc: '本月签到状态，不展示精确位置（只读）',
             url: '/pages/parent/parent?section=attendance',
-            tone: 'plain'
+            tone: 'plain',
+            icon: 'attendance'
           },
           {
             id: 'parent-feedback',
             name: '训练反馈',
             desc: '学生完成情况与自评强度（只读）',
             url: '/pages/parent/parent?section=feedback',
-            tone: 'brand'
+            tone: 'brand',
+            icon: 'feedback'
           },
           {
             id: 'parent-events',
             name: '赛事与通知',
             desc: '赛事意向进度与俱乐部通知（只读）',
             url: '/pages/parent/parent?section=events',
-            tone: 'accent'
+            tone: 'accent',
+            icon: 'event'
           },
           {
             id: 'parent-workbench',
             name: '家长工作台',
             desc: '从页面顶部开始查看全部只读分区',
             url: '/pages/parent/parent',
-            tone: 'brand'
+            tone: 'brand',
+            icon: 'workbench'
           }
         ]
       },
@@ -269,14 +295,16 @@ const FEATURE_CATALOG = Object.freeze({
             name: '关联学生管理',
             desc: '使用凭证申请关联、查看状态与解除关联',
             url: '/pages/parent-bind/parent-bind',
-            tone: 'brand'
+            tone: 'brand',
+            icon: 'parent'
           },
           {
             id: 'parent-account',
             name: '个人中心',
             desc: '关联状态与退出当前会话',
             url: '/pages/parent/parent?section=account',
-            tone: 'plain'
+            tone: 'plain',
+            icon: 'account'
           }
         ]
       }
@@ -296,14 +324,16 @@ const FEATURE_CATALOG = Object.freeze({
             name: '注册审核与账号管理',
             desc: '学生/家长注册审核、角色与账号状态',
             url: '/pages/admin/admin',
-            tone: 'ok'
+            tone: 'ok',
+            icon: 'group'
           },
           {
             id: 'link-review',
             name: '家长关联审核',
             desc: '核验学生已确认的家长关联申请',
             url: '/pages/link-review/link-review',
-            tone: 'accent'
+            tone: 'accent',
+            icon: 'parent'
           }
         ]
       },
@@ -316,49 +346,56 @@ const FEATURE_CATALOG = Object.freeze({
             name: '成绩审核（全局）',
             desc: '审核通过后才计入正式成绩与 PB',
             url: '/pages/coach-performance-review/coach-performance-review',
-            tone: 'ok'
+            tone: 'ok',
+            icon: 'review'
           },
           {
             id: 'dev-attendance-manage',
             name: '考勤管理',
             desc: '场次、名单、人工核实与请假审批',
             url: '/pages/attendance-manage/attendance-manage',
-            tone: 'brand'
+            tone: 'brand',
+            icon: 'attendance'
           },
           {
             id: 'dev-stats-workbench',
             name: '统计工作台',
             desc: '全局统计、排行榜与 XLSX 导出',
             url: '/pages/stats-workbench/stats-workbench',
-            tone: 'brand'
+            tone: 'brand',
+            icon: 'stats'
           },
           {
             id: 'dev-plan-list',
             name: '训练计划',
             desc: '全局计划查看与管理',
             url: '/pages/coach-plan-list/coach-plan-list',
-            tone: 'plain'
+            tone: 'plain',
+            icon: 'plan'
           },
           {
             id: 'dev-competition-manage',
             name: '赛事管理',
             desc: '赛事发布、意向办理与名单导出',
             url: '/pages/competition-manage/competition-manage',
-            tone: 'accent'
+            tone: 'accent',
+            icon: 'event'
           },
           {
             id: 'dev-notice-manage',
             name: '通知管理',
             desc: '全体可见通知的发布与撤回',
             url: '/pages/notice-manage/notice-manage',
-            tone: 'brand'
+            tone: 'brand',
+            icon: 'notice'
           },
           {
             id: 'dev-feedback-manage',
             name: '训练反馈管理',
             desc: '查看反馈与补充教练评价',
             url: '/pages/feedback-manage/feedback-manage',
-            tone: 'plain'
+            tone: 'plain',
+            icon: 'feedback'
           }
         ]
       },
@@ -372,6 +409,7 @@ const FEATURE_CATALOG = Object.freeze({
             desc: '提交本人教练实名资料，审核通过后开通教练工作台',
             url: '/pages/coach-register/coach-register',
             tone: 'accent',
+            icon: 'profile',
             hideWhenRole: 'coach'
           },
           {
@@ -380,6 +418,7 @@ const FEATURE_CATALOG = Object.freeze({
             desc: '当前账号已具有教练角色时可切换教练工作台',
             url: '/pages/coach/coach',
             tone: 'brand',
+            icon: 'workbench',
             requiresRole: 'coach'
           }
         ]

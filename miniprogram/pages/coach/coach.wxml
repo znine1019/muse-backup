@@ -280,42 +280,42 @@
       <view class="jg-tiles">
         <view class="jg-tile jg-tile-accent">
           <view class="jg-tile-in" hover-class="jg-row-hover" bindtap="goPlans">
-            <view class="jg-tile-ic">计</view>
+            <view class="jg-tile-ic jg-ic-plan"></view>
             <view class="jg-tile-t">训练计划</view>
             <view class="jg-tile-d">草稿、发布与复制</view>
           </view>
         </view>
         <view class="jg-tile jg-tile-brand">
           <view class="jg-tile-in" hover-class="jg-row-hover" bindtap="goAttendanceManage">
-            <view class="jg-tile-ic">勤</view>
+            <view class="jg-tile-ic jg-ic-attendance"></view>
             <view class="jg-tile-t">考勤管理</view>
             <view class="jg-tile-d">场次与核实审批</view>
           </view>
         </view>
         <view class="jg-tile jg-tile-ok">
           <view class="jg-tile-in" hover-class="jg-row-hover" bindtap="goPerformanceReview">
-            <view class="jg-tile-ic">审</view>
+            <view class="jg-tile-ic jg-ic-review"></view>
             <view class="jg-tile-t">成绩审核</view>
             <view class="jg-tile-d">通过后计入 PB</view>
           </view>
         </view>
         <view class="jg-tile jg-tile-brand">
           <view class="jg-tile-in" hover-class="jg-row-hover" bindtap="goStatsWorkbench">
-            <view class="jg-tile-ic">统</view>
+            <view class="jg-tile-ic jg-ic-stats"></view>
             <view class="jg-tile-t">统计与排行</view>
             <view class="jg-tile-d">组统计与 XLSX</view>
           </view>
         </view>
         <view class="jg-tile jg-tile-plain">
           <view class="jg-tile-in" hover-class="jg-row-hover" bindtap="goFeedbackManage">
-            <view class="jg-tile-ic">评</view>
+            <view class="jg-tile-ic jg-ic-feedback"></view>
             <view class="jg-tile-t">训练反馈管理</view>
             <view class="jg-tile-d">查看并补充评价</view>
           </view>
         </view>
         <view class="jg-tile jg-tile-brand">
           <view class="jg-tile-in" hover-class="jg-row-hover" bindtap="goAllFeatures">
-            <view class="jg-tile-ic">全</view>
+            <view class="jg-tile-ic jg-ic-overview"></view>
             <view class="jg-tile-t">全部功能</view>
             <view class="jg-tile-d">教练端全部能力</view>
           </view>
