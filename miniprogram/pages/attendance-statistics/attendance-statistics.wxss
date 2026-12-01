@@ -1,27 +1,16 @@
-/* 训练考勤统计与排行（V1.6.5 R8 Neo-Brutalist 双栏表） */
-
+/* 训练考勤统计与排行（V1.6.5 R9 靛紫轻盈白底单主题） */
 .rank-badge {
   font-family: 'DIN Alternate', 'SF Mono', Consolas, monospace;
   font-variant-numeric: tabular-nums;
   font-feature-settings: 'tnum';
-  font-size: 24rpx;
-  font-weight: 900;
+  font-size: 26rpx;
+  font-weight: 800;
   line-height: 1.2;
-  color: var(--jg-text-hi, #FFFFFF);
+  color: var(--jg-ink, #0B1220);
 }
-
 .rank-badge-self {
-  color: #000000;
+  color: var(--jg-primary, #3B5BFF);
 }
-
-.jg-page.jg-daylight .rank-badge-self {
-  color: #FFFFFF;
-}
-
 .ranking-self {
-  background: var(--jg-accent-tint, rgba(0, 166, 255, 0.14));
-}
-
-.jg-page.jg-daylight .ranking-self {
-  background: #F4F6F8;
+  background: var(--jg-tint, #EEF0FF);
 }

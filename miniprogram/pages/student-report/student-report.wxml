@@ -29,13 +29,13 @@
     </view>
 
     <!-- 全屏成绩趋势主舞台 -->
-    <view class="jg-chart-stage jg-mb-16">
-      <view class="jg-deck-head">
+    <view class="jg-chart-stage jg-mb-16 jg-stagger jg-stagger-0">
+      <view class="jg-band-head">
         <view class="jg-band-title-wrap">
-          <text class="jg-idx-tag">TREND</text>
+          <text class="jg-band-idx">TREND</text>
           <text class="jg-band-title">{{selectedEvent.name || '正式成绩'}} 曲线</text>
         </view>
-        <text class="jg-band-meta">{{selectedEvent ? (selectedEvent.comparison == 'lower' ? '越低越好' : '越高越好') : '正式数据'}}</text>
+        <text class="jg-delta"><text class="jg-delta-dot"></text>{{selectedEvent ? (selectedEvent.comparison == 'lower' ? '越低越好' : '越高越好') : '正式数据'}}</text>
       </view>
       <trend-chart
         title="成绩变化"
@@ -57,11 +57,15 @@
       <view class="jg-matrix jg-mt-12">
         <view class="jg-mcell">
           <view class="jg-mcell-l">身体记录</view>
-          <view class="jg-mcell-v">{{report.dataQuality.measurementCount}}</view>
+          <view class="jg-mcell-v">
+            <jg-roll-num value="{{report.dataQuality.measurementCount}}" size="sm" tone="ink" />
+          </view>
         </view>
         <view class="jg-mcell">
           <view class="jg-mcell-l">正式审核成绩</view>
-          <view class="jg-mcell-v jg-mcell-v-tech">{{report.dataQuality.approvedPerformanceCount}}</view>
+          <view class="jg-mcell-v jg-mcell-v-tech">
+            <jg-roll-num value="{{report.dataQuality.approvedPerformanceCount}}" size="sm" tone="primary" />
+          </view>
         </view>
       </view>
       <view class="jg-data-meta">{{isDemoMode ? '虚构演示数据，仅供界面预览' : '仅使用实际保存的数据'}}</view>

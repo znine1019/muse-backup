@@ -2,6 +2,7 @@
   "navigationBarTitleText": "统计工作台",
   "usingComponents": {
     "jg-page-head": "/components/jg-page-head/jg-page-head",
-    "jg-empty": "/components/jg-empty/jg-empty"
+    "jg-empty": "/components/jg-empty/jg-empty",
+    "jg-roll-num": "/components/jg-roll-num/jg-roll-num"
   }
 }

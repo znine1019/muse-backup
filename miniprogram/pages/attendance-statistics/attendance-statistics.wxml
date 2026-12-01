@@ -22,13 +22,13 @@
     </view>
 
     <!-- 01 // 出勤概览矩阵 -->
-    <view wx:if="{{summary}}" class="jg-chart-stage jg-mb-16">
-      <view class="jg-deck-head">
+    <view wx:if="{{summary}}" class="jg-chart-stage jg-mb-16 jg-stagger jg-stagger-0">
+      <view class="jg-band-head">
         <view class="jg-band-title-wrap">
-          <text class="jg-idx-tag">01</text>
+          <text class="jg-band-idx">01</text>
           <text class="jg-band-title">出勤概览</text>
         </view>
-        <text class="jg-band-meta">已结束场次口径</text>
+        <text class="jg-delta"><text class="jg-delta-dot"></text>已结束场次口径</text>
       </view>
 
       <view class="jg-matrix">
@@ -42,12 +42,20 @@
         </view>
         <view class="jg-mcell">
           <view class="jg-mcell-l">有效出勤</view>
-          <view class="jg-mcell-v jg-mcell-v-tech">{{summary.validAttendance}}</view>
+          <view class="jg-mcell-v jg-mcell-v-tech">
+            <jg-roll-num value="{{summary.validAttendance}}" size="sm" tone="primary" />
+          </view>
         </view>
         <view class="jg-mcell">
           <view class="jg-mcell-l">出勤率</view>
-          <view class="jg-mcell-v jg-mcell-v-tech">{{summary.attendanceRateText}}</view>
+          <view class="jg-mcell-v jg-mcell-v-tech">
+            <jg-roll-num value="{{summary.attendanceRateText}}" size="sm" tone="primary" />
+          </view>
         </view>
+      </view>
+
+      <view class="jg-prog-bar jg-mb-16">
+        <view class="jg-prog-fill" style="width:{{summary.plannedExpected ? (summary.validAttendance * 100 / summary.plannedExpected) : 0}}%"></view>
       </view>
 
       <view class="jg-matrix">

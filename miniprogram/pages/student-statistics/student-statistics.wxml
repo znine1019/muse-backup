@@ -24,13 +24,13 @@
     </view>
 
     <!-- 全屏图表舞台 + 核心遥测矩阵 -->
-    <view class="jg-chart-stage jg-mb-16">
-      <view class="jg-deck-head">
+    <view class="jg-chart-stage jg-mb-16 jg-stagger jg-stagger-0">
+      <view class="jg-band-head">
         <view class="jg-band-title-wrap">
-          <text class="jg-idx-tag">RPE</text>
+          <text class="jg-band-idx">RPE</text>
           <text class="jg-band-title">训练反馈负荷曲线</text>
         </view>
-        <text class="jg-band-meta jg-mono">均值 {{data.feedback.averageRpe === null ? '暂无' : data.feedback.averageRpe}}</text>
+        <text class="jg-delta"><text class="jg-delta-dot"></text>均值 {{data.feedback.averageRpe === null ? '暂无' : data.feedback.averageRpe}}</text>
       </view>
       <trend-chart
         title="近期RPE变化"
@@ -42,11 +42,15 @@
       <view class="jg-matrix jg-mt-12">
         <view class="jg-mcell">
           <view class="jg-mcell-l">出勤率</view>
-          <view class="jg-mcell-v jg-mcell-v-tech">{{data.attendanceRateText}}</view>
+          <view class="jg-mcell-v jg-mcell-v-tech">
+            <jg-roll-num value="{{data.attendanceRateText}}" size="sm" tone="primary" />
+          </view>
         </view>
         <view class="jg-mcell">
           <view class="jg-mcell-l">有效出勤</view>
-          <view class="jg-mcell-v jg-mcell-v-tech">{{data.attendance.validAttendance}}</view>
+          <view class="jg-mcell-v jg-mcell-v-tech">
+            <jg-roll-num value="{{data.attendance.validAttendance}}" size="sm" tone="primary" />
+          </view>
         </view>
         <view class="jg-mcell">
           <view class="jg-mcell-l">实际应签</view>
@@ -57,7 +61,10 @@
           <view class="jg-mcell-v">{{data.attendance.approvedLeave}}</view>
         </view>
       </view>
-      <view class="jg-btn-row jg-mt-12">
+      <view class="jg-prog-bar jg-mt-12">
+        <view class="jg-prog-fill" style="width:{{data.attendance.actualExpected ? (data.attendance.validAttendance * 100 / data.attendance.actualExpected) : 0}}%"></view>
+      </view>
+      <view class="jg-btn-row jg-mt-16">
         <button class="jg-btn jg-btn-accent jg-btn-sm" bindtap="goReport">运动报告</button>
         <button class="jg-btn jg-btn-secondary jg-btn-sm" bindtap="goPerformanceLeaderboard">成绩排行</button>
         <button class="jg-btn jg-btn-ghost jg-btn-sm" bindtap="goAttendanceStatistics">考勤排行</button>

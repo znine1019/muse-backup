@@ -29,23 +29,27 @@
     </view>
 
     <!-- 01 // 范围概览与考勤遥测舞台 -->
-    <view class="jg-chart-stage jg-mb-16">
-      <view class="jg-deck-head">
+    <view class="jg-chart-stage jg-mb-16 jg-stagger jg-stagger-0">
+      <view class="jg-band-head">
         <view class="jg-band-title-wrap">
-          <text class="jg-idx-tag">01</text>
+          <text class="jg-band-idx">01</text>
           <text class="jg-band-title">范围概览与考勤汇总</text>
         </view>
-        <text class="jg-band-meta jg-mono">{{overview.period.label}}</text>
+        <text class="jg-delta"><text class="jg-delta-dot"></text>{{overview.period.label}}</text>
       </view>
 
       <view class="jg-matrix">
         <view class="jg-mcell">
           <view class="jg-mcell-l">训练组</view>
-          <view class="jg-mcell-v">{{overview.scope.groupCount}}</view>
+          <view class="jg-mcell-v">
+            <jg-roll-num value="{{overview.scope.groupCount}}" size="sm" tone="ink" />
+          </view>
         </view>
         <view class="jg-mcell">
           <view class="jg-mcell-l">学生数</view>
-          <view class="jg-mcell-v">{{overview.scope.studentCount}}</view>
+          <view class="jg-mcell-v">
+            <jg-roll-num value="{{overview.scope.studentCount}}" size="sm" tone="ink" />
+          </view>
         </view>
         <view class="jg-mcell">
           <view class="jg-mcell-l">有效场次</view>
@@ -53,8 +57,14 @@
         </view>
         <view class="jg-mcell">
           <view class="jg-mcell-l">正式成绩</view>
-          <view class="jg-mcell-v jg-mcell-v-tech">{{overview.performance.approvedCount}}</view>
+          <view class="jg-mcell-v jg-mcell-v-tech">
+            <jg-roll-num value="{{overview.performance.approvedCount}}" size="sm" tone="primary" />
+          </view>
         </view>
+      </view>
+
+      <view class="jg-prog-bar jg-mb-16">
+        <view class="jg-prog-fill" style="width:{{overview.attendanceSummary.actualExpected ? (overview.attendanceSummary.validAttendance * 100 / overview.attendanceSummary.actualExpected) : 0}}%"></view>
       </view>
 
       <view class="jg-matrix">

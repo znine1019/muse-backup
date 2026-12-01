@@ -3,6 +3,7 @@
   "usingComponents": {
     "jg-page-head": "/components/jg-page-head/jg-page-head",
     "jg-empty": "/components/jg-empty/jg-empty",
-    "trend-chart": "/components/trend-chart/trend-chart"
+    "trend-chart": "/components/trend-chart/trend-chart",
+    "jg-roll-num": "/components/jg-roll-num/jg-roll-num"
   }
 }

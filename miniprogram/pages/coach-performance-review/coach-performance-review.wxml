@@ -17,10 +17,12 @@
   <block wx:if="{{!loading && !error}}">
     <!-- 00 // 待审核队列遥测带 -->
     <view class="jg-hero-band jg-stagger jg-stagger-0">
-      <view class="jg-hero-k"><text class="jg-dot-live"></text>成绩待审 · 待审核 {{pendingCount}} 条</view>
-      <view class="jg-data-v">
-        <text class="jg-hero-num jg-num-roll">{{pendingCount}}</text>
-        <text class="jg-hero-unit">条待审核</text>
+      <view class="jg-flex-between">
+        <view class="jg-hero-k"><text class="jg-dot-live"></text>成绩待审 · 待审核 {{pendingCount}} 条</view>
+        <text class="jg-delta"><text class="jg-delta-dot"></text>正式排行准入</text>
+      </view>
+      <view class="jg-mt-12">
+        <jg-roll-num value="{{pendingCount}}" unit="条待审核" size="lg" tone="primary" />
       </view>
       <view class="jg-data-meta">通过后成绩计入正式成绩和 PB；驳回记录不会进入排行榜。点击任意行展开审批抽屉。</view>
     </view>

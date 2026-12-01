@@ -1,29 +1,20 @@
-/* 考勤管理（V1.6.5 黑+白+科技蓝） */
+/* 考勤管理（V1.6.5 R9 靛紫轻盈白底单主题） */
 .attendance-detail {
   margin-top: 24rpx;
-  padding-top: 8rpx;
-  border-top: 2rpx solid var(--jg-line, rgba(255, 255, 255, 0.14));
+  padding-top: 14rpx;
+  border-top: 2rpx solid var(--jg-line, #E3E8EF);
 }
-
 .roster-row,
 .leave-row {
   align-items: flex-start;
 }
-
 .roster-actions {
   flex-direction: column;
   align-items: stretch;
 }
-
-.roster-actions .jg-btn + .jg-btn {
-  margin-top: 10rpx;
-}
-
+.roster-actions .jg-btn + .jg-btn { margin-top: 10rpx; }
 .leave-actions {
   flex-direction: column;
   align-items: stretch;
 }
-
-.leave-actions .jg-btn + .jg-btn {
-  margin-top: 10rpx;
-}
+.leave-actions .jg-btn + .jg-btn { margin-top: 10rpx; }

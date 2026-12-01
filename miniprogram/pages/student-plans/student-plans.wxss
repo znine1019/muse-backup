@@ -1,6 +1,6 @@
-/* 学生训练计划（V1.6.5 黑+白+科技蓝） */
+/* 学生训练计划（V1.6.5 R9 靛紫轻盈白底单主题） */
 .plan-detail {
   margin-top: 20rpx;
-  padding-top: 8rpx;
-  border-top: 2rpx solid var(--jg-line, rgba(255, 255, 255, 0.14));
+  padding-top: 12rpx;
+  border-top: 2rpx solid var(--jg-line, #E3E8EF);
 }

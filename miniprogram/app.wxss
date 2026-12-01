@@ -1159,10 +1159,17 @@ page {
   transition: transform var(--jg-dur-press, 100ms) var(--jg-ease);
 }
 .jg-chip-tap:active { transform: scale(0.96); }
-.jg-chip-tap.jg-chip-brand {
+.jg-chip-tap.jg-chip-brand,
+.jg-pill-on,
+.jg-jump-chip-active {
   background: var(--jg-primary, #3B5BFF);
   border-color: var(--jg-primary, #3B5BFF);
   color: #FFFFFF;
+}
+.jg-picker-empty { color: var(--jg-muted, #5A6678); }
+.jg-row-flash {
+  background: var(--jg-tint, #EEF0FF);
+  animation: jg-view-in-kf 360ms var(--jg-ease) forwards;
 }
 
 .jg-jump {

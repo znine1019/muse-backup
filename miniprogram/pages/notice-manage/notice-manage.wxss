@@ -1,18 +1,16 @@
-/* 通知管理（V1.6.5 黑+白+科技蓝） */
+/* 通知管理（V1.6.5 R9 靛紫轻盈白底单主题） */
 .check-list {
   display: flex;
   flex-wrap: wrap;
 }
-
 .check-item {
   display: flex;
   align-items: center;
   min-height: 88rpx;
   margin-right: 28rpx;
   font-size: 25rpx;
-  color: var(--jg-text-mid, #A3ADB8);
+  color: var(--jg-muted, #5A6678);
 }
-
 .notice-content {
   white-space: pre-wrap;
   word-break: break-word;
