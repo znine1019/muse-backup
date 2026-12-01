@@ -20,6 +20,14 @@
 
 - Keep a state file that records the last checked round, the last delivered update, and the current score or status.
 
+- Record each new state in the state file with enough history to compare it against earlier states.
+
+- Compare the current state with the recent history at the start of each round.
+
+- Treat a state that repeats for a third time as a stuck state and bring it to the user for a ruling instead of polling on in silence.
+
+- Do not keep looping on a state that cannot change on its own because the loop only burns rounds and hides the deadlock.
+
 - Read the state file at the start of each round and write it back before the round exits.
 
 - Treat a round that cannot finish its single check as failed and leave the state file unchanged so the next round retries the same check.
@@ -39,6 +47,16 @@
 - Send one update for each new state change and record it as delivered only after the send succeeds.
 
 - Check that the update actually reached its destination before you mark it delivered in the state file.
+
+- Re-read the live source after you write to it and before you report that it changed.
+
+- Never report that a space or board is updated when you have not re-read it after the write.
+
+- When the live source and your record disagree, resubmit the missing change and report the correction plainly.
+
+- Before you send a brief, check the last move or action for an obvious loss it caused, such as a piece left where the other side can take it for free.
+
+- Flag that loss in the brief when you find it instead of reporting the move as routine.
 
 - Send the update once more when the first send did not land and say that it is a re-send.
 

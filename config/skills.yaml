@@ -146,6 +146,8 @@ entries:
     status: available
   groundquote:
     status: available
+  grubhub:
+    status: available
   gumroad_mcp:
     status: available
   gusto:

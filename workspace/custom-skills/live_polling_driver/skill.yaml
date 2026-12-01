@@ -8,18 +8,23 @@ skill_improvement:
   status: active
   evidence_handles:
   - scheduler_job:chess-bo5-driver
-  - 6743ac19-8021-4a81-ba03-ccb3c875298c
-  - message:478f7e01
-  - message:6322fccc
-  - message:98c6fc28
-  - message:assistant-msg-319ab1ac
-  - ~/AGENTS.md
+  - assistant-msg-8553e1c8
+  - assistant-msg-c5eaf27d
+  - assistant-msg-3292fa7a
+  - assistant-msg-d3434594
+  - assistant-msg-877f59cc
+  - assistant-msg-e9a1ad63
+  - assistant-msg-de191048
+  - message:be718357
+  - message:efac9108
+  - assistant-msg-a36ea01e-1e43-b6f5-6601-4dfc15a21a7b
+  - assistant-msg-434fe0fa
   measurement:
     proxy_metric_id: objective_success_rate
-    success_criterion: Scheduled polling driver rounds in the window complete without coalesced cancellation or timeout failures and each update is delivered first time without a manual re-send.
+    success_criterion: In the next long running polling drivers, a repeated or dead state is escalated to the user for a ruling instead of looping on, briefs flag an obvious free capture or loss before sending, and no update is reported as landed without re-reading the live source after the write.
     window_days: 14
   needs_review: false
-  rationale: 'The chess-bo5-driver job dominated the window with 49 failed cron runs: scheduled occurrence coalesced cancellations, 600 second timeouts, and worker reported work is not finished (scheduler_job:chess-bo5-driver, work_id 6743ac19-8021-4a81-ba03-ccb3c875298c). Round briefs repeatedly went unsent and were re-sent by hand, and the desktop client behind the driver was wiped by repeated VM restarts (AGENTS.md recovery notes, 2026-11-28). The user had already corrected the assistant once for building a watcher hook instead of the scheduled task asked for (message:478f7e01, after message:6322fccc and message:98c6fc28). The driver design itself drives the failures: a one minute interval with about ten seconds of internal checks per round invites overlap, coalescing, and timeouts, and nothing verifies a brief landed. No existing skill covers this: skill_search returned only scheduling, messaging, and unrelated skills, connector_search found no WorkBuddy connector, and the three learned skills cover papers, Gongzhonghao issues, and verbatim text. The proposed skill teaches one short check per round, a state file, a liveness gate before polling, and verified delivery, which directly addresses each failure shape. Rejected as out of scope: the memory 102 recurring failures and handoff suppressions propose system prompt and policy changes, the 40 terminal tool failures carry bare tool names with no error detail, and the media generate video failures are service 502 errors with no instruction gap.'
-  review_after: 2026-12-12T04:35:37.958243+00:00
-  reviewed_at: 2026-11-28T04:35:37.958243+00:00
-  run_id: sirun_9fbf98cc045c4ebea3cdfbffbc687e8a
+  rationale: 'The chess BO5 game 4 looped in a dead, repeating position for dozens of moves on 2026-11-28. Repetition was noted four times from 19:27 to 19:43 but never escalated, the user had to stop it at 21:46 and rule black loses on long capture, and the same free rook capture on f2 was missed in three briefs. A brief earlier that day also falsely reported the space updated when it was still at 16 moves. I read the current live_polling_driver SKILL.md and confirmed it covers short rounds, a state file, liveness and verified delivery, but has no repetition or dead-state check, no pre-brief blunder scan, and no re-read of the live source after a write. This update adds all three to the existing sections. Other signals were rejected: the 27 failed cron runs are mostly coalesced chess-driver cancellations already addressed by the short-round design, the 52 tool failures carry bare tool names with no error detail, the 98 memory recurring failures propose system prompt or policy changes out of scope for this loop, and the four learned skills are below the 10-skill consolidation threshold.'
+  review_after: 2026-12-13T03:58:47.833927+00:00
+  reviewed_at: 2026-11-29T03:58:47.833927+00:00
+  run_id: sirun_f773c924cddf4aa497a0575ec41a2637

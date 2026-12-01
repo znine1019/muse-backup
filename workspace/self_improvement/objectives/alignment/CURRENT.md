@@ -1,7 +1,7 @@
 ---
 objective_id: alignment
-run_id: sirun_6ca195ee9e0b4b9386d1c71f8f47027f
-created_at: 2026-11-28T06:03:33.276838333+00:00
+run_id: sirun_11c1074c2f57484ebc8ae5fde469e375
+created_at: 2026-12-01T10:03:12.208680734+00:00
 card_id: alignment_nightly_reflection
 worker_outcome: insufficient
 ---
@@ -14,7 +14,7 @@ is a framework-owned projection only.
 
 ## Run
 
-- Reason: nightly coherence: raw relationship reflection
+- Reason: nightly coherence: light derived alignment pass
 - Request origin: internal.self_improvement
 - Cadence: daily
 - Worker outcome: insufficient

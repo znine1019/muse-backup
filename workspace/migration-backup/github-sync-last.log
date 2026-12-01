@@ -1,6 +1,6 @@
-GitHub 同步：2026-11-28 03:09 UTC+08:00
-暂存：树内文件 1617 个（其中暂存阶段写入 1615 个，另含 SYNC-EXCLUDED.md/README.md），总字节 163189727
-排除：1309 条（见树根 SYNC-EXCLUDED.md）
+GitHub 同步：2026-11-29 00:36 UTC+08:00
+暂存：树内文件 2023 个（其中暂存阶段写入 2021 个，另含 SYNC-EXCLUDED.md/README.md），总字节 172372474
+排除：1361 条（见树根 SYNC-EXCLUDED.md）
 切分：9 个大文件
   - memory/memory.md：38898068 字节，SHA-256 1e510e3b87812bd06a2652ac967d404863bfa0eced24974426414ff714ffda52，20 块
   - memory/bank/reflections.md：4244273 字节，SHA-256 5a7484e2df282a19e933d1c993840cb0b8f711ca58765e567dc9413a2afe604b，3 块
@@ -11,7 +11,11 @@ GitHub 同步：2026-11-28 03:09 UTC+08:00
   - workspace/space-versions/hua-shan-quan-aixun-lian/v4/tree/.space-build-cloudflare/deploy-manifest.json：28671471 字节，SHA-256 bb7e48f45042a2379b42f1d4f9b45a75cb41e53a271bab7b601705f36c1dedba，15 块
   - workspace/space-versions/hua-shan-quan-aixun-lian/v5/tree/.space-build-cloudflare/deploy-manifest.json：9098943 字节，SHA-256 a578d2decc9a7d634905300469978c8ab147cdb695c363216d5d9ce5fb141c82，5 块
   - workspace/ts-spaces/hua-shan-quan-aixun-lian/.space-build-cloudflare/deploy-manifest.json：9098943 字节，SHA-256 a578d2decc9a7d634905300469978c8ab147cdb695c363216d5d9ce5fb141c82，5 块
-比对：已同步状态 1912 条（引导 0 条）；待推送 160 个文件，1 块；本地已删除、不推送删除 432 个路径
-  块 1/1：160 个文件，2094837 字节
-块 1/1 已推送：160 个文件，commit SHA 前16位 7f76e6a5c61a05a4
-完成：共推送 160 个文件，1 块。
+比对：已同步状态 2049 条（引导 0 条）；待推送 504 个文件，3 块；本地已删除、不推送删除 503 个路径
+  块 1/3：256 个文件，3989479 字节
+  块 2/3：150 个文件，3700945 字节
+  块 3/3：98 个文件，2955751 字节
+块 1/3 已推送：256 个文件，commit SHA 前16位 fb0870bd3391c208
+块 2/3 已推送：150 个文件，commit SHA 前16位 688947612d993261
+块 3/3 已推送：98 个文件，commit SHA 前16位 12398df969a4c543
+完成：共推送 504 个文件，3 块。

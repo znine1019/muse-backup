@@ -1,9 +1,9 @@
 ---
 objective_id: skill_improvement
-run_id: sirun_9fbf98cc045c4ebea3cdfbffbc687e8a
-created_at: 2026-11-28T04:38:39.530009322+00:00
+run_id: sirun_a5e6df9d6c5846ac80b934ef3d3f05b3
+created_at: 2026-12-01T03:47:00.864568579+00:00
 card_id: skill_improvement
-worker_outcome: changed
+worker_outcome: insufficient
 ---
 
 # Skill Improvement
@@ -17,5 +17,5 @@ is a framework-owned projection only.
 - Reason: baseline cadence self-improvement run
 - Request origin: internal.self_improvement
 - Cadence: daily
-- Worker outcome: changed
+- Worker outcome: insufficient
 - Subagents spawned: 1

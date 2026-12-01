@@ -17,3 +17,4 @@ It starts empty and is meant to grow slowly. Don't pad it; a short, accurate fil
 - OOM kills are chronic on 2026-11-28 (client main process killed ~12:08, ~20:04, ~21:47; available memory only ~1.6–2.5 GB at launch). Xvfb and /opt survive; kill any orphaned `--prewarm` utility process, relaunch the client the background-exec way, screenshot-verify login/model/Claimed. A completed DS reply survives in the thread; only in-progress thinking is lost (re-send the current brief).
 - Do NOT upgrade to V5.11.6 without the user's instruction (update banner has shown since 2026-11-27).
 - 象棋简报发送（2026-11-28 23:31 轮教训）：xclip 必须先 `export DISPLAY=:99`，再用 stdin 重定向置入（`setsid xclip -selection clipboard -i < 简报文件`），文件路径不能当参数、stdin 不能是 /dev/null，否则剪贴板为空、粘贴无效；置入后用 `xclip -selection clipboard -o | wc -c` 核对字节数再粘贴。发送按钮用普通点击 (1125,728)，按住约 1 秒的点击已有多次提交失败先例。
+- 每日 100 分领取按钮（2026-11-29 领取教训）：按钮实心区为 x 208–275、y 688–711，中心 (241,700)，点偏会连续失败；点中后截图确认变为 Claimed 再汇报。
