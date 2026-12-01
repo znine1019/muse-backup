@@ -1,58 +1,24 @@
-/* 家长工作台（V1.6.5 R8 Neo-Brutalist Deck，严格只读） */
+/* 家长工作台（V1.6.5 R9 Family Care Timeline，严格只读） */
 .jg-page .jg-card-t { word-break: break-all; }
-
+.pr-picker { background: #FFFFFF; }
 .plan-block {
-  border-bottom: 4rpx solid var(--jg-line, rgba(255, 255, 255, 0.24));
+  border-bottom: 2rpx solid var(--jg-line, #E3E8EF);
 }
-
-.plan-block:last-child {
-  border-bottom: none;
-}
-
-.plan-row {
-  border-bottom: none;
-}
-
+.plan-block:last-child { border-bottom: none; }
+.plan-row { border-bottom: none; }
 .plan-toggle {
-  color: var(--jg-accent-hi, #38BDF8);
+  color: var(--jg-primary, #3B5BFF);
   font-size: 24rpx;
-  font-weight: 800;
+  font-weight: 700;
 }
-
 .plan-detail {
-  padding: 12rpx 24rpx 20rpx;
-  background: var(--jg-surface, #111419);
-  border-top: 2rpx solid var(--jg-line, rgba(255, 255, 255, 0.24));
+  padding: 14rpx 24rpx 22rpx;
+  background: var(--jg-tray, #F5F7FA);
+  border-top: 2rpx solid var(--jg-line, #E3E8EF);
 }
-
-.jg-page.jg-daylight .plan-detail {
-  background: #F4F6F8;
-}
-
 .plan-item {
   border-bottom: none;
   padding-left: 0;
   padding-right: 0;
-}
-
-.parent-sec-foot {
-  flex: 0 0 auto;
-  margin: 0;
-  border-top: 4rpx solid var(--jg-line-strong, #FFFFFF);
-  background: var(--jg-void, #000000);
-  padding: 0 24rpx env(safe-area-inset-bottom);
-  box-sizing: border-box;
-}
-
-.parent-foot-row {
-  display: flex;
-  align-items: center;
-  min-height: 84rpx;
-}
-
-.parent-foot-t {
-  flex: 1 1 0;
-  font-size: 26rpx;
-  font-weight: 800;
-  color: var(--jg-text-hi, #FFFFFF);
+  background: transparent;
 }

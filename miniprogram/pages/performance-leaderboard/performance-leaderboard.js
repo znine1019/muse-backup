@@ -54,7 +54,6 @@ Page({
     quarterIndex: Math.floor(new Date().getMonth() / 3),
     leaderboard: null,
     rows: [],
-    uiDaylight: false,
     rankScanning: false,
     filterOpen: false,
     drawerRow: null
@@ -92,10 +91,6 @@ Page({
     } else {
       this.setData({ rankScanning: false });
     }
-  },
-
-  onToggleDaylight() {
-    this.setData({ uiDaylight: !this.data.uiDaylight });
   },
 
   onOpenFilter() {

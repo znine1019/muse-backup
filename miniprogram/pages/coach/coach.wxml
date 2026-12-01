@@ -1,449 +1,389 @@
 <wxs src="../../utils/motion.wxs" module="motion" />
-<view class="jg-page jg-deck-page jg-enter-fwd {{uiDaylight ? 'jg-daylight' : ''}}">
-  <!-- 顶部固定区域：粗野页头 + 4页横向索引轨 -->
-  <view class="jg-deck-top">
-    <jg-page-head
-      title="教练工作台"
-      meta="{{headMeta}}"
-      role-label="训练管理"
-      role-tone="brand"
-      compact="{{true}}"
-      daylight="{{uiDaylight}}"
-      show-daylight-toggle="{{true}}"
-      bind:toggledaylight="onToggleDaylight"
-    />
-    <view wx:if="{{hasData}}" class="jg-deck-status">
-      <text class="jg-refbar-t">{{refreshing ? 'SYNCING // 正在同步…' : lastUpdatedText}}</text>
-      <text wx:if="{{staleNotice}}" class="jg-refbar-warn">{{staleNotice}}</text>
+<view class="jg-page jg-safe-bottom jg-enter-fwd">
+  <jg-page-head
+    title="教练工作台"
+    meta="{{headMeta}}"
+    role-label="训练管理"
+    role-tone="brand"
+  />
+
+  <view wx:if="{{hasData}}" class="jg-flex-between jg-mb-16">
+    <text class="jg-cap">{{refreshing ? '正在同步带队数据…' : lastUpdatedText}}</text>
+    <text wx:if="{{staleNotice}}" class="jg-delta"><text class="jg-delta-dot"></text>{{staleNotice}}</text>
+  </view>
+
+  <view wx:if="{{sessionError}}" class="jg-state-err jg-shake">
+    <view class="jg-state-err-t">身份校验未通过</view>
+    <view class="jg-state-err-m">{{sessionError}}</view>
+  </view>
+
+  <!-- 1. 四联待办快览条（带滚动数字，点击直达对应待办筛选） -->
+  <view class="jg-kpi-row jg-stagger jg-stagger-0">
+    <view class="jg-kpi ch-kpi-tap" hover-class="jg-row-hover" data-filter="leave" bindtap="onQuickJumpTodo">
+      <view class="jg-kpi-l">待批请假</view>
+      <view class="jg-kpi-v jg-kpi-v-ok">
+        <jg-roll-num value="{{todoCounts.leave}}" size="sm" tone="primary" />
+      </view>
     </view>
-    <view wx:if="{{sessionError}}" class="jg-state-err jg-shake">
-      <view class="jg-state-err-t">身份校验未通过</view>
-      <view class="jg-state-err-m">{{sessionError}}</view>
+    <view class="jg-kpi ch-kpi-tap" hover-class="jg-row-hover" data-filter="score" bindtap="onQuickJumpTodo">
+      <view class="jg-kpi-l">待审成绩</view>
+      <view class="jg-kpi-v">
+        <jg-roll-num value="{{todoCounts.score}}" size="sm" tone="ink" />
+      </view>
     </view>
-    <jg-deck-rail
-      items="{{deckTabs}}"
-      current="{{deckIndex}}"
-      daylight="{{uiDaylight}}"
-      bind:select="onDeckTabSelect"
-    />
-    <view class="jg-deck-track">
-      <view class="jg-deck-cursor" style="width:25%;transform:translateX({{deckIndex * 100}}%)"></view>
+    <view class="jg-kpi ch-kpi-tap" hover-class="jg-row-hover" data-filter="feedback" bindtap="onQuickJumpTodo">
+      <view class="jg-kpi-l">关注反馈</view>
+      <view class="jg-kpi-v">
+        <jg-roll-num value="{{todoCounts.feedback}}" size="sm" tone="ink" />
+      </view>
+    </view>
+    <view class="jg-kpi ch-kpi-tap" hover-class="jg-row-hover" data-filter="reg" bindtap="onQuickJumpTodo">
+      <view class="jg-kpi-l">待审注册</view>
+      <view class="jg-kpi-v">
+        <jg-roll-num value="{{registrations.length}}" size="sm" tone="ink" />
+      </view>
     </view>
   </view>
 
-  <!-- 4 页横向 Deck：01 今日 / 02 待办 / 03 计划 / 04 赛事（每页严格两层结构） -->
-  <swiper
-    class="jg-deck-swiper"
-    current="{{deckIndex}}"
-    duration="240"
-    data-count="4"
-    data-current="{{deckIndex}}"
-    bindchange="onDeckChange"
-    bindtransition="{{motion.onDeckTransition}}"
-    bindanimationfinish="{{motion.onDeckFinish}}"
-  >
-    <!-- SLIDE 01 // 今日 -->
-    <swiper-item class="jg-deck-pane">
-      <scroll-view class="jg-deck-scroll" scroll-y="{{true}}">
-        <!-- Layer 1：今日训练与实时到课遥测 -->
-        <view class="jg-deck-layer">
-          <view class="jg-deck-head">
-            <view class="jg-band-title-wrap">
-              <text class="jg-idx-tag">01</text>
-              <text class="jg-band-title">今日训练与考勤</text>
-            </view>
-            <text class="jg-band-meta jg-mono">{{todayDate}}</text>
-          </view>
+  <!-- 2. 焦点考勤实时指挥卡（左信息 + 右 Canvas 环形到课率 + 底部进度生长条） -->
+  <view class="jg-bento-tile jg-mb-20 jg-stagger jg-stagger-1">
+    <view class="jg-flex-between jg-mb-12">
+      <view class="jg-flex-row">
+        <text class="jg-dot-live"></text>
+        <text class="jg-h3">今日焦点场次</text>
+      </view>
+      <text class="jg-mono jg-cap">{{todayDate}}</text>
+    </view>
 
-          <view wx:if="{{todayState.loading && !todayState.ready}}" class="jg-skeleton jg-skel-160"></view>
-          <view wx:elif="{{todayState.error && !todayState.ready}}" class="jg-state-err">
-            <view class="jg-state-err-t">今日考勤加载失败</view>
-            <view class="jg-state-err-m">{{todayState.error}}</view>
-            <view class="jg-retry" bindtap="retryToday">重新加载</view>
+    <view wx:if="{{todayState.loading && !todayState.ready}}" class="jg-skeleton jg-skel-132"></view>
+    <view wx:elif="{{todayState.error && !todayState.ready}}" class="jg-state-err">
+      <view class="jg-state-err-t">今日考勤加载失败</view>
+      <view class="jg-state-err-m">{{todayState.error}}</view>
+      <view class="jg-retry" bindtap="retryToday">重新加载</view>
+    </view>
+    <jg-empty
+      wx:elif="{{todaySessions.length === 0}}"
+      title="今天没有考勤场次"
+      message="在考勤管理中创建场次后，可在这里查看实时到课进度。"
+      action-text="去考勤管理"
+      bind:action="goAttendanceManage"
+    />
+    <block wx:else>
+      <view class="jg-flex-between">
+        <view class="jg-flex-1">
+          <view class="jg-h2">{{todaySessions[0].title}}</view>
+          <view class="jg-sub jg-mt-8">{{todaySessions[0].trainingGroupName || '全组'}} · {{todaySessions[0].locationName || '未填写场地'}} · {{todaySessions[0].radiusMeters}}m</view>
+          <view class="jg-chips jg-mt-12">
+            <text class="jg-chip jg-chip-brand jg-mono">{{todaySessions[0].checkInOpenTime}}–{{todaySessions[0].checkInCloseTime}}</text>
+            <text class="jg-chip jg-chip-ok">{{todaySessions[0].phaseLabel}}</text>
           </view>
-          <jg-empty
-            wx:elif="{{todaySessions.length === 0}}"
-            title="今天没有考勤场次"
-            message="在考勤管理中创建场次后，可在这里查看签到进度与名单。"
-            action-text="去考勤管理"
-            bind:action="goAttendanceManage"
+        </view>
+        <view wx:if="{{rosterSummary}}" class="jg-ml-16">
+          <jg-stat-ring
+            percent="{{rosterSummary.ratePercent}}"
+            value-text="{{rosterSummary.rateText}}"
+            label="到课率"
+            empty="{{rosterSummary.expected === 0}}"
           />
-          <view wx:else class="jg-timeline">
-            <view wx:for="{{todaySessions}}" wx:key="sessionId" class="jg-tl-item {{item.isOpen ? 'jg-tl-item-now' : ''}}">
-              <view class="jg-tl-dot"></view>
-              <view class="jg-card">
-                <view class="jg-card-h">
-                  <view class="jg-flex-row jg-flex-1">
-                    <text wx:if="{{item.isOpen}}" class="jg-dot-live"></text>
-                    <text class="jg-card-t">{{item.title}}</text>
-                  </view>
-                  <text class="jg-chip {{item.isOpen ? 'jg-chip-ok' : 'jg-chip-brand'}}">{{item.phaseLabel}}</text>
-                </view>
-                <view class="jg-flex-between">
-                  <view class="jg-flex-1">
-                    <view class="jg-kv-grid">
-                      <view class="jg-kv">
-                        <view class="jg-kv-l">训练组</view>
-                        <view class="jg-kv-v">{{item.trainingGroupName || '未标注'}}</view>
-                      </view>
-                      <view class="jg-kv">
-                        <view class="jg-kv-l">地点与半径</view>
-                        <view class="jg-kv-v">{{item.locationName || '未填写'}} · {{item.radiusMeters}}m</view>
-                      </view>
-                      <view class="jg-kv">
-                        <view class="jg-kv-l">签到窗口</view>
-                        <view class="jg-kv-v jg-mono">{{item.checkInOpenTime}}–{{item.checkInCloseTime}}</view>
-                      </view>
-                      <view class="jg-kv">
-                        <view class="jg-kv-l">迟到界线</view>
-                        <view class="jg-kv-v jg-mono">{{item.lateAfterTime}}</view>
-                      </view>
-                    </view>
-                  </view>
-                  <view wx:if="{{item.isFocus && rosterSummary}}" class="jg-ml-16">
-                    <jg-stat-ring
-                      percent="{{rosterSummary.ratePercent}}"
-                      value-text="{{rosterSummary.rateText}}"
-                      label="到课率"
-                      empty="{{rosterSummary.expected === 0}}"
-                      daylight="{{uiDaylight}}"
-                    />
-                  </view>
-                </view>
-
-                <block wx:if="{{item.isFocus}}">
-                  <view wx:if="{{rosterSummary}}" class="jg-matrix">
-                    <view class="jg-mcell">
-                      <view class="jg-mcell-l">应到</view>
-                      <view class="jg-mcell-v jg-num-roll">{{rosterSummary.expected}}</view>
-                    </view>
-                    <view class="jg-mcell">
-                      <view class="jg-mcell-l">已签到</view>
-                      <view class="jg-mcell-v jg-mcell-v-tech jg-num-roll">{{rosterSummary.checkedIn}}</view>
-                    </view>
-                    <view class="jg-mcell">
-                      <view class="jg-mcell-l">迟到</view>
-                      <view class="jg-mcell-v">{{rosterSummary.late}}</view>
-                    </view>
-                    <view class="jg-mcell">
-                      <view class="jg-mcell-l">待签</view>
-                      <view class="jg-mcell-v">{{rosterSummary.pending}}</view>
-                    </view>
-                  </view>
-                  <view wx:elif="{{rosterState.loading}}" class="jg-skeleton jg-mt-12 jg-skel-112"></view>
-                  <view wx:elif="{{rosterState.error}}" class="jg-note jg-note-warn jg-mt-12">
-                    <view>
-                      <view class="jg-note-t">考勤统计加载失败</view>
-                      <view class="jg-note-m">{{rosterState.error}}</view>
-                    </view>
-                  </view>
-                  <view wx:if="{{rosterSummary}}" class="jg-body-s jg-mt-8">
-                    已批准请假 {{rosterSummary.leaveApproved}} · 待核实异常 {{rosterSummary.pendingVerification}}
-                  </view>
-                </block>
-
-                <button class="jg-btn jg-btn-accent jg-btn-block jg-mt-12" data-session-id="{{item.sessionId}}" bindtap="goSessionRoster">
-                  进入考勤名单与核实 →
-                </button>
-              </view>
-            </view>
-          </view>
         </view>
+      </view>
 
-        <!-- Layer 2：待办态势快览 -->
-        <view class="jg-deck-layer">
-          <view class="jg-deck-head">
-            <view class="jg-band-title-wrap">
-              <text class="jg-idx-tag">Q</text>
-              <text class="jg-band-title">待办快览</text>
-            </view>
-            <text class="jg-band-meta jg-mono">左滑进入待办页</text>
-          </view>
-          <view class="jg-matrix">
-            <view class="jg-mcell">
-              <view class="jg-mcell-l">待批请假</view>
-              <view class="jg-mcell-v jg-mcell-v-tech">{{todoCounts.leave}}</view>
-            </view>
-            <view class="jg-mcell">
-              <view class="jg-mcell-l">待审成绩</view>
-              <view class="jg-mcell-v">{{todoCounts.score}}</view>
-            </view>
-            <view class="jg-mcell">
-              <view class="jg-mcell-l">关注反馈</view>
-              <view class="jg-mcell-v">{{todoCounts.feedback}}</view>
-            </view>
-            <view class="jg-mcell">
-              <view class="jg-mcell-l">待审注册</view>
-              <view class="jg-mcell-v">{{registrations.length}}</view>
-            </view>
-          </view>
+      <block wx:if="{{rosterSummary}}">
+        <view class="jg-prog-bar jg-mt-16">
+          <view class="jg-prog-fill" style="width:{{rosterSummary.ratePercent}}%"></view>
         </view>
-      </scroll-view>
-    </swiper-item>
+        <view class="jg-flex-between jg-mt-12">
+          <text class="jg-cap jg-mono">应到 {{rosterSummary.expected}} · 已签 {{rosterSummary.checkedIn}} · 迟到 {{rosterSummary.late}} · 待签 {{rosterSummary.pending}}</text>
+          <text class="jg-cap">请假 {{rosterSummary.leaveApproved}}</text>
+        </view>
+      </block>
+      <view wx:elif="{{rosterState.loading}}" class="jg-skeleton jg-mt-12 jg-skel-96"></view>
+      <view wx:elif="{{rosterState.error}}" class="jg-note jg-mt-12">
+        <view class="jg-note-t">考勤统计加载失败</view>
+        <view class="jg-note-m">{{rosterState.error}}</view>
+      </view>
 
-    <!-- SLIDE 02 // 待办（双栏连续粗野表格 + 底部审批抽屉 + WXS左滑） -->
-    <swiper-item class="jg-deck-pane">
-      <scroll-view class="jg-deck-scroll" scroll-y="{{true}}">
-        <!-- Layer 1：待办审批双栏表 -->
-        <view class="jg-deck-layer">
-          <view class="jg-deck-head">
-            <view class="jg-band-title-wrap">
-              <text class="jg-idx-tag">02</text>
-              <text class="jg-band-title">待办审批队列</text>
-            </view>
-            <text class="jg-band-meta jg-mono">共 {{todoTotal}} 项</text>
-          </view>
+      <button
+        class="jg-btn jg-btn-accent jg-btn-block jg-mt-16"
+        data-session-id="{{todaySessions[0].sessionId}}"
+        bindtouchstart="{{motion.onPressStart}}"
+        bindtouchend="{{motion.onPressEnd}}"
+        bindtouchcancel="{{motion.onPressEnd}}"
+        bindtap="goSessionRoster"
+      >进入考勤名单与核实 →</button>
+    </block>
+  </view>
 
-          <view wx:if="{{todoState.loading && !todoState.ready}}" class="jg-list">
-            <view class="jg-skeleton jg-skeleton-row"></view>
-            <view class="jg-skeleton jg-skeleton-row"></view>
-          </view>
-          <view wx:elif="{{todoState.error && !todoState.ready}}" class="jg-state-err">
-            <view class="jg-state-err-t">待办加载失败</view>
-            <view class="jg-state-err-m">{{todoState.error}}</view>
-            <view class="jg-retry" bindtap="retryTodos">重新加载</view>
-          </view>
-          <block wx:else>
-            <view class="jg-pill-bar">
-              <block wx:for="{{todoFilterChips}}" wx:key="value">
-                <text
-                  class="jg-pill jg-chip-tap {{item.value === todoFilter ? 'jg-pill-on' : ''}}"
-                  data-value="{{item.value}}"
-                  bindtap="onTodoFilterTap"
-                >{{item.text}}</text>
-              </block>
-            </view>
+  <!-- 3. 教练胶囊分段导航：待办审批 / 今日场次 / 管理与赛事 -->
+  <view class="jg-seg-bar">
+    <view class="jg-seg-pill {{activeTab === 0 ? 'jg-seg-pill-on' : ''}}" data-index="0" bindtap="onTabSelect">
+      <text>待办审批</text>
+      <text wx:if="{{todoTotal > 0}}" class="jg-seg-badge">{{todoTotal}}</text>
+    </view>
+    <view class="jg-seg-pill {{activeTab === 1 ? 'jg-seg-pill-on' : ''}}" data-index="1" bindtap="onTabSelect">今日场次</view>
+    <view class="jg-seg-pill {{activeTab === 2 ? 'jg-seg-pill-on' : ''}}" data-index="2" bindtap="onTabSelect">管理与赛事</view>
+  </view>
 
-            <jg-empty
-              wx:if="{{todoVisible.length === 0}}"
-              title="当前没有这类待办"
-              message="新的请假、成绩申报或需关注反馈会出现在这里。"
-            />
-            <view wx:else class="jg-tbl">
-              <view wx:for="{{todoVisible}}" wx:key="key" class="jg-swipe-box">
-                <view class="jg-swipe-acts">
-                  <view class="jg-swipe-act" data-url="{{item.url}}" bindtap="onTodoTap">{{item.actionLabel}}</view>
-                </view>
-                <view
-                  class="jg-swipe-fg jg-tbl-row"
-                  data-key="{{item.key}}"
-                  bindtap="onOpenTodoDrawer"
-                  bindtouchstart="{{motion.onSwipeStart}}"
-                  bindtouchmove="{{motion.onSwipeMove}}"
-                  bindtouchend="{{motion.onSwipeEnd}}"
-                >
-                  <view class="jg-tbl-gutter {{item.priority === 'p1' ? 'jg-tbl-gutter-tech' : ''}}">
-                    <text class="jg-tbl-gutter-sub">{{item.typeLabel}}</text>
-                  </view>
-                  <view class="jg-tbl-body">
-                    <view class="jg-tbl-t">{{item.title}}</view>
-                    <view class="jg-tbl-m">{{item.detail}}</view>
-                  </view>
-                  <view class="jg-tbl-end">
-                    <button class="jg-btn jg-btn-sm" data-url="{{item.url}}" catchtap="onTodoTap">{{item.actionLabel}}</button>
-                  </view>
-                </view>
-              </view>
-            </view>
-            <view wx:if="{{todoTotal > 6}}" class="jg-note">
-              <view>
-                <view class="jg-note-t">仅显示前 6 条</view>
-                <view class="jg-note-m">点击行可展开抽屉查看详情，或进入对应业务页处理全部待办。</view>
-              </view>
-            </view>
+  <!-- TAB 0：待办审批分诊队列（左滑快捷处理 + 底部审批抽屉） + 待审核学生注册 -->
+  <view wx:if="{{activeTab === 0}}" class="jg-view-in">
+    <view class="jg-band">
+      <view class="jg-band-head">
+        <view class="jg-band-title-wrap">
+          <text class="jg-band-idx">Q</text>
+          <text class="jg-band-title">待办审批队列</text>
+        </view>
+        <text class="jg-band-meta jg-mono">共 {{todoTotal}} 项</text>
+      </view>
+
+      <view wx:if="{{todoState.loading && !todoState.ready}}" class="jg-skeleton jg-skeleton-row"></view>
+      <view wx:elif="{{todoState.error && !todoState.ready}}" class="jg-state-err">
+        <view class="jg-state-err-t">待办加载失败</view>
+        <view class="jg-state-err-m">{{todoState.error}}</view>
+        <view class="jg-retry" bindtap="retryTodos">重新加载</view>
+      </view>
+      <block wx:else>
+        <view class="jg-pill-bar jg-mb-16">
+          <block wx:for="{{todoFilterChips}}" wx:key="value">
+            <text
+              class="jg-chip-tap {{item.value === todoFilter ? 'jg-chip-brand' : ''}}"
+              data-value="{{item.value}}"
+              bindtap="onTodoFilterTap"
+            >{{item.text}}</text>
           </block>
         </view>
 
-        <!-- Layer 2：待审核学生注册双栏表（点击行展开底部审批抽屉） -->
-        <view class="jg-deck-layer">
-          <view class="jg-deck-head">
-            <view class="jg-band-title-wrap">
-              <text class="jg-idx-tag">REG</text>
-              <text class="jg-band-title">待审核注册</text>
+        <jg-empty
+          wx:if="{{todoVisible.length === 0}}"
+          title="当前没有这类待办"
+          message="新的请假、成绩申报或需关注反馈会出现在这里。"
+        />
+        <view wx:else>
+          <view wx:for="{{todoVisible}}" wx:key="key" class="jg-swipe-box jg-stagger" style="animation-delay:{{index < 6 ? index * 55 : 300}}ms">
+            <view class="jg-swipe-acts">
+              <view class="jg-swipe-act" data-url="{{item.url}}" bindtap="onTodoTap">{{item.actionLabel}}</view>
             </view>
-            <text class="jg-band-meta jg-mono">{{registrations.length}} 人</text>
-          </view>
-
-          <view wx:if="{{registrationState.loading && !registrationState.ready}}" class="jg-skeleton jg-skeleton-row"></view>
-          <view wx:elif="{{registrationState.error && !registrationState.ready}}" class="jg-state-err">
-            <view class="jg-state-err-t">注册审核列表加载失败</view>
-            <view class="jg-state-err-m">{{registrationState.error}}</view>
-            <view class="jg-retry" bindtap="retryRegistrations">重新加载</view>
-          </view>
-          <jg-empty
-            wx:elif="{{registrations.length === 0}}"
-            title="没有待审核的学生注册"
-            message="学生提交注册资料后会出现在这里，由负责训练组的教练审核。"
-          />
-          <view wx:else class="jg-tbl">
             <view
-              wx:for="{{registrations}}"
-              wx:key="userId"
-              class="jg-tbl-row {{flashKey === item.userId ? 'jg-row-flash' : ''}}"
-              data-user-id="{{item.userId}}"
-              bindtap="onOpenRegDrawer"
+              class="jg-swipe-fg jg-flex-between"
+              data-key="{{item.key}}"
+              bindtap="onOpenTodoDrawer"
+              bindtouchstart="{{motion.onSwipeStart}}"
+              bindtouchmove="{{motion.onSwipeMove}}"
+              bindtouchend="{{motion.onSwipeEnd}}"
             >
-              <view class="jg-tbl-gutter">注册</view>
-              <view class="jg-tbl-body">
-                <view class="jg-tbl-t">{{item.name}}</view>
-                <view class="jg-tbl-m">申请训练组：{{item.requestedTrainingGroupName || '未填写'}}</view>
-                <view class="jg-tbl-m">主项：{{item.primaryTrainingProject || '未填写'}} · 出生：{{item.birthDate || '未填写'}}</view>
+              <view class="jg-flex-1">
+                <view class="jg-flex-row">
+                  <text class="jg-chip {{item.priority === 'p1' ? 'jg-chip-brand' : 'jg-chip-ok'}}">{{item.typeLabel}}</text>
+                  <text class="jg-row-t jg-truncate">{{item.title}}</text>
+                </view>
+                <view class="jg-row-m jg-todo-m">{{item.detail}}</view>
               </view>
-              <view class="jg-tbl-end">
-                <button class="jg-btn jg-btn-sm" data-user-id="{{item.userId}}" data-decision="approve" loading="{{reviewingUserId === item.userId}}" catchtap="review">通过</button>
+              <view class="jg-queue-act">
+                <button class="jg-btn jg-btn-secondary jg-btn-sm" data-url="{{item.url}}" catchtap="onTodoTap">{{item.actionLabel}}</button>
               </view>
             </view>
           </view>
         </view>
-      </scroll-view>
-    </swiper-item>
 
-    <!-- SLIDE 03 // 计划与业务管理 -->
-    <swiper-item class="jg-deck-pane">
-      <scroll-view class="jg-deck-scroll" scroll-y="{{true}}">
-        <!-- Layer 1：训练管理双栏表 -->
-        <view class="jg-deck-layer">
-          <view class="jg-deck-head">
-            <view class="jg-band-title-wrap">
-              <text class="jg-idx-tag">03</text>
-              <text class="jg-band-title">训练计划 · 常用管理入口</text>
-            </view>
-            <text class="jg-band-meta">按频率排序</text>
+        <view wx:if="{{todoTotal > 6}}" class="jg-note jg-mt-12">
+          <view class="jg-note-t">仅显示前 6 条</view>
+          <view class="jg-note-m">点击行可展开底部抽屉查看详情，或进入对应业务页处理全部待办。</view>
+        </view>
+      </block>
+    </view>
+
+    <!-- 待审核学生注册 -->
+    <view class="jg-band">
+      <view class="jg-band-head">
+        <view class="jg-band-title-wrap">
+          <text class="jg-band-idx">REG</text>
+          <text class="jg-band-title">待审核学生注册</text>
+        </view>
+        <text class="jg-band-meta jg-mono">{{registrations.length}} 人</text>
+      </view>
+
+      <view wx:if="{{registrationState.loading && !registrationState.ready}}" class="jg-skeleton jg-skeleton-row"></view>
+      <view wx:elif="{{registrationState.error && !registrationState.ready}}" class="jg-state-err">
+        <view class="jg-state-err-t">注册审核列表加载失败</view>
+        <view class="jg-state-err-m">{{registrationState.error}}</view>
+        <view class="jg-retry" bindtap="retryRegistrations">重新加载</view>
+      </view>
+      <jg-empty
+        wx:elif="{{registrations.length === 0}}"
+        title="没有待审核的学生注册"
+        message="学生提交注册资料后会出现在这里，由负责训练组的教练审核。"
+      />
+      <view wx:else class="jg-tbl">
+        <view
+          wx:for="{{registrations}}"
+          wx:key="userId"
+          class="jg-tbl-row"
+          hover-class="jg-tbl-row-hover"
+          data-user-id="{{item.userId}}"
+          bindtap="onOpenRegDrawer"
+        >
+          <view class="jg-tbl-gutter">
+            <text class="jg-tbl-gutter-sub">注册</text>
           </view>
-          <view class="jg-tbl">
-            <view class="jg-tbl-row" hover-class="jg-tbl-row-hover" bindtap="goPlans">
-              <view class="jg-tbl-gutter jg-tbl-gutter-tech">计划</view>
-              <view class="jg-tbl-body">
-                <view class="jg-tbl-t">训练计划</view>
-                <view class="jg-tbl-m">草稿、发布与复制</view>
-              </view>
-              <view class="jg-tbl-end"><text class="jg-chev">›</text></view>
-            </view>
-            <view class="jg-tbl-row" hover-class="jg-tbl-row-hover" bindtap="goAttendanceManage">
-              <view class="jg-tbl-gutter">考勤</view>
-              <view class="jg-tbl-body">
-                <view class="jg-tbl-t">考勤管理</view>
-                <view class="jg-tbl-m">建场次 · 名单 · 人工核实 · 请假审批</view>
-              </view>
-              <view class="jg-tbl-end"><text class="jg-chev">›</text></view>
-            </view>
-            <view class="jg-tbl-row" hover-class="jg-tbl-row-hover" bindtap="goPerformanceReview">
-              <view class="jg-tbl-gutter">成绩</view>
-              <view class="jg-tbl-body">
-                <view class="jg-tbl-t">成绩审核</view>
-                <view class="jg-tbl-m">审核学生申报成绩，通过后计入正式成绩</view>
-              </view>
-              <view class="jg-tbl-end"><text class="jg-chev">›</text></view>
-            </view>
-            <view class="jg-tbl-row" hover-class="jg-tbl-row-hover" bindtap="goStatsWorkbench">
-              <view class="jg-tbl-gutter">统计</view>
-              <view class="jg-tbl-body">
-                <view class="jg-tbl-t">统计与排行</view>
-                <view class="jg-tbl-m">训练组统计与 XLSX 导出</view>
-              </view>
-              <view class="jg-tbl-end"><text class="jg-chev">›</text></view>
-            </view>
-            <view class="jg-tbl-row" hover-class="jg-tbl-row-hover" bindtap="goFeedbackManage">
-              <view class="jg-tbl-gutter">反馈</view>
-              <view class="jg-tbl-body">
-                <view class="jg-tbl-t">训练反馈管理</view>
-                <view class="jg-tbl-m">查看反馈并补充教练评价</view>
-              </view>
-              <view class="jg-tbl-end"><text class="jg-chev">›</text></view>
-            </view>
-            <view class="jg-tbl-row" hover-class="jg-tbl-row-hover" bindtap="goAllFeatures">
-              <view class="jg-tbl-gutter">全部</view>
-              <view class="jg-tbl-body">
-                <view class="jg-tbl-t">全部功能</view>
-                <view class="jg-tbl-m">按业务分类查看全部已实现的教练端功能</view>
-              </view>
-              <view class="jg-tbl-end"><text class="jg-chev">›</text></view>
-            </view>
+          <view class="jg-tbl-body">
+            <view class="jg-tbl-t">{{item.name}}</view>
+            <view class="jg-tbl-m">申请训练组：{{item.requestedTrainingGroupName || '未填写'}}</view>
+            <view class="jg-tbl-m">主项：{{item.primaryTrainingProject || '未填写'}} · 出生：{{item.birthDate || '未填写'}}</view>
+          </view>
+          <view class="jg-tbl-end">
+            <button class="jg-btn jg-btn-sm" data-user-id="{{item.userId}}" data-decision="approve" loading="{{reviewingUserId === item.userId}}" catchtap="review">通过</button>
           </view>
         </view>
+      </view>
+    </view>
+  </view>
 
-        <!-- Layer 2：权限范围声明 -->
-        <view class="jg-deck-layer">
-          <view class="jg-note jg-mt-0">
-            <view>
-              <view class="jg-note-t">权限与数据范围</view>
-              <view class="jg-note-m">待办与考勤只包含本人负责训练组的数据；审核、审批与办理结果由云函数重新校验范围并写入审计日志。</view>
+  <!-- TAB 1：今日全部考勤场次时间轴 -->
+  <view wx:elif="{{activeTab === 1}}" class="jg-view-in">
+    <view class="jg-band">
+      <view class="jg-band-head">
+        <view class="jg-band-title-wrap">
+          <text class="jg-band-idx">ALL</text>
+          <text class="jg-band-title">今日全部场次</text>
+        </view>
+        <text class="jg-band-action" bindtap="goAttendanceManage">建场次 ›</text>
+      </view>
+      <jg-empty
+        wx:if="{{todaySessions.length === 0}}"
+        title="今天暂无其他场次"
+        message="点击右上角可前往考勤管理新建场次。"
+        action-text="去考勤管理"
+        bind:action="goAttendanceManage"
+      />
+      <view wx:else class="jg-timeline">
+        <view wx:for="{{todaySessions}}" wx:key="sessionId" class="jg-tl-item">
+          <view class="jg-tl-dot"></view>
+          <view class="jg-bento-tile-tray">
+            <view class="jg-card-h">
+              <text class="jg-card-t">{{item.title}}</text>
+              <text class="jg-chip {{item.isOpen ? 'jg-chip-ok' : 'jg-chip-brand'}}">{{item.phaseLabel}}</text>
             </view>
+            <view class="jg-body-s">{{item.trainingGroupName || '未标注'}} · {{item.locationName || '未填写'}} · 迟到界线 {{item.lateAfterTime}}</view>
+            <button class="jg-btn jg-btn-secondary jg-btn-block jg-mt-12" data-session-id="{{item.sessionId}}" bindtap="goSessionRoster">查看该场次名单</button>
           </view>
         </view>
-      </scroll-view>
-    </swiper-item>
+      </view>
+    </view>
+  </view>
 
-    <!-- SLIDE 04 // 赛事、通知与账户 -->
-    <swiper-item class="jg-deck-pane">
-      <scroll-view class="jg-deck-scroll" scroll-y="{{true}}">
-        <!-- Layer 1：赛事报名意向 + 通知管理 -->
-        <view class="jg-deck-layer">
-          <view class="jg-deck-head">
-            <view class="jg-band-title-wrap">
-              <text class="jg-idx-tag">04</text>
-              <text class="jg-band-title">赛事与通知</text>
-            </view>
-            <text class="jg-band-action" bindtap="goCompetitionManage">去办理</text>
-          </view>
-
-          <view wx:if="{{competitionState.loading && !competitionState.ready}}" class="jg-skeleton jg-skel-96"></view>
-          <view wx:elif="{{competitionState.error && !competitionState.ready}}" class="jg-state-err">
-            <view class="jg-state-err-t">赛事信息加载失败</view>
-            <view class="jg-state-err-m">{{competitionState.error}}</view>
-            <view class="jg-retry" bindtap="retryCompetitions">重新加载</view>
-          </view>
-          <view wx:else class="jg-hero-band">
-            <view class="jg-hero-k">COMPETITION // 报名意向汇总</view>
-            <view class="jg-data-num jg-data-num-sm">{{competitionText}}</view>
-            <view class="jg-data-meta">报名意向由学生在线提交，正式报名仍需在赛事官方渠道完成并回填办理状态。</view>
-            <view class="jg-btn-row jg-mt-16">
-              <button class="jg-btn jg-btn-accent" bindtap="goCompetitionManage">赛事管理</button>
-              <button class="jg-btn jg-btn-secondary" bindtap="goNoticeManage">通知管理</button>
-            </view>
+  <!-- TAB 2：常用管理入口 + 赛事与通知 -->
+  <view wx:else class="jg-view-in">
+    <view class="jg-sect jg-mt-0">
+      <view class="jg-sect-h">
+        <text class="jg-sect-t">常用管理入口</text>
+        <text class="jg-sect-c">按频率排序</text>
+      </view>
+      <view class="jg-tiles">
+        <view class="jg-tile jg-tile-accent">
+          <view class="jg-tile-in" hover-class="jg-row-hover" bindtap="goPlans">
+            <view class="jg-tile-ic">计</view>
+            <view class="jg-tile-t">训练计划</view>
+            <view class="jg-tile-d">草稿、发布与复制</view>
           </view>
         </view>
-
-        <!-- Layer 2：账户与安全双栏表 -->
-        <view class="jg-deck-layer">
-          <view class="jg-deck-head">
-            <view class="jg-band-title-wrap">
-              <text class="jg-idx-tag">ID</text>
-              <text class="jg-band-title">账户与安全</text>
-            </view>
-          </view>
-          <view class="jg-tbl">
-            <view wx:if="{{canSwitchDeveloper}}" class="jg-tbl-row" hover-class="jg-tbl-row-hover" bindtap="switchToDeveloper">
-              <view class="jg-tbl-gutter jg-tbl-gutter-tech">切换</view>
-              <view class="jg-tbl-body">
-                <view class="jg-tbl-t">切换开发者工作台</view>
-                <view class="jg-tbl-m">仅切换当前展示身份，不修改账号角色或授权</view>
-              </view>
-              <view class="jg-tbl-end"><text class="jg-chev">›</text></view>
-            </view>
-            <view wx:if="{{coachProfileStatus.show}}" class="jg-tbl-row" hover-class="jg-tbl-row-hover" bindtap="goCoachProfile">
-              <view class="jg-tbl-gutter">实名</view>
-              <view class="jg-tbl-body">
-                <view class="jg-tbl-t">{{coachProfileStatus.actionLabel}}</view>
-                <view class="jg-tbl-m">{{coachProfileStatus.notice}}</view>
-              </view>
-              <view class="jg-tbl-end"><text class="jg-chev">›</text></view>
-            </view>
-            <view class="jg-tbl-row" hover-class="jg-tbl-row-hover" bindtap="goHome">
-              <view class="jg-tbl-gutter">退出</view>
-              <view class="jg-tbl-body">
-                <view class="jg-tbl-t">退出当前会话</view>
-                <view class="jg-tbl-m">退出后需重新微信登录</view>
-              </view>
-              <view class="jg-tbl-end"><text class="jg-chev">›</text></view>
-            </view>
+        <view class="jg-tile jg-tile-brand">
+          <view class="jg-tile-in" hover-class="jg-row-hover" bindtap="goAttendanceManage">
+            <view class="jg-tile-ic">勤</view>
+            <view class="jg-tile-t">考勤管理</view>
+            <view class="jg-tile-d">场次与核实审批</view>
           </view>
         </view>
-      </scroll-view>
-    </swiper-item>
-  </swiper>
+        <view class="jg-tile jg-tile-ok">
+          <view class="jg-tile-in" hover-class="jg-row-hover" bindtap="goPerformanceReview">
+            <view class="jg-tile-ic">审</view>
+            <view class="jg-tile-t">成绩审核</view>
+            <view class="jg-tile-d">通过后计入 PB</view>
+          </view>
+        </view>
+        <view class="jg-tile jg-tile-brand">
+          <view class="jg-tile-in" hover-class="jg-row-hover" bindtap="goStatsWorkbench">
+            <view class="jg-tile-ic">统</view>
+            <view class="jg-tile-t">统计与排行</view>
+            <view class="jg-tile-d">组统计与 XLSX</view>
+          </view>
+        </view>
+        <view class="jg-tile jg-tile-plain">
+          <view class="jg-tile-in" hover-class="jg-row-hover" bindtap="goFeedbackManage">
+            <view class="jg-tile-ic">评</view>
+            <view class="jg-tile-t">训练反馈管理</view>
+            <view class="jg-tile-d">查看并补充评价</view>
+          </view>
+        </view>
+        <view class="jg-tile jg-tile-brand">
+          <view class="jg-tile-in" hover-class="jg-row-hover" bindtap="goAllFeatures">
+            <view class="jg-tile-ic">全</view>
+            <view class="jg-tile-t">全部功能</view>
+            <view class="jg-tile-d">教练端全部能力</view>
+          </view>
+        </view>
+      </view>
+    </view>
 
-  <!-- 底部审批/详情抽屉 -->
+    <view class="jg-bento-tile jg-bento-tile-tint jg-mt-24">
+      <view class="jg-flex-between">
+        <text class="jg-h3">赛事意向与通知</text>
+        <text class="jg-delta"><text class="jg-delta-dot"></text>官方渠道办理</text>
+      </view>
+      <view wx:if="{{competitionState.loading && !competitionState.ready}}" class="jg-skeleton jg-skel-96 jg-mt-12"></view>
+      <view wx:elif="{{competitionState.error && !competitionState.ready}}" class="jg-state-err jg-mt-12">
+        <view class="jg-state-err-t">赛事信息加载失败</view>
+        <view class="jg-state-err-m">{{competitionState.error}}</view>
+        <view class="jg-retry" bindtap="retryCompetitions">重新加载</view>
+      </view>
+      <block wx:else>
+        <view class="jg-body jg-strong jg-mt-12">{{competitionText}}</view>
+        <view class="jg-body-s jg-mt-8">报名意向由学生在线提交，正式报名仍需在赛事官方渠道完成并回填状态。</view>
+        <view class="jg-btn-row jg-mt-16">
+          <button class="jg-btn jg-btn-accent" bindtap="goCompetitionManage">赛事管理</button>
+          <button class="jg-btn jg-btn-ghost" bindtap="goNoticeManage">通知管理</button>
+        </view>
+      </block>
+    </view>
+
+    <view class="jg-note jg-mt-16">
+      <view class="jg-note-t">权限与数据范围</view>
+      <view class="jg-note-m">待办与考勤只包含本人负责训练组的数据；审核、审批与办理结果由云函数重新校验范围并写入审计日志。</view>
+    </view>
+  </view>
+
+  <!-- 独立账户与安全区块 -->
+  <view class="jg-sect">
+    <view class="jg-sect-h">
+      <text class="jg-sect-t">账户与安全</text>
+    </view>
+    <view class="jg-list">
+      <view wx:if="{{canSwitchDeveloper}}" class="jg-row" hover-class="jg-row-hover" bindtap="switchToDeveloper">
+        <view class="jg-row-ic jg-row-ic-brand">切</view>
+        <view class="jg-row-main">
+          <view class="jg-row-t">切换开发者工作台</view>
+          <view class="jg-row-m">仅切换当前展示身份，不修改账号角色或授权</view>
+        </view>
+        <text class="jg-chev">›</text>
+      </view>
+      <view wx:if="{{coachProfileStatus.show}}" class="jg-row" hover-class="jg-row-hover" bindtap="goCoachProfile">
+        <view class="jg-row-ic jg-row-ic-ok">实</view>
+        <view class="jg-row-main">
+          <view class="jg-row-t">{{coachProfileStatus.actionLabel}}</view>
+          <view class="jg-row-m">{{coachProfileStatus.notice}}</view>
+        </view>
+        <text class="jg-chev">›</text>
+      </view>
+      <view class="jg-row" hover-class="jg-row-hover" bindtap="goHome">
+        <view class="jg-row-ic">退</view>
+        <view class="jg-row-main">
+          <view class="jg-row-t">退出当前会话</view>
+          <view class="jg-row-m">退出后需重新微信登录</view>
+        </view>
+        <text class="jg-chev">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部弹性审批/详情抽屉 -->
   <view wx:if="{{drawerOpen && drawerData}}" class="jg-drawer-mask" bindtap="onCloseDrawer">
     <view
       class="jg-drawer-sheet"
@@ -456,24 +396,24 @@
       <block wx:if="{{drawerKind === 'todo'}}">
         <view class="jg-drawer-head">
           <view class="jg-band-title-wrap">
-            <text class="jg-idx-tag">{{drawerData.typeLabel}}</text>
+            <text class="jg-band-idx">{{drawerData.typeLabel}}</text>
             <text class="jg-drawer-title">{{drawerData.title}}</text>
           </view>
-          <text class="jg-drawer-close" bindtap="onCloseDrawer">关闭 ×</text>
+          <text class="jg-drawer-close" bindtap="onCloseDrawer">关闭</text>
         </view>
         <view class="jg-body jg-mb-12">{{drawerData.detail}}</view>
-        <view wx:if="{{drawerData.reason}}" class="jg-note jg-mt-0 jg-mb-16">
-          <view><view class="jg-note-m">{{drawerData.reason}}</view></view>
+        <view wx:if="{{drawerData.reason}}" class="jg-note jg-mb-16">
+          <view class="jg-note-m">{{drawerData.reason}}</view>
         </view>
         <button class="jg-btn jg-btn-accent jg-btn-block" data-url="{{drawerData.url}}" bindtap="onTodoTap">{{drawerData.actionLabel}} →</button>
       </block>
       <block wx:elif="{{drawerKind === 'reg'}}">
         <view class="jg-drawer-head">
           <view class="jg-band-title-wrap">
-            <text class="jg-idx-tag">REG</text>
+            <text class="jg-band-idx">REG</text>
             <text class="jg-drawer-title">{{drawerData.name}}</text>
           </view>
-          <text class="jg-drawer-close" bindtap="onCloseDrawer">关闭 ×</text>
+          <text class="jg-drawer-close" bindtap="onCloseDrawer">关闭</text>
         </view>
         <view class="jg-kv-grid jg-mb-16">
           <view class="jg-kv">

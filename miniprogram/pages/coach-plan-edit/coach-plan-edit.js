@@ -53,14 +53,8 @@ Page({
     groups: [],
     groupIndex: 0,
     items: [],
-    uiDaylight: false,
     focusedField: '',
-    stepIndex: 0,
-    stepTabs: [
-      { key: 'base', idx: '01', label: '基础信息' },
-      { key: 'drills', idx: '02', label: '训练内容' },
-      { key: 'publish', idx: '03', label: '核对发布' }
-    ]
+    stepIndex: 0
   },
 
   onLoad(options) {
@@ -68,19 +62,8 @@ Page({
     this.loadPage();
   },
 
-  onToggleDaylight() {
-    this.setData({ uiDaylight: !this.data.uiDaylight });
-  },
-
-  onStepChange(event) {
-    const current = Number(event && event.detail && event.detail.current);
-    if (Number.isFinite(current) && current !== this.data.stepIndex) {
-      this.setData({ stepIndex: current });
-    }
-  },
-
-  onStepSelect(event) {
-    const index = Number(event && event.detail && event.detail.index);
+  onStepTap(event) {
+    const index = Number(event && event.currentTarget && event.currentTarget.dataset && event.currentTarget.dataset.index);
     if (Number.isFinite(index) && index !== this.data.stepIndex) {
       this.setData({ stepIndex: index });
     }

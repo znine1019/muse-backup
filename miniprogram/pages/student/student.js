@@ -123,14 +123,7 @@ Page({
     noticeMeta: '',
     noticeActionText: '查看全部',
 
-    uiDaylight: false,
-    deckIndex: 0,
-    deckTabs: [
-      { key: 'today', idx: '01', label: '今日' },
-      { key: 'score', idx: '02', label: '成绩' },
-      { key: 'attendance', idx: '03', label: '出勤' },
-      { key: 'notice', idx: '04', label: '通知' }
-    ],
+    activeTab: 0,
     drawerOpen: false,
     drawerItem: null
   },
@@ -556,21 +549,10 @@ Page({
     return this.loadAll({ silent: true, force: true });
   },
 
-  onToggleDaylight() {
-    this.controllerSetIfChanged({ uiDaylight: !this.data.uiDaylight });
-  },
-
-  onDeckChange(event) {
-    const current = Number(event && event.detail && event.detail.current);
-    if (Number.isFinite(current) && current !== this.data.deckIndex) {
-      this.controllerSetIfChanged({ deckIndex: current, drawerOpen: false, drawerItem: null });
-    }
-  },
-
-  onDeckTabSelect(event) {
-    const index = Number(event && event.detail && event.detail.index);
-    if (Number.isFinite(index) && index !== this.data.deckIndex) {
-      this.controllerSetIfChanged({ deckIndex: index, drawerOpen: false, drawerItem: null });
+  onTabSelect(event) {
+    const index = Number(event && event.currentTarget && event.currentTarget.dataset && event.currentTarget.dataset.index);
+    if (Number.isFinite(index) && index !== this.data.activeTab) {
+      this.controllerSetIfChanged({ activeTab: index, drawerOpen: false, drawerItem: null });
     }
   },
 

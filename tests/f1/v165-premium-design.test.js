@@ -214,27 +214,27 @@ test('R6 37 页全覆盖、demo/ui-preview 守卫完好、无越权数据库直�
   assert.ok(fs.existsSync(path.join(ROOT, 'docs/V1.6.5_新粗野横向Deck设计规范.md')), '缺少 R8 新粗野横向 Deck 设计规范文档');
 });
 
-test('R8 四大角色工作台全部采用 4 页横向 swiper Deck + 顶部 jg-deck-rail，全站零 jg-action-dock 残留', () => {
+test('R9 四大角色工作台与 3 个高频核心页采用独立异构 Bento 布局，全站零 jg-action-dock 与日夜切换残留', () => {
   const appJson = JSON.parse(read('miniprogram/app.json'));
   for (const p of appJson.pages) {
     const wxml = read(`miniprogram/${p}.wxml`);
     assert.doesNotMatch(wxml, /<jg-action-dock/, `${p} 不得再挂载旧版底部 5 项跳转坞 jg-action-dock`);
   }
 
-  const workbenches = [
-    ['pages/student/student', 4],
-    ['pages/coach/coach', 4],
-    ['pages/admin/admin', 4],
-    ['pages/parent/parent', 4],
-    ['pages/student-attendance/student-attendance', 3],
-    ['pages/coach-plan-edit/coach-plan-edit', 3]
+  const coreChecks = [
+    ['pages/student/student', /jg-bento-row/, '学生端应采用非对称 Bento 首屏'],
+    ['pages/coach/coach', /jg-swipe-box/, '教练端应采用分诊队列与实时考勤指挥卡'],
+    ['pages/admin/admin', /jg-bento-2x2/, '开发者端应采用 2x2 系统健康遥测 Bento'],
+    ['pages/parent/parent', /jg-seg-bar/, '家长端应采用只读关爱概览与分段导航'],
+    ['pages/performance-leaderboard/performance-leaderboard', /jg-podium/, '排行榜应采用前三领奖台 + 成绩表'],
+    ['pages/student-attendance/student-attendance', /jg-seg-bar/, '签到页应采用三段胶囊导航与脉冲反馈'],
+    ['pages/coach-plan-edit/coach-plan-edit', /jg-stepper/, '计划编辑页应采用连线三步步骤条']
   ];
-  for (const [p, expectedSlides] of workbenches) {
+  for (const [p, re, msg] of coreChecks) {
     const wxml = read(`miniprogram/${p}.wxml`);
-    assert.match(wxml, /<jg-deck-rail/, `${p} 必须挂载顶部横向索引轨 <jg-deck-rail>`);
-    assert.match(wxml, /<swiper/, `${p} 必须使用原生 <swiper> 横向 Deck`);
-    const slides = (wxml.match(/<swiper-item\b/g) || []).length;
-    assert.equal(slides, expectedSlides, `${p} 横向分页数应为 ${expectedSlides}，实际为 ${slides}`);
+    assert.match(wxml, re, msg);
+    assert.doesNotMatch(wxml, /<swiper/, `${p} 不得沿用旧版 R8 横向 swiper Deck`);
+    assert.doesNotMatch(wxml, /show-daylight-toggle|jg-daylight/, `${p} 不得保留日夜切换`);
   }
 });
 

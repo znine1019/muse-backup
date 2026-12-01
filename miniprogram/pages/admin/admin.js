@@ -204,14 +204,7 @@ Page({
     actionError: '',
     demoAvailable: false,
     canSwitchCoach: false,
-    uiDaylight: false,
-    deckIndex: 0,
-    deckTabs: [
-      { key: 'status', idx: '01', label: '状态' },
-      { key: 'approval', idx: '02', label: '审批' },
-      { key: 'account', idx: '03', label: '账号' },
-      { key: 'group', idx: '04', label: '训练组' }
-    ],
+    activeTab: 0,
     drawerOpen: false,
     drawerKind: '',
     drawerData: null,
@@ -1306,21 +1299,10 @@ Page({
     }
   },
 
-  onToggleDaylight() {
-    this.controllerSetIfChanged({ uiDaylight: !this.data.uiDaylight });
-  },
-
-  onDeckChange(event) {
-    const current = Number(event && event.detail && event.detail.current);
-    if (Number.isFinite(current) && current !== this.data.deckIndex) {
-      this.controllerSetIfChanged({ deckIndex: current, drawerOpen: false, drawerKind: '', drawerData: null });
-    }
-  },
-
-  onDeckTabSelect(event) {
-    const index = Number(event && event.detail && event.detail.index);
-    if (Number.isFinite(index) && index !== this.data.deckIndex) {
-      this.controllerSetIfChanged({ deckIndex: index, drawerOpen: false, drawerKind: '', drawerData: null });
+  onTabSelect(event) {
+    const index = Number(event && event.currentTarget && event.currentTarget.dataset && event.currentTarget.dataset.index);
+    if (Number.isFinite(index) && index !== this.data.activeTab) {
+      this.controllerSetIfChanged({ activeTab: index, drawerOpen: false, drawerKind: '', drawerData: null });
     }
   },
 

@@ -123,14 +123,7 @@ Page({
       notice: '',
       actionLabel: '完善实名资料'
     },
-    uiDaylight: false,
-    deckIndex: 0,
-    deckTabs: [
-      { key: 'today', idx: '01', label: '今日' },
-      { key: 'todo', idx: '02', label: '待办' },
-      { key: 'plan', idx: '03', label: '计划' },
-      { key: 'event', idx: '04', label: '赛事' }
-    ],
+    activeTab: 0,
     drawerOpen: false,
     drawerKind: '',
     drawerData: null,
@@ -666,21 +659,18 @@ Page({
     return this.loadAll({ silent: true, force: true });
   },
 
-  onToggleDaylight() {
-    this.controllerSetIfChanged({ uiDaylight: !this.data.uiDaylight });
-  },
-
-  onDeckChange(event) {
-    const current = Number(event && event.detail && event.detail.current);
-    if (Number.isFinite(current) && current !== this.data.deckIndex) {
-      this.controllerSetIfChanged({ deckIndex: current, drawerOpen: false, drawerKind: '', drawerData: null });
+  onTabSelect(event) {
+    const index = Number(event && event.currentTarget && event.currentTarget.dataset && event.currentTarget.dataset.index);
+    if (Number.isFinite(index) && index !== this.data.activeTab) {
+      this.controllerSetIfChanged({ activeTab: index, drawerOpen: false, drawerKind: '', drawerData: null });
     }
   },
 
-  onDeckTabSelect(event) {
-    const index = Number(event && event.detail && event.detail.index);
-    if (Number.isFinite(index) && index !== this.data.deckIndex) {
-      this.controllerSetIfChanged({ deckIndex: index, drawerOpen: false, drawerKind: '', drawerData: null });
+  onQuickJumpTodo(event) {
+    const filter = (event && event.currentTarget && event.currentTarget.dataset && event.currentTarget.dataset.filter) || 'all';
+    this.controllerSetIfChanged({ activeTab: 0, drawerOpen: false, drawerKind: '', drawerData: null });
+    if (filter !== 'reg') {
+      this.onTodoFilterTap({ currentTarget: { dataset: { value: filter } } });
     }
   },
 

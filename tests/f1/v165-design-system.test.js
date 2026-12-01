@@ -174,50 +174,57 @@ test('V1.6.5 自包含动效组件与 WXS 手势层、Canvas DPR 限制符合规
   assert.doesNotMatch(previewJs, /const\s+steps\s*=\s*20/, '试穿页不得使用 setData 逐帧循环');
 });
 
-test('V1.6.5 7 个核心页落地横向 Deck + 双栏表 + 底部抽屉 + 分步表单，37 页全覆盖且入口版本为 V1.6.5', () => {
+test('V1.6.5 7 个核心页落地 R9 Bento 异构布局 + 滚动数字 + 进度生长 + 领奖台 + 步骤条，37 页全覆盖且入口版本为 V1.6.5', () => {
   const studentWxml = read('miniprogram/pages/student/student.wxml');
   assert.match(studentWxml, /<jg-flip-card/, '学生首页 PB 卡应支持 3D 翻面');
-  assert.match(studentWxml, /<jg-stat-ring/, '学生首页应包含环形出勤仪表');
+  assert.match(studentWxml, /<jg-stat-ring/, '学生首页应包含 Canvas 环形出勤仪表');
+  assert.match(studentWxml, /<jg-roll-num/, '学生首页应包含滚动数字组件');
+  assert.match(studentWxml, /jg-bento-row/, '学生首页应采用非对称 Bento 首屏');
+  assert.match(studentWxml, /jg-prog-bar/, '学生首页应包含进度生长条');
   assert.match(studentWxml, /jg-timeline/, '学生首页今日训练应使用局部时间轴');
-  assert.match(studentWxml, /<jg-deck-rail/, '学生首页应挂载顶部横向索引轨');
-  assert.match(studentWxml, /<swiper/, '学生首页应使用横向 Deck swiper');
   assert.doesNotMatch(studentWxml, /<jg-action-dock/, '学生首页不得保留底部 5 项跳转坞');
+  assert.doesNotMatch(studentWxml, /<swiper/, '学生首页已推翻 R8 横向 Deck swiper');
+  assert.doesNotMatch(studentWxml, /show-daylight-toggle|jg-daylight/, '学生首页不得保留日夜切换');
 
   const coachWxml = read('miniprogram/pages/coach/coach.wxml');
   assert.match(coachWxml, /motion\.wxs/, '教练页应引入 WXS 手势层');
   assert.match(coachWxml, /jg-swipe-box/, '教练待办行应支持左滑手势');
   assert.match(coachWxml, /<jg-stat-ring/, '教练页应包含到课率环形仪表');
-  assert.match(coachWxml, /<jg-deck-rail/, '教练页应挂载顶部横向索引轨');
-  assert.match(coachWxml, /<swiper/, '教练页应使用横向 Deck swiper');
-  assert.doesNotMatch(coachWxml, /<jg-action-dock/, '教练页不得保留底部 5 项跳转坞');
+  assert.match(coachWxml, /<jg-roll-num/, '教练页应包含滚动数字组件');
+  assert.match(coachWxml, /jg-seg-bar/, '教练页应使用胶囊分段切换');
+  assert.doesNotMatch(coachWxml, /<jg-action-dock|<swiper|show-daylight-toggle/, '教练页不得保留旧底栏、R8 Deck 或日夜切换');
 
   const parentWxml = read('miniprogram/pages/parent/parent.wxml');
   assert.match(parentWxml, /jg-reveal/, '家长页切换学生应使用遮罩揭示');
   assert.match(parentWxml, /<jg-flip-card/, '家长页 PB 卡应支持只读翻面');
-  assert.match(parentWxml, /<jg-deck-rail/, '家长页应挂载只读顶部横向索引轨');
-  assert.match(parentWxml, /<swiper/, '家长页应使用横向 Deck swiper');
-  assert.doesNotMatch(parentWxml, /<jg-action-dock/, '家长页不得保留底部 5 项跳转坞');
+  assert.match(parentWxml, /<jg-stat-ring/, '家长页应包含出勤环形仪表');
+  assert.match(parentWxml, /<jg-roll-num/, '家长页应包含滚动数字组件');
+  assert.match(parentWxml, /jg-seg-bar/, '家长页应使用只读胶囊分段');
+  assert.doesNotMatch(parentWxml, /<jg-action-dock|<swiper|show-daylight-toggle/, '家长页不得保留旧底栏、R8 Deck 或日夜切换');
 
   const adminWxml = read('miniprogram/pages/admin/admin.wxml');
-  assert.match(adminWxml, /<jg-deck-rail/, '开发者页应挂载顶部横向索引轨');
-  assert.match(adminWxml, /<swiper/, '开发者页应使用横向 Deck swiper');
-  assert.doesNotMatch(adminWxml, /<jg-action-dock/, '开发者页不得保留底部 5 项跳转坞');
+  assert.match(adminWxml, /jg-bento-2x2/, '开发者页应采用 2x2 系统遥测 Bento');
+  assert.match(adminWxml, /<jg-roll-num/, '开发者页应包含滚动数字组件');
+  assert.match(adminWxml, /jg-seg-bar/, '开发者页应使用四段胶囊治理切换');
+  assert.doesNotMatch(adminWxml, /<jg-action-dock|<swiper|show-daylight-toggle/, '开发者页不得保留旧底栏、R8 Deck 或日夜切换');
   assert.match(adminWxml, /goUiPreview/, '开发者页必须保留 ui-preview 入口');
 
   const rankWxml = read('miniprogram/pages/performance-leaderboard/performance-leaderboard.wxml');
-  assert.match(rankWxml, /jg-scan/, '排行榜切换条件应触发光栅扫描');
-  assert.match(rankWxml, /jg-tbl/, '排行榜应使用双栏连续粗野表格');
+  assert.match(rankWxml, /jg-podium/, '排行榜应包含前三领奖台展示');
+  assert.match(rankWxml, /<jg-roll-num/, '排行榜领奖台应包含滚动数字组件');
+  assert.match(rankWxml, /jg-scan/, '排行榜切换条件应触发扫光反馈');
+  assert.match(rankWxml, /jg-tbl/, '排行榜应使用洁净成绩表');
   assert.match(rankWxml, /jg-drawer-sheet/, '排行榜应使用底部筛选与详情抽屉');
 
   const attWxml = read('miniprogram/pages/student-attendance/student-attendance.wxml');
   assert.match(attWxml, /jg-pulse-wrap/, '签到页结果应包含三层脉冲确认');
-  assert.match(attWxml, /<jg-deck-rail/, '签到页应使用 3 页横向 Deck');
-  assert.doesNotMatch(attWxml, /<jg-action-dock/, '长表单页不得放置底栏操作坞');
+  assert.match(attWxml, /jg-seg-bar/, '签到页应使用三段胶囊切换');
+  assert.doesNotMatch(attWxml, /<jg-action-dock|<swiper|show-daylight-toggle/, '签到页不得保留旧底栏、R8 Deck 或日夜切换');
 
   const planEditWxml = read('miniprogram/pages/coach-plan-edit/coach-plan-edit.wxml');
   assert.match(planEditWxml, /jg-timeline/, '计划编辑页训练内容应使用局部时间轴');
-  assert.match(planEditWxml, /<jg-deck-rail/, '计划编辑页应使用 3 步横向表单');
-  assert.doesNotMatch(planEditWxml, /<jg-action-dock/, '计划编辑长表单页不得放置底栏操作坞');
+  assert.match(planEditWxml, /jg-stepper/, '计划编辑页应使用连线三步视觉步骤条');
+  assert.doesNotMatch(planEditWxml, /<jg-action-dock|<swiper|show-daylight-toggle/, '计划编辑页不得保留旧底栏、R8 Deck 或日夜切换');
 
   const indexWxml = read('miniprogram/pages/index/index.wxml');
   assert.match(indexWxml, /V1\.6\.5/, '入口页版本号应更新为 V1.6.5');

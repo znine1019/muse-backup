@@ -94,17 +94,10 @@ Page({
     jumpItems: [],
     activeSection: '',
     scrollIntoView: '',
-    uiDaylight: false,
     scopeRevealing: false,
     attendanceRatePercent: 0,
     attendanceRateText: '—',
-    deckIndex: 0,
-    deckTabs: [
-      { key: 'overview', idx: '01', label: '概览' },
-      { key: 'plans', idx: '02', label: '计划' },
-      { key: 'performance', idx: '03', label: '成绩' },
-      { key: 'attendance', idx: '04', label: '考勤' }
-    ]
+    activeTab: 0
   },
 
   /* 支持从「全部功能」目录以 ?section=plans 直接定位到对应分区 */
@@ -136,41 +129,26 @@ Page({
     }
   },
 
-  onToggleDaylight() {
-    this.setData({ uiDaylight: !this.data.uiDaylight });
-  },
-
-  sectionToDeckIndex(section) {
-    if (section === 'plans') {
+  sectionToTabIndex(section) {
+    if (section === 'performance') {
       return 1;
     }
-    if (section === 'performance' || section === 'feedback') {
+    if (section === 'attendance') {
       return 2;
     }
-    if (section === 'attendance' || section === 'events') {
+    if (section === 'feedback' || section === 'events') {
       return 3;
     }
     return 0;
   },
 
-  onDeckChange(event) {
-    const current = Number(event && event.detail && event.detail.current);
-    if (Number.isFinite(current) && current !== this.data.deckIndex) {
-      const tab = (this.data.deckTabs || [])[current];
+  onTabSelect(event) {
+    const index = Number(event && event.currentTarget && event.currentTarget.dataset && event.currentTarget.dataset.index);
+    const keys = ['plans', 'performance', 'attendance', 'feedback'];
+    if (Number.isFinite(index) && index !== this.data.activeTab) {
       this.setData({
-        deckIndex: current,
-        activeSection: tab ? tab.key : 'overview'
-      });
-    }
-  },
-
-  onDeckTabSelect(event) {
-    const index = Number(event && event.detail && event.detail.index);
-    if (Number.isFinite(index) && index !== this.data.deckIndex) {
-      const tab = (this.data.deckTabs || [])[index];
-      this.setData({
-        deckIndex: index,
-        activeSection: tab ? tab.key : 'overview'
+        activeTab: index,
+        activeSection: keys[index] || 'plans'
       });
     }
   },
@@ -290,10 +268,10 @@ Page({
     this.scrollToSection(section);
   },
 
-  /* 页内分区跳转：先清空再赋值，保证连续点击同一分区仍会触发滚动，并同步切换横向 Deck 页 */
+  /* 页内分区跳转：先清空再赋值，保证连续点击同一分区仍会触发滚动，并同步切换分段面板 */
   scrollToSection(section) {
-    const deckIndex = this.sectionToDeckIndex(section);
-    this.setData({ scrollIntoView: '', deckIndex }, () => {
+    const activeTab = this.sectionToTabIndex(section);
+    this.setData({ scrollIntoView: '', activeTab }, () => {
       this.setData({ scrollIntoView: `sec-${section}` });
     });
   },

@@ -1,37 +1,24 @@
-/* 正式成绩排行榜（V1.6.5 R8 Neo-Brutalist 电子计时双栏表） */
-
+/* 正式成绩排行榜（V1.6.5 R9 Top-3 Podium + Clean Timing Sheet） */
 .rank-badge {
   font-family: 'DIN Alternate', 'SF Mono', Consolas, monospace;
   font-variant-numeric: tabular-nums;
   font-feature-settings: 'tnum';
-  font-size: 34rpx;
-  font-weight: 900;
+  font-size: 30rpx;
+  font-weight: 800;
   line-height: 1;
-  color: var(--jg-text-hi, #FFFFFF);
+  color: var(--jg-ink, #0B1220);
 }
-
-.rank-badge-self {
-  color: #000000;
+.rank-badge-top {
+  color: var(--jg-primary, #3B5BFF);
 }
-
-.jg-page.jg-daylight .rank-badge-self {
-  color: #FFFFFF;
-}
-
 .ranking-self {
-  background: var(--jg-accent-tint, rgba(0, 166, 255, 0.14));
+  background: var(--jg-tint, #EEF0FF);
 }
-
-.jg-page.jg-daylight .ranking-self {
-  background: #F4F6F8;
-}
-
 .rank-val {
   font-family: 'DIN Alternate', 'SF Mono', Consolas, monospace;
   font-variant-numeric: tabular-nums;
   font-feature-settings: 'tnum';
-  font-size: 40rpx;
-  font-weight: 900;
-  color: var(--jg-accent-hi, #38BDF8);
-  letter-spacing: -0.5rpx;
+  font-size: 34rpx;
+  font-weight: 800;
+  color: var(--jg-primary, #3B5BFF);
 }
