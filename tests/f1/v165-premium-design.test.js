@@ -212,6 +212,7 @@ test('R6 37 页全覆盖、demo/ui-preview 守卫完好、无越权数据库直�
 
   assert.ok(fs.existsSync(path.join(ROOT, 'docs/V1.6.5_黑科技蓝设计规范.md')), '缺少黑科技蓝设计规范文档');
   assert.ok(fs.existsSync(path.join(ROOT, 'docs/V1.6.5_新粗野横向Deck设计规范.md')), '缺少 R8 新粗野横向 Deck 设计规范文档');
+  assert.ok(fs.existsSync(path.join(ROOT, 'docs/V1.6.5_靛紫设计规范.md')), '缺少 R9 靛紫设计规范文档');
 });
 
 test('R9 四大角色工作台与 3 个高频核心页采用独立异构 Bento 布局，全站零 jg-action-dock 与日夜切换残留', () => {
@@ -273,5 +274,77 @@ test('R9 Bento 圆角柔阴影与双栏表格/底部抽屉/全屏图表舞台落
     assert.match(wxml, /jg-filter-bar/, `${p} 筛选条件必须收敛为顶部紧凑筛选条`);
     assert.match(wxml, /jg-drawer-sheet/, `${p} 筛选控件必须收进底部抽屉`);
     assert.match(wxml, /jg-chart-stage/, `${p} 必须采用全屏图表/遥测舞台`);
+  }
+});
+
+test('R9 全站 miniprogram 严禁旧暗黑/科技蓝色值与一切日夜切换残留', () => {
+  const legacyDarkOrCyan = /#(000000|0A0C10|111419|00A6FF|38BDF8|006BB3|005596|A3ADB8|F4F6F8|4B5563)\b/i;
+  const daylightRe = /jg-daylight|is-daylight|uiDaylight|onToggleDaylight|show-daylight-toggle|toggledaylight|日光/;
+  const files = walkFiles(path.join(ROOT, 'miniprogram'), ['.wxss', '.wxml', '.js', '.json', '.wxs']);
+  const colorHits = [];
+  const daylightHits = [];
+  for (const file of files) {
+    const clean = fs
+      .readFileSync(file, 'utf8')
+      .replace(/\/\*[\s\S]*?\*\//g, '')
+      .replace(/<!--[\s\S]*?-->/g, '')
+      .replace(/\/\/.*$/gm, '');
+    const cm = clean.match(legacyDarkOrCyan);
+    if (cm) colorHits.push(`${path.relative(ROOT, file)} => ${cm[0]}`);
+    const dm = clean.match(daylightRe);
+    if (dm) daylightHits.push(`${path.relative(ROOT, file)} => ${dm[0]}`);
+  }
+  assert.deepEqual(colorHits, [], `全站存在旧黑底/科技蓝残留：${colorHits.join('; ')}`);
+  assert.deepEqual(daylightHits, [], `全站存在日夜切换残留：${daylightHits.join('; ')}`);
+});
+
+test('R9 数字滚轮组件 jg-roll-num 零 setData 循环、等宽防抖、含减弱动效降级且已在多端挂载', () => {
+  const js = read('miniprogram/components/jg-roll-num/jg-roll-num.js');
+  const wxss = read('miniprogram/components/jg-roll-num/jg-roll-num.wxss');
+  assert.doesNotMatch(js, /setInterval|requestAnimationFrame/, 'jg-roll-num 不得使用逐帧 setData 循环');
+  assert.match(wxss, /tabular-nums/, 'jg-roll-num 必须声明 tabular-nums 等宽不抖');
+  assert.match(wxss, /@media\s*\(prefers-reduced-motion:\s*reduce\)/, 'jg-roll-num 必须支持减弱动效降级');
+
+  for (const p of [
+    'pages/student/student',
+    'pages/coach/coach',
+    'pages/admin/admin',
+    'pages/parent/parent',
+    'pages/performance-leaderboard/performance-leaderboard',
+    'pages/student-attendance/student-attendance',
+    'pages/student-statistics/student-statistics',
+    'pages/student-report/student-report',
+    'pages/stats-workbench/stats-workbench',
+    'pages/attendance-statistics/attendance-statistics',
+    'pages/coach-performance-review/coach-performance-review'
+  ]) {
+    assert.match(read(`miniprogram/${p}.wxml`), /<jg-roll-num/, `${p} 应挂载等宽数字滚轮组件 <jg-roll-num>`);
+  }
+});
+
+test('R9 Canvas 2D 环形仪表与折线图使用靛紫单主题色板、锁 DPR<=2 且在 detached 清理帧', () => {
+  const ringJs = read('miniprogram/components/jg-stat-ring/jg-stat-ring.js');
+  const trendJs = read('miniprogram/components/trend-chart/trend-chart.js');
+  for (const [name, src] of [['jg-stat-ring', ringJs], ['trend-chart', trendJs]]) {
+    assert.ok(src.includes('#3B5BFF') && src.includes('#7C5CFF'), `${name} 应使用主蓝 #3B5BFF 与靛紫 #7C5CFF`);
+    assert.match(src, /Math\.min\(.*,\s*2\)/, `${name} Canvas DPR 必须锁定 <= 2`);
+    assert.match(src, /cancelAnimationFrame/, `${name} 必须支持取消动画帧`);
+    assert.match(src, /detached\s*\(\)/, `${name} 必须在 detached 清理动画帧`);
+  }
+});
+
+test('R9 进度生长条、错峰入场与视图转场已在多角色页面真实落地', () => {
+  for (const p of [
+    'pages/student/student',
+    'pages/coach/coach',
+    'pages/admin/admin',
+    'pages/parent/parent',
+    'pages/student-attendance/student-attendance',
+    'pages/coach-plan-edit/coach-plan-edit'
+  ]) {
+    const wxml = read(`miniprogram/${p}.wxml`);
+    assert.match(wxml, /jg-prog-bar/, `${p} 应使用进度生长条 .jg-prog-bar`);
+    assert.match(wxml, /jg-view-in/, `${p} 应使用平滑视图转场 .jg-view-in`);
+    assert.match(wxml, /jg-stagger/, `${p} 应使用列表错峰入场 .jg-stagger`);
   }
 });

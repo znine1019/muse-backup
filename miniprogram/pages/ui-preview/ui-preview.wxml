@@ -1,4 +1,4 @@
-<view class="pv-page {{daylight ? 'is-daylight' : ''}} dir-{{activeDir}}">
+<view class="pv-page dir-{{activeDir}}">
   <!-- 顶部固定标注 -->
   <view class="pv-header">
     <view class="pv-head-top">
@@ -6,9 +6,7 @@
         <view class="pv-kicker">V1.6.5 试穿 · 演示数据</view>
         <view class="pv-title">{{activeDirMeta.label}}</view>
       </view>
-      <button class="pv-daylight-btn {{daylight ? 'is-on' : ''}}" bindtap="onToggleDaylight">
-        {{daylight ? '日光:开' : '日光模式'}}
-      </button>
+      <text class="pv-badge">R9 靛紫</text>
     </view>
     <view class="pv-meta">{{activeDirMeta.grammar}} · 招牌：{{activeDirMeta.sigName}}</view>
   </view>
@@ -215,7 +213,7 @@
           <view class="pv-cockpit-main">
             <view class="pv-card-t">速度课 · 60米加速跑</view>
             <view class="pv-sub">已签 {{coachCheckedDisplay}} · 待审 {{pendingDisplay}} 项 · 无签退</view>
-            <view class="pv-sub">右上角可切换白底黑字日光模式</view>
+            <view class="pv-sub">白底 + 墨黑 + 主蓝 #3B5BFF + 靛紫 #7C5CFF 单主题预览</view>
           </view>
         </view>
       </view>

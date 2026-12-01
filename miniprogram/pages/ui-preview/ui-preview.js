@@ -50,7 +50,6 @@ Page({
     activeDir: 'v1',
     activeDirMeta: DIRECTIONS[0],
     activeScreen: 'student',
-    daylight: false,
 
     staggerReady: true,
     skeletonActive: false,
@@ -210,13 +209,6 @@ Page({
       feedbackTip: ''
     });
     this.replayStaggerAndCount();
-  },
-
-  onToggleDaylight() {
-    this.setData({
-      daylight: !this.data.daylight,
-      feedbackTip: !this.data.daylight ? '已开启日光高对比（白底黑字+深蓝）' : '已返回黑底白字+深蓝'
-    });
   },
 
   onDemoSkeleton() {
