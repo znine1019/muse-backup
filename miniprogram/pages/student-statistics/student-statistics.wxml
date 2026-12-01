@@ -35,7 +35,7 @@
       <trend-chart
         title="近期RPE变化"
         unit="RPE"
-        comparison="neutral"
+        comparison="load"
         series="{{rpeSeries}}"
         emptyText="至少需要两次训练反馈才能生成变化趋势。"
       />

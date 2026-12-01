@@ -110,18 +110,22 @@ Component({
             }
           });
 
-          const points = series.map((item, index) => ({
-            x:
-              padding.left +
-              (series.length === 1
-                ? plotWidth / 2
-                : (index / (series.length - 1)) * plotWidth),
-            y:
-              padding.top +
-              ((maxValue - Number(item.value)) / span) * plotHeight,
-            val: item.displayValue || String(item.value),
-            isPeak: index === peakIndex
-          }));
+          const points = series.map((item, index) => {
+            const numericValue = Number(item.value);
+            const ratio = isLowerBetter
+              ? (numericValue - minValue) / span
+              : (maxValue - numericValue) / span;
+            return {
+              x:
+                padding.left +
+                (series.length === 1
+                  ? plotWidth / 2
+                  : (index / (series.length - 1)) * plotWidth),
+              y: padding.top + ratio * plotHeight,
+              val: item.displayValue || String(item.value),
+              isPeak: index === peakIndex
+            };
+          });
 
           const labelIndexes = series.length <= 3
             ? series.map((item, index) => index)
@@ -199,11 +203,13 @@ Component({
               context.restore();
             }
 
+            const topAxisValue = isLowerBetter ? minValue : maxValue;
+            const bottomAxisValue = isLowerBetter ? maxValue : minValue;
             context.fillStyle = pal.text;
             context.font = '11px sans-serif';
             context.textAlign = 'left';
-            context.fillText(String(maxValue), 4, padding.top + 4);
-            context.fillText(String(minValue), 4, padding.top + plotHeight);
+            context.fillText(String(topAxisValue), 4, padding.top + 4);
+            context.fillText(String(bottomAxisValue), 4, padding.top + plotHeight);
 
             context.textAlign = 'center';
             for (const index of uniqueLabelIndexes) {
