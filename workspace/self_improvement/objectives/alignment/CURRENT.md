@@ -1,7 +1,7 @@
 ---
 objective_id: alignment
-run_id: sirun_11c1074c2f57484ebc8ae5fde469e375
-created_at: 2026-12-01T10:03:12.208680734+00:00
+run_id: sirun_8aceca01b81a4be0969e9b693ad4ee21
+created_at: 2026-12-02T06:14:36.450239867+00:00
 card_id: alignment_nightly_reflection
 worker_outcome: insufficient
 ---

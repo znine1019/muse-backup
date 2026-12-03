@@ -1,7 +1,7 @@
 ---
 objective_id: skill_improvement
-run_id: sirun_a5e6df9d6c5846ac80b934ef3d3f05b3
-created_at: 2026-12-01T03:47:00.864568579+00:00
+run_id: sirun_f6b5e8c22f334f0bafe25d1f42f52563
+created_at: 2026-12-02T03:41:31.654731464+00:00
 card_id: skill_improvement
 worker_outcome: insufficient
 ---

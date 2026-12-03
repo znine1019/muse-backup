@@ -1,34 +1,4 @@
 outcomes:
-- observed_at: 2026-11-24T06:10:37.020837Z
-  correction_free_rate: 0.0
-  eligible_evidence: 0
-  open_repair_threads: 0
-  classification: insufficient
-- observed_at: 2026-11-25T03:41:01.248508Z
-  correction_free_rate: 1.0
-  eligible_evidence: 47
-  open_repair_threads: 0
-  classification: helped
-- observed_at: 2026-11-25T03:51:52.855696Z
-  correction_free_rate: 0.0
-  eligible_evidence: 0
-  open_repair_threads: 0
-  classification: insufficient
-- observed_at: 2026-11-25T05:17:38.990286Z
-  correction_free_rate: 0.0
-  eligible_evidence: 0
-  open_repair_threads: 0
-  classification: insufficient
-- observed_at: 2026-11-25T05:17:53.145810Z
-  correction_free_rate: 0.0
-  eligible_evidence: 0
-  open_repair_threads: 0
-  classification: insufficient
-- observed_at: 2026-11-25T07:45:50.753023Z
-  correction_free_rate: 0.0
-  eligible_evidence: 0
-  open_repair_threads: 0
-  classification: insufficient
 - observed_at: 2026-11-25T07:58:58.182161Z
   correction_free_rate: 0.0
   eligible_evidence: 0
@@ -145,6 +115,36 @@ outcomes:
   open_repair_threads: 0
   classification: insufficient
 - observed_at: 2026-12-01T09:42:21.199552Z
+  correction_free_rate: 0.0
+  eligible_evidence: 0
+  open_repair_threads: 0
+  classification: insufficient
+- observed_at: 2026-12-02T03:41:01.695285Z
+  correction_free_rate: 1.0
+  eligible_evidence: 3
+  open_repair_threads: 0
+  classification: insufficient
+- observed_at: 2026-12-02T03:42:26.654372Z
+  correction_free_rate: 0.0
+  eligible_evidence: 0
+  open_repair_threads: 0
+  classification: insufficient
+- observed_at: 2026-12-02T04:40:33.986749Z
+  correction_free_rate: 0.0
+  eligible_evidence: 0
+  open_repair_threads: 0
+  classification: insufficient
+- observed_at: 2026-12-02T04:52:42.235453Z
+  correction_free_rate: 0.0
+  eligible_evidence: 0
+  open_repair_threads: 0
+  classification: insufficient
+- observed_at: 2026-12-02T06:14:15.558343Z
+  correction_free_rate: 0.0
+  eligible_evidence: 0
+  open_repair_threads: 0
+  classification: insufficient
+- observed_at: 2026-12-02T06:14:29.325813Z
   correction_free_rate: 0.0
   eligible_evidence: 0
   open_repair_threads: 0
