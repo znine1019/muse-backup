@@ -80,6 +80,7 @@
         </view>
         <view wx:if="{{rosterSummary}}" class="jg-ml-16">
           <jg-stat-ring
+            wx:if="{{!guideModalOpen}}"
             percent="{{rosterSummary.ratePercent}}"
             value-text="{{rosterSummary.rateText}}"
             label="到课率"

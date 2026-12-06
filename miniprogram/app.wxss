@@ -1106,7 +1106,8 @@ page {
 .jg-btn::after { border: none; }
 .jg-btn:active { transform: scale(0.97); opacity: 0.9; }
 .jg-btn-block { width: 100%; }
-.jg-btn-sm { width: auto; min-height: 88rpx; padding: 0 24rpx; font-size: 24rpx; white-space: nowrap; }
+button.jg-btn-sm,
+.jg-btn-sm { width: auto !important; min-width: 112rpx; min-height: 88rpx; padding: 0 28rpx; font-size: 24rpx; white-space: nowrap; }
 .jg-btn-accent {
   background: var(--jg-cta-bg, #3B5BFF);
   color: var(--jg-cta-text, #FFFFFF);
@@ -1717,14 +1718,14 @@ page {
    R9 完整动效系统（仅动 transform / opacity，prefers-reduced-motion 静态降级）
    ========================================================================== */
 .jg-enter-fwd {
-  animation: jg-enter-fwd-kf 300ms var(--jg-ease) forwards;
+  animation: jg-enter-fwd-kf 300ms var(--jg-ease);
 }
 @keyframes jg-enter-fwd-kf {
   0% { opacity: 0; transform: translateY(18rpx); }
   100% { opacity: 1; transform: none; }
 }
 .jg-enter-back {
-  animation: jg-enter-back-kf 260ms var(--jg-ease) forwards;
+  animation: jg-enter-back-kf 260ms var(--jg-ease);
 }
 @keyframes jg-enter-back-kf {
   0% { opacity: 0; transform: translateX(-18rpx); }
@@ -1732,14 +1733,14 @@ page {
 }
 .jg-view-in,
 .jg-content-in {
-  animation: jg-view-in-kf 280ms var(--jg-ease) forwards;
+  animation: jg-view-in-kf 280ms var(--jg-ease);
 }
 @keyframes jg-view-in-kf {
   0% { opacity: 0; transform: translateY(14rpx); }
   100% { opacity: 1; transform: none; }
 }
 .jg-rise {
-  animation: jg-rise-kf 320ms var(--jg-ease) forwards;
+  animation: jg-rise-kf 320ms var(--jg-ease);
 }
 @keyframes jg-rise-kf {
   0% { opacity: 0; transform: translateY(22rpx); }

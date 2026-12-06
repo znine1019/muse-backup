@@ -79,6 +79,7 @@
 
       <view class="jg-bento-tile jg-flex-between st-ring-tile" hover-class="jg-row-hover" bindtap="goAttendanceStatistics">
         <jg-stat-ring
+          wx:if="{{!guideModalOpen}}"
           percent="{{stats ? stats.attendanceRatePercent : 0}}"
           value-text="{{stats && stats.attendanceRateText ? stats.attendanceRateText : '—'}}"
           label="本月出勤"
