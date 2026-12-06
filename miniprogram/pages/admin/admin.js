@@ -644,6 +644,7 @@ Page({
             pendingReview: (this.data.registrations || []).length
           }
         });
+        this.scheduleCoachNamesDecorate();
       }
     );
   },
@@ -733,19 +734,31 @@ Page({
             coaches: (this.data.coachOptions || []).length
           }
         });
+        this.scheduleCoachNamesDecorate();
       }
     );
   },
 
+  scheduleCoachNamesDecorate() {
+    this.decorateGroupCoachNames();
+  },
+
   coachNameOf(userId) {
-    const found = (this.data.users || []).find((user) => user.userId === userId);
+    const pool = (this.data.allUsers || []).length
+      ? this.data.allUsers
+      : this.data.users || [];
+    const found = pool.find((user) => user.userId === userId);
     return found ? found.displayName : '';
   },
 
-  /* 账号与训练组是并行加载的，两组数据到位后统一回填负责教练姓名 */
+  /* 账号与训练组是并行加载的，两组数据到位后统一回填负责教练姓名；
+     映射必须基于全量账号列表，否则被筛选隐藏的教练会显示成“未分配” */
   decorateGroupCoachNames() {
     const groups = this.data.groups || [];
-    if (!groups.length || !(this.data.users || []).length) {
+    const pool = (this.data.allUsers || []).length
+      ? this.data.allUsers
+      : this.data.users || [];
+    if (!groups.length || !pool.length) {
       return;
     }
     let changed = false;
@@ -754,11 +767,16 @@ Page({
         .map((userId) => this.coachNameOf(userId))
         .filter(Boolean)
         .join('、');
-      if (names === group.coachNames) {
+      const fallback =
+        names ||
+        ((group.coachUserIds || []).length
+          ? `${(group.coachUserIds || []).length} 名教练（姓名同步中）`
+          : '');
+      if (fallback === group.coachNames) {
         return group;
       }
       changed = true;
-      return { ...group, coachNames: names };
+      return { ...group, coachNames: fallback };
     });
     if (changed) {
       this.controllerSetIfChanged({
