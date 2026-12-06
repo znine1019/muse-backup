@@ -1,7 +1,7 @@
 <view class="jg-page jg-safe-bottom jg-enter-fwd">
   <jg-page-head
     title="乔格训迹"
-    meta="乔格体育数字化训练管理 · V1.6.5"
+    meta="乔格体育数字化训练管理 · V1.6.6"
   />
 
   <!-- 入口欢迎主卡：微信可信身份认证 -->

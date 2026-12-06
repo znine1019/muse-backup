@@ -2,7 +2,7 @@
   <view class="head-bar">
     <view class="head-brand">
       <view class="head-dot"></view>
-      <text class="head-code">QIAOGE // V1.6.5</text>
+      <text class="head-code">QIAOGE // V1.6.6</text>
     </view>
     <view class="head-tools">
       <text wx:if="{{roleLabel}}" class="role role-{{roleTone}}">{{roleLabel}}</text>

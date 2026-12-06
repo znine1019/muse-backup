@@ -227,7 +227,7 @@ test('V1.6.5 7 个核心页落地 R9 Bento 异构布局 + 滚动数字 + 进度�
   assert.doesNotMatch(planEditWxml, /<jg-action-dock|<swiper|show-daylight-toggle/, '计划编辑页不得保留旧底栏、R8 Deck 或日夜切换');
 
   const indexWxml = read('miniprogram/pages/index/index.wxml');
-  assert.match(indexWxml, /V1\.6\.5/, '入口页版本号应更新为 V1.6.5');
+  assert.match(indexWxml, /V1\.6\.6/, '入口页版本号应更新为 V1.6.6');
 
   const appJson = JSON.parse(read('miniprogram/app.json'));
   for (const p of appJson.pages) {
