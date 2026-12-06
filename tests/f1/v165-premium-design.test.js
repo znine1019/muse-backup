@@ -187,7 +187,7 @@ test('R6 翻面双分支降级、单排操作坞 <=112rpx、日光模式零低�
 
 test('R6 37 页全覆盖、demo/ui-preview 守卫完好、无越权数据库直连', () => {
   const appJson = JSON.parse(read('miniprogram/app.json'));
-  assert.equal(appJson.pages.length, 37);
+  assert.equal(appJson.pages.length, 38);
   assert.equal(appJson.tabBar, undefined);
 
   for (const p of appJson.pages) {

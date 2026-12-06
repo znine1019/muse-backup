@@ -258,6 +258,8 @@ module.exports = {
   setTrainingGroupEnabled: (payload) =>
     callApi('admin.set_training_group_enabled', payload),
   setGroupCoach: (payload) => callApi('admin.set_group_coach', payload),
+  listCoachGroupMembers: (payload = {}) =>
+    callApi('coach.list_group_members', payload),
   healthCheck,
   resetRequestCache
 };
@@ -268,6 +270,7 @@ const READ_ACTION_PREFIXES = Object.freeze([
   'directory.',
   'profile.get',
   'coach.get_',
+  'coach.list_',
   'parent.get_',
   'parent.list_',
   'performance.list_',

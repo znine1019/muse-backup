@@ -168,6 +168,14 @@ const FEATURE_CATALOG = Object.freeze({
         label: '学生与成绩',
         items: [
           {
+            id: 'coach-group-members',
+            name: '我的组员',
+            desc: '查看负责训练组内的学生名单与最近成绩',
+            url: '/pages/coach-group-members/coach-group-members',
+            tone: 'brand',
+            icon: 'group'
+          },
+          {
             id: 'coach-performance-review',
             name: '成绩审核',
             desc: '审核通过后才计入正式成绩与 PB',

@@ -1,0 +1,105 @@
+<view class="jg-page jg-safe-bottom jg-enter-fwd">
+  <jg-page-head
+    title="我的组员"
+    meta="仅展示本人负责训练组内的在组学生（由云函数按授权范围实时校验）"
+    role-label="{{roleLabel}}"
+    role-tone="brand"
+    compact="{{true}}"
+  />
+
+  <view wx:if="{{loading}}" class="jg-skeleton jg-skeleton-card"></view>
+
+  <view wx:if="{{error && !loading}}" class="jg-state-err jg-shake">
+    <view class="jg-state-err-t">组员名单加载失败</view>
+    <view class="jg-state-err-m">{{error}}</view>
+    <view class="jg-retry" bindtap="retry">重新加载</view>
+  </view>
+
+  <block wx:if="{{!loading && !error}}">
+    <!-- 顶部人数摘要 -->
+    <view class="jg-review-hero jg-stagger jg-stagger-0">
+      <view class="jg-flex-between">
+        <view class="jg-flex-row">
+          <text class="jg-dot-live"></text>
+          <text class="jg-strong">当前筛选组员</text>
+        </view>
+        <jg-roll-num value="{{total}}" unit="人" size="sm" tone="primary" />
+      </view>
+      <view class="jg-data-meta jg-mt-8">点击已实名学生可查看完整运动档案；未实名或待审核账号仅标状态。</view>
+    </view>
+
+    <!-- 训练组筛选胶囊 -->
+    <view wx:if="{{groups.length > 0}}" class="jg-pill-bar jg-mb-16">
+      <text
+        class="jg-pill jg-chip-tap {{selectedGroupId === '' ? 'jg-pill-on' : ''}}"
+        data-group-id=""
+        bindtap="onSelectGroup"
+      >全部负责组（{{groups.length}}）</text>
+      <block wx:for="{{groups}}" wx:key="id">
+        <text
+          class="jg-pill jg-chip-tap {{selectedGroupId === item.id ? 'jg-pill-on' : ''}}"
+          data-group-id="{{item.id}}"
+          bindtap="onSelectGroup"
+        >{{item.name}}</text>
+      </block>
+    </view>
+
+    <!-- 组员列表 -->
+    <view class="jg-band jg-stagger jg-stagger-1">
+      <view class="jg-band-head">
+        <view class="jg-band-title-wrap">
+          <text class="jg-band-idx">GRP</text>
+          <text class="jg-band-title">训练组学生名单</text>
+        </view>
+        <text class="jg-band-meta jg-mono">{{members.length}} / {{total}}</text>
+      </view>
+
+      <jg-empty
+        wx:if="{{!groups.length}}"
+        title="暂未分配负责的训练组"
+        message="请联系管理员为你分配训练组范围后，即可查看对应组员名单。"
+      />
+
+      <jg-empty
+        wx:elif="{{!members.length}}"
+        title="当前训练组暂无在组学生"
+        message="学生注册审核通过并加入本训练组后，会自动出现在此名单中。"
+      />
+
+      <view wx:else class="jg-tbl">
+        <view
+          wx:for="{{members}}"
+          wx:key="userId"
+          class="jg-tbl-row member-row"
+          hover-class="{{item.canViewProfile ? 'jg-tbl-row-hover' : ''}}"
+          data-user-id="{{item.userId}}"
+          data-can-view="{{item.canViewProfile}}"
+          bindtap="onOpenProfile"
+        >
+          <view class="jg-tbl-gutter {{item.accountStatus === 'active' ? '' : 'jg-tbl-gutter-tech'}}">
+            <text class="jg-tbl-gutter-sub">{{item.statusLabel}}</text>
+          </view>
+          <view class="jg-tbl-body">
+            <view class="jg-tbl-t">
+              <text class="jg-truncate">{{item.name}}</text>
+              <text class="jg-chip {{item.statusChipClass}} jg-ml-16">{{item.statusLabel}}</text>
+            </view>
+            <view class="jg-tbl-m jg-truncate">训练组：{{item.groupText}}<text wx:if="{{item.primaryEventName}}"> · 主项 {{item.primaryEventName}}</text></view>
+            <view class="jg-tbl-m jg-mono jg-truncate">最近成绩：{{item.perfText}}</view>
+          </view>
+          <view wx:if="{{item.canViewProfile}}" class="jg-tbl-end">
+            <text class="jg-chev">›</text>
+          </view>
+        </view>
+      </view>
+
+      <view wx:if="{{hasMore}}" class="jg-mt-16">
+        <button class="jg-btn jg-btn-secondary jg-btn-block" loading="{{loadingMore}}" bindtap="onLoadMore">加载更多组员</button>
+      </view>
+    </view>
+
+    <view class="jg-note">
+      <view class="jg-note-m">名单数据以在组归属为准，服务端严格隔离非负责训练组，且不返回任何微信身份凭据。</view>
+    </view>
+  </block>
+</view>

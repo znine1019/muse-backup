@@ -848,6 +848,10 @@ Page({
     wx.navigateTo({ url: '/pages/coach-register/coach-register' });
   },
 
+  goGroupMembers() {
+    wx.navigateTo({ url: '/pages/coach-group-members/coach-group-members' });
+  },
+
   switchToDeveloper() {
     if (!this.data.canSwitchDeveloper) {
       return;

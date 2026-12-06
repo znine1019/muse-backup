@@ -227,7 +227,8 @@ const AUDIT_ACTIONS = Object.freeze({
   PARENT_LINK_APPROVED: 'parent.link.approved',
   PARENT_LINK_REJECTED: 'parent.link.rejected',
   PARENT_LINK_REVOKED: 'parent.link.revoked',
-  GROUP_COACH_ASSIGNED: 'admin.training_group.coach_assigned'
+  GROUP_COACH_ASSIGNED: 'admin.training_group.coach_assigned',
+  COACH_GROUP_MEMBERS_VIEWED: 'coach.group_members.viewed'
 });
 
 const LIMITS = Object.freeze({

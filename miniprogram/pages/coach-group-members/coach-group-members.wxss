@@ -1,0 +1,4 @@
+/* 教练端「我的组员」页面（复用 app.wxss jg- 体系，375px 宽度自适应） */
+.member-row {
+  min-height: 112rpx;
+}

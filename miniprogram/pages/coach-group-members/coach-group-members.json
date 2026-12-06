@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "我的组员",
+  "usingComponents": {
+    "jg-page-head": "/components/jg-page-head/jg-page-head",
+    "jg-empty": "/components/jg-empty/jg-empty",
+    "jg-roll-num": "/components/jg-roll-num/jg-roll-num"
+  }
+}

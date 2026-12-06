@@ -278,6 +278,13 @@
       </view>
       <view class="jg-tiles">
         <view class="jg-tile jg-tile-accent">
+          <view class="jg-tile-in" hover-class="jg-row-hover" bindtap="goGroupMembers">
+            <view class="jg-tile-ic jg-ic-group"></view>
+            <view class="jg-tile-t">我的组员</view>
+            <view class="jg-tile-d">负责组学生名单</view>
+          </view>
+        </view>
+        <view class="jg-tile jg-tile-brand">
           <view class="jg-tile-in" hover-class="jg-row-hover" bindtap="goPlans">
             <view class="jg-tile-ic jg-ic-plan"></view>
             <view class="jg-tile-t">训练计划</view>

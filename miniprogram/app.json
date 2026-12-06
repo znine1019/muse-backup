@@ -25,6 +25,7 @@
     "pages/attendance-statistics/attendance-statistics",
     "pages/profile-view/profile-view",
     "pages/coach/coach",
+    "pages/coach-group-members/coach-group-members",
     "pages/coach-performance-review/coach-performance-review",
     "pages/coach-plan-list/coach-plan-list",
     "pages/coach-plan-edit/coach-plan-edit",
