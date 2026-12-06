@@ -56,9 +56,9 @@ async function getOrCreateRegistrationUser(
     return { user: currentUser, userReference, created: false };
   }
 
-  const createdAt = repository.db.serverDate();
-  const user = {
-    _id: userId,
+  const createdAt = new Date();
+  /* .doc(userId).set() 的 data 中不能再写 _id，否则真实云数据库会拒绝写入 */
+  const userData = {
     status: USER_STATUS.PENDING_PROFILE,
     roles: [],
     pendingProfileType: profileType,
@@ -66,8 +66,12 @@ async function getOrCreateRegistrationUser(
     updatedAt: createdAt,
     schemaVersion: 1
   };
-  await userReference.set({ data: user });
-  return { user, userReference, created: true };
+  await userReference.set({ data: userData });
+  return {
+    user: { _id: userId, ...userData },
+    userReference,
+    created: true
+  };
 }
 
 module.exports = {

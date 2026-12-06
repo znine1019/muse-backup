@@ -142,7 +142,7 @@ function createProfileActions({ repository }) {
         currentUser._id,
         String(nextSubmissionCount)
       );
-      const submittedAt = repository.db.serverDate();
+      const submittedAt = new Date();
 
       await profileReference.set({
         data: {
@@ -151,7 +151,7 @@ function createProfileActions({ repository }) {
           reviewStatus: REVIEW_STATUS.PENDING,
           reviewComment: '',
           submittedAt,
-          updatedAt: repository.db.serverDate(),
+          updatedAt: submittedAt,
           currentReviewId: reviewId,
           submissionCount: nextSubmissionCount,
           schemaVersion: 1
@@ -167,15 +167,15 @@ function createProfileActions({ repository }) {
             profileType: ROLES.STUDENT,
             status: REVIEW_STATUS.PENDING,
             comment: '',
-            submittedAt: repository.db.serverDate(),
-            createdAt: repository.db.serverDate()
+            submittedAt,
+            createdAt: submittedAt
           }
         });
       await userReference.update({
         data: {
           status: USER_STATUS.PENDING_REVIEW,
           pendingProfileType: ROLES.STUDENT,
-          updatedAt: repository.db.serverDate()
+          updatedAt: submittedAt
         }
       });
       await transaction
@@ -191,7 +191,7 @@ function createProfileActions({ repository }) {
             metadata: {
               requestedTrainingGroupId: profile.requestedTrainingGroupId || ''
             },
-            createdAt: repository.db.serverDate()
+            createdAt: submittedAt
           }
         });
 

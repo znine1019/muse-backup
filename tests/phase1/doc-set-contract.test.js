@@ -47,3 +47,35 @@ test('training group, student profile, and review set payloads keep ids only in 
   assert.equal(/_id:\s*profileId\s*,/.test(profileSource), false);
   assert.equal(/_id:\s*reviewId\s*,/.test(profileSource), false);
 });
+
+test('registration account creation writes user data without _id', async () => {
+  const {
+    getOrCreateRegistrationUser
+  } = require('../../cloudfunctions/api/lib/registration-account');
+
+  const captured = {};
+  const documentReference = {
+    async get() {
+      return { data: null };
+    },
+    async set(payload) {
+      captured.data = payload && payload.data;
+    }
+  };
+  const transaction = {
+    collection() {
+      return { doc() { return documentReference; } };
+    }
+  };
+  const repository = { db: { serverDate: () => new Date(0) } };
+
+  const result = await getOrCreateRegistrationUser(repository, transaction, {
+    userId: 'usr_hotfix_probe',
+    profileType: 'student'
+  });
+
+  assert.equal(captured.data._id, undefined);
+  assert.equal(Object.prototype.hasOwnProperty.call(captured.data, '_id'), false);
+  assert.equal(result.user._id, 'usr_hotfix_probe');
+  assert.equal(captured.data.status, 'pending_profile');
+});
