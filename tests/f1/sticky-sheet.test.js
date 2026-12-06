@@ -41,6 +41,11 @@ test('R10-1: app.wxss 底部抽屉采用 flex 三段结构（85vh 上限、安�
     '底部操作区必须常驻且避开 iPhone 底部安全区'
   );
   const wxssNoComments = wxss.replace(/\/\*[\s\S]*?\*\//g, '');
+  assert.match(
+    wxss,
+    /@keyframes jg-enter-fwd-kf\s*\{[\s\S]*?100%\s*\{[^}]*transform:\s*none/,
+    '页面入场动画结束必须归位 transform: none，避免破坏后代 position: fixed 抽屉与底栏的视口定位'
+  );
   assert.ok(!/position:\s*sticky/i.test(wxssNoComments), '禁止使用小程序不可靠的 position: sticky');
   assert.ok(!/display:\s*grid/i.test(wxssNoComments), '禁止使用 CSS Grid');
   assert.ok(!/backdrop-filter|filter:\s*blur/i.test(wxssNoComments), '禁止使用模糊滤镜');

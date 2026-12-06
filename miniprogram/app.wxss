@@ -1106,7 +1106,7 @@ page {
 .jg-btn::after { border: none; }
 .jg-btn:active { transform: scale(0.97); opacity: 0.9; }
 .jg-btn-block { width: 100%; }
-.jg-btn-sm { min-height: 88rpx; padding: 0 22rpx; font-size: 24rpx; }
+.jg-btn-sm { width: auto; min-height: 88rpx; padding: 0 24rpx; font-size: 24rpx; white-space: nowrap; }
 .jg-btn-accent {
   background: var(--jg-cta-bg, #3B5BFF);
   color: var(--jg-cta-text, #FFFFFF);
@@ -1721,14 +1721,14 @@ page {
 }
 @keyframes jg-enter-fwd-kf {
   0% { opacity: 0; transform: translateY(18rpx); }
-  100% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 1; transform: none; }
 }
 .jg-enter-back {
   animation: jg-enter-back-kf 260ms var(--jg-ease) forwards;
 }
 @keyframes jg-enter-back-kf {
   0% { opacity: 0; transform: translateX(-18rpx); }
-  100% { opacity: 1; transform: translateX(0); }
+  100% { opacity: 1; transform: none; }
 }
 .jg-view-in,
 .jg-content-in {
@@ -1736,14 +1736,14 @@ page {
 }
 @keyframes jg-view-in-kf {
   0% { opacity: 0; transform: translateY(14rpx); }
-  100% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 1; transform: none; }
 }
 .jg-rise {
   animation: jg-rise-kf 320ms var(--jg-ease) forwards;
 }
 @keyframes jg-rise-kf {
   0% { opacity: 0; transform: translateY(22rpx); }
-  100% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 1; transform: none; }
 }
 
 /* 列表错峰入场 */
