@@ -16,6 +16,14 @@
       "version": "73fc4fedde274d314d6763ee8094e5ad8f569cb5689d9589b63b5a4d0ba16685",
       "source_url": "https://www.benchleader.com/og/c/state/current"
     },
+    "2366d0a7d7a3aebfdd6e7ce80174603c13da641d83bebe9faa23b2ee0927e063": {
+      "path": "workspace/feed/media/3p/57f9ef4c0e9818ff67f7c372a65e90a269dae3ab29618368b8185b1d6e399ea9/hero.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 72196,
+      "modified_ms": 1796485405617,
+      "version": "26ea7fbb4cbdbf832a6575b908cd54fb5a0125548c0ebc9dbec0f2745308a90e",
+      "source_url": "https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc5/2026-12-05_teaser_qwen4.jpg"
+    },
     "29ecac9d3d0511e7cb1dd406dbfb28a2bc6d182c3a4da59892bce30f73e5363b": {
       "path": "workspace/feed/media/3p/0cb8aee68d1efad1b18cf2928f44123f6e1ab5ec563332b882eab9c197843a6e/hero.webp",
       "mime_type": "image/webp",
@@ -31,14 +39,6 @@
       "modified_ms": 1796161424567,
       "version": "d3c1d7039feac1255354ea7967ccc672880a3bcce7ee9571418dde866cd517c6",
       "source_url": "https://toughasia.com/wp-content/uploads/2026/12/featured-12.jpg"
-    },
-    "3026adad8dc3b4ac29c18c806a8911b05803d9694d68ba96a2698776c69e2598": {
-      "path": "workspace/feed/media/3p/9956d914d10d41a384f9b841e6824cccfd6c2909868a73d875cb4611bcdb3299/hero.png",
-      "mime_type": "image/png",
-      "size_bytes": 173193,
-      "modified_ms": 1795614276396,
-      "version": "7298d7fd972df9542775f719243489bba9f1563b63ed7140f6594f18edd8de44",
-      "source_url": "https://antigravity.google/assets/image/blog/mcp-apps-location-side-panel.png"
     },
     "3cb2455aaf617c3a5512ca49b46bd5839ea6ac5d1d07b9274058e495eb21f067": {
       "path": "workspace/feed/media/3p/397a537ad2b59824aec6a3a4ce9080646f0ab5101229008556320bd2a2d5b0f3/hero.jpg",
@@ -56,14 +56,6 @@
       "version": "c8918d488b7e6e6c90e7e1e163fbdaae98d6a88c4ac538aa16422a19515baaa6",
       "source_url": "https://www.aljazeera.com/wp-content/uploads/2026/11/afp_6b0d278b83db-1796024203.jpg?resize=770%2C513&quality=80"
     },
-    "4427a5cf0c9eae729690e004942442bf581b47387254dda43a0ea0578e75518d": {
-      "path": "workspace/feed/media/3p/e9ec6fcc119aeb07f75193c81f989a1381d59693573285309655430eb86339c7/hero.png",
-      "mime_type": "image/png",
-      "size_bytes": 36374,
-      "modified_ms": 1795671880869,
-      "version": "7ebb159ed12dbe3fc739461d59bb7b57e7f5d635f55c806944f56244a57dfafa",
-      "source_url": "https://www.benchleader.com/og/c/benchmark/gdpx"
-    },
     "4afe015662a6d87230b0e60d9de139228394d569d5ee820392b6bfb1111f3c86": {
       "path": "workspace/feed/media/3p/d47f63e7c4bec775e52131a1d6b0cddb9af4594f93ecaf4a1df870b6a56b2ce8/hero.jpg",
       "mime_type": "image/jpeg",
@@ -71,22 +63,6 @@
       "modified_ms": 1795988671065,
       "version": "a1bd3ce6294e140162d9a64bd4c8163fc910510b51dee80d5f887c7281e966e5",
       "source_url": "https://cdn.tiebreakertimes.com.ph/wp-content/uploads/2026/11/UAAP89-Athletics-Championships_-800m-Womens-Finals_-MAGTUBO-RAMADAN-08318.jpg"
-    },
-    "50faa65cd85735289e0dabfdf23fc23339ef2e99261c4d9147ea6871af3d96f2": {
-      "path": "workspace/feed/media/3p/cc0e7e5b206b083e0c22f39c8e28801313755a172beb27fe12058ec39315591e/hero.webp",
-      "mime_type": "image/webp",
-      "size_bytes": 47904,
-      "modified_ms": 1795664752829,
-      "version": "cc2ef7b99e5cd8e9ec722ffbc0d992cbb1923e90ab9babf21c7403b31099b047",
-      "source_url": "https://scontent-ord5-2.xx.fbcdn.net/v/t51.82787-0/930588988_18031586204869455_702391820362648628_n.webp?_nc_cat=104&ccb=1-7&_nc_sid=5b3566&_nc_ohc=t7u96E3ZRIcQ7kNvwHKx02_&_nc_oc=AdroSiIJdhtT3y3t969aFn14LU2JV1qUNR285Dkgz-YBm7R9FMOCR-7ptDQxbuNwT8hbVVSNCz8100nzjzhAkFa9&_nc_zt=23&_nc_ht=scontent-ord5-2.xx&_nc_gid=ffp4u7I6-J7xQX4nm_fUMA&oh=00_AQSvI0-M71DwKoG1WXM6E5ynFE6-9ViuBKldKLfaCnTK0A&oe=6B0D7927"
-    },
-    "60ab0f239834cea3da432d72ba419ebea8a8f2459c934f3250d3a0534cb6a62e": {
-      "path": "workspace/feed/media/3p/69cbc13fd1b74fbf86336c9292f224b9465255b92fcbff499944372b0bd5c7e3/hero.webp",
-      "mime_type": "image/webp",
-      "size_bytes": 76754,
-      "modified_ms": 1795664753072,
-      "version": "a4a7d6169286bca7cc415305896f053e52e9949dbfccfc05576a59b01d23d458",
-      "source_url": "https://scontent-ord5-2.xx.fbcdn.net/v/t51.82787-0/931505855_18031586201869455_8213969939913618426_n.webp?_nc_cat=107&ccb=1-7&_nc_sid=5b3566&_nc_ohc=mMaT-3_3JdoQ7kNvwHGvoR-&_nc_oc=AdrMi36CcbP6X1TxOhwPEe_3wFpLxqho8oxQoYcvHuiqHZvdLfPjGvc783fMyyh2BUf1weZjXhn0F2FM1pd_CY9N&_nc_zt=23&_nc_ht=scontent-ord5-2.xx&_nc_gid=ffp4u7I6-J7xQX4nm_fUMA&oh=00_AQTqs0cP3QmyT1G7-C09W7ADvQRvlJdDhCZRz7-5-qj21Q&oe=6B0D7AD5"
     },
     "622e45b5707a237c9e5397d254705bcd4b7886ebcbe2ceff90517f45535f8fd3": {
       "path": "workspace/feed/media/3p/a45093f853139381edaad9327c007b64838ea1c983d40ae53476becd7b27e0b2/hero.jpg",
@@ -96,6 +72,14 @@
       "version": "e1c1479bf8b6cdc043d7b3330d7a37c51ee1c45d789a1ee9bd8a4c8994755bcd",
       "source_url": "https://i.gzn.jp/img/2026/12/02/amazon-ergo/00.jpg"
     },
+    "6b453fabae50c6d6354bdc272ed0f40ef3b2839d20639641e2fb279f3c584773": {
+      "path": "workspace/feed/media/3p/a80ea5433406d68512663175ecc59a009d3d68cfb0cdcb5ffc6da38c190145d0/hero.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 56909,
+      "modified_ms": 1796355800494,
+      "version": "b60cba83b3442abcabc39ec9bf9d135bc5c005d8a6a7e792167da5f484739ed4",
+      "source_url": "https://assets.aws.worldathletics.org/large/69f758df6f23182b2dea7721.JPG"
+    },
     "6d9fd1ec1e228fd64d183d1ce3ce88c3373e0793f256764f828d6d08f4edc5a3": {
       "path": "workspace/feed/media/3p/c91a30c31ca7cfc55784bc4d8c5fc9d6c45b4c03b79811b1a36cec50d2e82e0d/hero.jpg",
       "mime_type": "image/jpeg",
@@ -104,29 +88,13 @@
       "version": "2f60b5a3e49d7405c4f0dcdada3238ba1f9005215fa2203c9a273e245b495455",
       "source_url": "https://www.bjq.gov.cn/xwzx/tzgg/202611/W020261126574403712911_ORIGIN.jpg"
     },
-    "707905b16affdc786cb9fd3dc5ce843dd1e0aae3d861c61f160b32a33cdd4119": {
-      "path": "workspace/feed/media/3p/80413c9f92ff6711152bb1ff0e5b40526415db1869281ffcc68e623f011e6699/hero.jpg",
+    "7eca9785b32eb3e839e328719f4841f605187ed356d575252cfe982cd9eacccc": {
+      "path": "workspace/feed/media/3p/03540c16f67b788232a91d77ab7691e83e9fc5b32cb388499b572ce89cbbf0a0/hero.jpg",
       "mime_type": "image/jpeg",
-      "size_bytes": 81630,
-      "modified_ms": 1795686170109,
-      "version": "2fe34a4471b939d5a05cd2ac5c6d7c2654e22add1d674fc3f2aa9aff885b3659",
-      "source_url": "https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc5/chatgpt-limits-teaser.jpg"
-    },
-    "79bebe14ff1bf9a9e3168a529ca3f612ebc8b6a374e9feefaf3c2834de59a70e": {
-      "path": "workspace/feed/media/3p/4a279d54e5a48fc5802184c13f7881722c9a3ff9e44df255b09cf780411111e2/hero.webp",
-      "mime_type": "image/webp",
-      "size_bytes": 87188,
-      "modified_ms": 1795599865481,
-      "version": "bc911a74e201cfcb019ca541741663387ee506529523cbc16fd5587d16c1cad9",
-      "source_url": "https://www.chromegeek.com/wp-content/uploads/2026/11/cover-gemini-4-carbon-antigravity-ai-pro.webp"
-    },
-    "7c11b7d8a59b5d5331121113530f3d0cb0bf18ae7358b9c1ff980a007d40addf": {
-      "path": "workspace/feed/media/1p/d9bf1f664edb5dbf8562d6962a91fe54808d7fa446e49d4a3795844f37019bd6/image.jpg",
-      "mime_type": "image/jpeg",
-      "size_bytes": 353465,
-      "modified_ms": 1795794322805,
-      "version": "7d5f21c959efd7051ee1ac62195cda6118210314391726b2dab9a9e9de0b0b17",
-      "source_url": "https://scontent-sjc6-1.xx.fbcdn.net/v/t51.82787-0/934071471_18193844128406654_1616361561940029843_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=5b3566&_nc_ohc=4axCZ1LNoq4Q7kNvwGRiIt3&_nc_oc=AdrfNpcCvzjXkBOFC9HrWJr1AU5p0YopgABB2FE2uJijmjCbgIOdaGf6cmnZnCYETL-oGKBHCn-g2qiiO0tbNvP0&_nc_zt=23&_nc_ht=scontent-sjc6-1.xx&_nc_gid=CNo0xcymIZzVGx8xUXFMCQ&oh=00_AQVOvShfJ-JhaxvtQKCaWlPV0Jtci1bv-UYwNTJ1oA2QAQ&oe=6B0F698B"
+      "size_bytes": 239264,
+      "modified_ms": 1796485405620,
+      "version": "f742869e5c459991d85c0393e5203ac153e0b2800bdab3e0858e7b0890af6f2b",
+      "source_url": "https://cdn.wccftech.com/wp-content/uploads/2026/12/Benchmarks-2048x1365.jpg"
     },
     "880e74ed09f8183329dc9dd8d2061b946240419a53a070420772831eca86fd38": {
       "path": "workspace/feed/media/1p/5c63f48c844f599c95605c0b5402b97d286b72d954a84e4367e6755d8ccde257/image.jpg",
@@ -136,14 +104,6 @@
       "version": "462255c90aac4ccd2b188ff50e38b92982285702f0f76061db131a9df2243c68",
       "source_url": "https://scontent-lax3-2.cdninstagram.com/v/t51.82787-15/926685213_17999091726105921_3194847646028324972_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMiJ9&_nc_ohc=3owMS5W8sxIQ7kNvwFH3G74&_nc_oc=AdqqxeWiTQBBZsfzOt-Q5BJiRjuByhVZkwwvLJ3iJrtXnVrLn914BB4QdV6nQNvRdyIq8ZnmfjMOA6eiaZuYRGaY&_nc_zt=23&_nc_ht=scontent-lax3-2.cdninstagram.com&_nc_gid=4aBO04F5i48JUHfbw8MkTg&_nc_ct=RQgsPBUKFQIAAAA&oh=00_AQVgCexIFMQjzQUjecolIByJKOsit0hn99WsKnREsOPfbA&oe=6B112440"
     },
-    "8d822bf8f0a7a041f7360213772fc29ba5a45db2befa2111d5f2ca021071740a": {
-      "path": "workspace/feed/media/3p/a3c688250d15bde6f1e4deefa600696f1acf6a54f4d7e892acef7c32b9bf2703/hero.jpg",
-      "mime_type": "image/jpeg",
-      "size_bytes": 287631,
-      "modified_ms": 1795707835465,
-      "version": "8f44514261e9b02fed4f8d1c93ad622baf572e645db5fbeb52f61196ef2b191e",
-      "source_url": "https://images.mykhel.com/img/2026/11/bimstec-u23-athletics-35921795706262.jpg"
-    },
     "9ca4439efcde99e82f3c328f0fe3bb29506b23a150baf4befd3e4448fd7fa438": {
       "path": "workspace/feed/media/3p/5cc5697b57e7861313298b9657e91a84aa2280d0b0447f6616e9b50313e202fd/hero.jpg",
       "mime_type": "image/jpeg",
@@ -151,14 +111,6 @@
       "modified_ms": 1795988671074,
       "version": "5acb993a5f943fd502c04b55ae7f7e0f3e404f8c5edb1da38ee1b9bc8923899c",
       "source_url": "https://cdn.tiebreakertimes.com.ph/wp-content/uploads/2026/11/UAAP89-Athletics-Championships_-100m-Mens-Finals_-JARDIN-Kent-07926.jpg"
-    },
-    "a2a80b1a6e966a28933d6fead619825feea3ef300c63a92e16e6babf7f3d5d9a": {
-      "path": "workspace/feed/media/3p/35a5f5452e26fd6883dc7d540b5082de8177d9ee71e28b5dc792c492d22ee708/hero.jpg",
-      "mime_type": "image/jpeg",
-      "size_bytes": 110761,
-      "modified_ms": 1795621439321,
-      "version": "094b1d0238aa6e0123b682086ca5ca9ab96dab14339e97dfffd29bd1e0b81ccf",
-      "source_url": "https://d2lnbwhcsmj8tp.cloudfront.net/ianslive_watermark/202611254025181.jpg"
     },
     "a2d4cd63229052ad39d571b5776915eaa8885d63250741935f3ad433cc04d7df": {
       "path": "workspace/feed/media/1p/556682f8ad6c8ce0ed2202d5eb05d3cb26f0a76c1567f245c73cfebdd55e1f70/image.jpg",
@@ -168,14 +120,6 @@
       "version": "33ddbeb79415d936da0726973400233a279c881dad0812f13b3bc9fa355d21ac",
       "source_url": "https://scontent-lax3-1.xx.fbcdn.net/v/t39.30808-6/933122303_1826123772846417_8772954025740355728_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=109&ccb=1-7&_nc_sid=f102d1&_nc_ohc=X7jE1WJPrHIQ7kNvwGKJudC&_nc_oc=Adr85O61KxPsY_VnEqgwbtmKpaq5fdpM0cLPd7ud-Itogf6Bd1g6Qcq7OkqpsArpL7v6KLSJqVHUQ1P0TcapgLon&_nc_zt=23&_nc_ht=scontent-lax3-1.xx&_nc_gid=6myJHP2h5PRTVnyvQ_PhkQ&oh=00_AQVZ9DJfHapf0O2hr26XsZUJLq6uCfWMaWkpqkt15kt9tA&oe=6B10C454"
     },
-    "a82236ef37b659e193f68d9093d3a826b799675c37292325f232675d801991da": {
-      "path": "workspace/feed/media/3p/857ad67d11359e2049be0a03891c9720129e93cb606baf141aa0d0deda3c15fd/hero.webp",
-      "mime_type": "image/webp",
-      "size_bytes": 30998,
-      "modified_ms": 1795635868313,
-      "version": "ea1a3480f190a6c115d58f5d0a5b913f4e60d648f0027c8377966463615f45b4",
-      "source_url": "https://www.courtkick.com/pictures/blog/big/mastering-the-art-of-the-perfect-sprint-start_4.webp"
-    },
     "a86b4449c571f36beb09f500033f26db465670b0868658fd541d227dbb33cf19": {
       "path": "workspace/feed/media/3p/9d4f3c2009a5a630bde067523d68df268e197f5947861727c22da6e3f0dee440/hero.jpg",
       "mime_type": "image/jpeg",
@@ -183,22 +127,6 @@
       "modified_ms": 1796075031321,
       "version": "0a862a106a8ce03322449483b240447ff92b6f01e3bc35525c2151a043fa97a3",
       "source_url": "https://assets.aws.worldathletics.org/large/6b0c8a3deb0a53661656da94.jpg"
-    },
-    "a9eb863b7346183f3d84514588ad7403eef3ab548141dbe3231640c53728bb0d": {
-      "path": "workspace/feed/media/3p/e2a3ce306e4fbb961a6a80ed045555189e37159c8eee36c3c813423156e468c5/hero.jpg",
-      "mime_type": "image/jpeg",
-      "size_bytes": 54617,
-      "modified_ms": 1795679066081,
-      "version": "0653f48354e0612252d48e01b0307bdc2f0e417d7dd0579e9b83d8dfe67be42b",
-      "source_url": "https://static.toiimg.com/thumb/msid-136179009,width-1280,height-720,resizemode-6,overlay-toi_sw,pt-32,y_pad-600/photo.jpg"
-    },
-    "ab5fe4e8b01a92ff1dca3ba6e8422b69ad06cd799e2fbfd3ed5a6e7d07526084": {
-      "path": "workspace/feed/media/3p/6ebbe672ef08dbea67c4dbc73fe3e22ab762142900fe6c64bfe1cc6def893805/hero.webp",
-      "mime_type": "image/webp",
-      "size_bytes": 89076,
-      "modified_ms": 1795635868320,
-      "version": "01fc5795073a46ce19129d73f9ea1ff738a0c93247ca1dc8ba6c2bb2ef4135d6",
-      "source_url": "https://www.courtkick.com/pictures/blog/big/mastering-the-art-of-the-perfect-sprint-start_2.webp"
     },
     "b5774e9bd0f9988a00968bcb738196c7d8aaef852672cdec6f44f101eb243ea8": {
       "path": "workspace/feed/media/3p/b96ce87eedc0a8bd41e81eff245af8f7222a496c4619df5a4606c726a054c0e9/hero.jpg",
@@ -208,21 +136,21 @@
       "version": "72c3ab382167d96ac896406e5867cbe65dd69ddbbe3334426fdb0035afbbfb36",
       "source_url": "https://image-cdn.essentiallysports.com/wp-content/uploads/imago1066678601h.jpg.jpeg"
     },
-    "ba9a99fb71f93ab6ed194ba2ffad796a2ba426c1ec543da0e49af1be862e58cd": {
-      "path": "workspace/feed/media/3p/5f9b3bebef1105b7800297b968ac075ceb33ff63d00f5c3ac85bb2467e0f886e/hero.png",
-      "mime_type": "image/png",
-      "size_bytes": 125322,
-      "modified_ms": 1795750991657,
-      "version": "af2714a7705e9addcf5d44cd7d2bdd1351c6bec60c6bb4191bd11241d46f8bce",
-      "source_url": "https://sakana.ai/assets/namazu-small/benchmark.png"
+    "be5c48d7d2450f1a79538ed4ba5b7121bfc53a0da262f7b568d1453073f90198": {
+      "path": "workspace/feed/media/3p/bb7612c53232d4d0bf6cfa0ebc46c7307e438ee17bbb08a0d9217b0bf6880555/hero.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 414667,
+      "modified_ms": 1796312569186,
+      "version": "560c91509610a31cd9722361e4b858619996ce05f1ffab1a5c6c8fa2c75b700d",
+      "source_url": "https://www.usatoday.com/gcdn/authoring/authoring-images/2026/12/03/USAT/93067901007-xxx-usat-1373788-004282.JPG?crop=5331,3000,x0,y363&width=3200&height=1801&format=pjpg&auto=webp"
     },
-    "bf6a6746a72fe3178a766a0dc542fb79d5de97f26ca5a7cd52d08dc6df528cc1": {
-      "path": "workspace/feed/media/3p/cc6f5deedfbee7a19908a8e2487e2bb401434829e33cbfd3dd804013b68512f8/hero.webp",
-      "mime_type": "image/webp",
-      "size_bytes": 31846,
-      "modified_ms": 1795664753666,
-      "version": "d7980b6bddd8f77c2d6704e32a25033b348805d65de61e6e15beb150827794fa",
-      "source_url": "https://scontent-ord5-2.xx.fbcdn.net/v/t51.82787-0/928077388_18031586243869455_3163746949826953925_n.webp?_nc_cat=110&ccb=1-7&_nc_sid=5b3566&_nc_ohc=AGdTqK3SN6gQ7kNvwGjP86W&_nc_oc=AdrE3bBkdEPqqG4ldBFd8C0g0JfTtrUj07ETEJhKsSEtrC2B87yRa17-EtsYubDTPrkbb9S_sjXM6WoClSRykhyr&_nc_zt=23&_nc_ht=scontent-ord5-2.xx&_nc_gid=ffp4u7I6-J7xQX4nm_fUMA&oh=00_AQTLGPCrQDt1ShngdDwQlNZk5Xf3F7rFKwZSd9bQfz4FBw&oe=6B0D8A09"
+    "c2445eb1e7b7b9848cc96982d40173f7a4fbcf590fb1bb661c73fe35566658b0": {
+      "path": "workspace/feed/media/3p/0c5e224eb629b76df14e7f136e1eda50cbf2f9662ca6a03ab2d8069099600ad6/hero.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 186289,
+      "modified_ms": 1796442186972,
+      "version": "c0c8b621fe0c3e760e21a8f9d7d0171d3242b845d5bef09d32d8503b56b2e582",
+      "source_url": "https://storage.googleapis.com/origin-awsassets.nst.com.my/images/socialmedia/F3762537F39995DDF09EF58230304FFC_data_0.jpg"
     },
     "c2aaba01d1d368c55e73fa3e77a26458e28c66db951cc82dc9c17a24bf883f7c": {
       "path": "workspace/feed/media/3p/fddf82a0928eeefa52ad42d9fd1c7287dc111e7a59bc0f138c209002729085cf/hero.png",
@@ -240,22 +168,6 @@
       "version": "f4e90ef7e99e653260cefd771e3e7d05e4cbe25e7d3df8ba9c9a88be2450b852",
       "source_url": "https://cdn.tiebreakertimes.com.ph/wp-content/uploads/2026/11/UAAP89-Athletics-Championships_-100m-Womens-Finals_-PONCE-Shane-07845.jpg"
     },
-    "c72630ba30ca99968cc7ae90599ef833ae717a98d3af5226dea3818f421f795d": {
-      "path": "workspace/feed/media/3p/9705fac29b6f2f37006bcfd0264aca44da8e5c83c9c4d2399dcef476a545dd02/hero.jpg",
-      "mime_type": "image/jpeg",
-      "size_bytes": 267767,
-      "modified_ms": 1795715115741,
-      "version": "5f8c23dbad097c598e1a230e0b2a35d8ea3159b208ed1871b0ace9e721738503",
-      "source_url": "https://cognition.com/images/swe-2-1/cover.jpg"
-    },
-    "d448f010f0a1de75619577cd8d212bf6a02307ad53d4c7da973025de68fe0d12": {
-      "path": "workspace/feed/media/3p/1776022f95493ad8f16be06aae4b99394af2e7b213ef7147c2fa5e984d6018ef/hero.jpg",
-      "mime_type": "image/jpeg",
-      "size_bytes": 181794,
-      "modified_ms": 1795628597714,
-      "version": "ea3e4593ef80ae12efa0b37a5aab3ef6bdb846de69497fe49597a4c08fa7f601",
-      "source_url": "https://nokiapoweruser.com/wp-content/uploads/2026/11/google-deepmind.jpg"
-    },
     "ddfdfc1a8c81a77f6765e65353b417f44e59230bc7ccc29cd627d203ded0c000": {
       "path": "workspace/feed/media/3p/beeee6cde19df03d1309ad363f80f6d90f8ba056275daf841a59cdc14a4d20e1/hero.webp",
       "mime_type": "image/webp",
@@ -264,37 +176,13 @@
       "version": "05d62dc04c880267a9313d4b5764d7fe2f8f045cad2fa599a97a77503e46366b",
       "source_url": "https://www.chromegeek.com/wp-content/uploads/2026/11/antigravity-pricing-carbon-ai-pro.webp"
     },
-    "e01774c13e73c0a8e4e5e0aa38f643ede7453a3f4beee3ca564e51d276e03ad8": {
-      "path": "workspace/feed/media/3p/bd66a6c2e5417a6917c2ebfaa99827e5f71a5b17110ef3f5919e47c0cdded86b/hero.png",
-      "mime_type": "image/png",
-      "size_bytes": 82130,
-      "modified_ms": 1795643000394,
-      "version": "975a2516bf7c42353c23d9452cbfb882e6cb4b83b58b04307c59c61a5c46d534",
-      "source_url": "https://benchplot.com/og.png"
-    },
-    "e1657bebeefbb5100d077c75384ef09f05673937e19ed6b6352b20b70d278d98": {
-      "path": "workspace/feed/media/3p/eb1b1dac46b1685b2ae1e744ce8a4b631c4dd9d110285a5778617125bcdcdb1d/hero.png",
-      "mime_type": "image/png",
-      "size_bytes": 39060,
-      "modified_ms": 1795657470832,
-      "version": "a45e328f64a43b463c223dc1d44f04516aa6efa2c5a5d080c9e6811ea88930d5",
-      "source_url": "https://unifybench.ai/social/unifybench-v1.png"
-    },
-    "ed34d0affbf6ddbf561455f294f5ae1dafd39abe7be9646788368f40c6bbb99d": {
-      "path": "workspace/feed/media/3p/aff7842ed325c0d4fd03fe3e1130e6ecec5e8b5fb48287f15629ab022dcb3f51/hero.png",
-      "mime_type": "image/png",
-      "size_bytes": 235859,
-      "modified_ms": 1795614276350,
-      "version": "b900b1a17750385a6fc205a08b5590d8c947cfa8f92eff57e4e9b6f28759a642",
-      "source_url": "https://antigravity.google/assets/image/blog/mcp-apps-in-antigravity-wide.png"
-    },
-    "f6877cabfbd42e64259ae55f9e9060df3cff41ead7e923dabe62e17844de1791": {
-      "path": "workspace/feed/media/3p/e7dbed6e0127ca0699b7c86bca4bf5df7afb05bc2bf13249770726a087403f82/hero.webp",
-      "mime_type": "image/webp",
-      "size_bytes": 81586,
-      "modified_ms": 1795664753519,
-      "version": "0f0efa7ee62225f97c71f148ca3b1b0eca5468bfc058e90f7b1111926cdda2e1",
-      "source_url": "https://scontent-ord5-1.xx.fbcdn.net/v/t51.82787-0/927644333_18031586225869455_1139748638124709465_n.webp?_nc_cat=106&ccb=1-7&_nc_sid=5b3566&_nc_ohc=h8yi9ZNEAh4Q7kNvwEDFP4s&_nc_oc=AdqR88L0Aqqj22nASXGpba-S6wjmfPOhtg5Z8ikZmE8JnzN1Bmrz0OPScd9K2zXwQdj4eLLBeVrUy9ezFc_VpvIE&_nc_zt=23&_nc_ht=scontent-ord5-1.xx&_nc_gid=ffp4u7I6-J7xQX4nm_fUMA&oh=00_AQS575XbOaGc6uQnWpg3lLwOpc8Blsx0LntqlPN1uY-HCA&oe=6B0D7DE0"
+    "fe98468bb4b325f5ad22d9a632fccd97aad4e167ef4c0fb338ee6730ee6b960d": {
+      "path": "workspace/feed/media/3p/9b8d2c18a9e90556eff5f51136c5c113b39bf4aff60bc343c21ce99d44debcce/hero.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 41781,
+      "modified_ms": 1796269446916,
+      "version": "7b6dc53f5bc56ddaf64a814129dcea18fc577abd1bbcebb6312a4aea17b7cde2",
+      "source_url": "https://dam.mediacorp.sg/image/upload/s--XgjVBNoW--/c_fill,g_auto,h_676,w_1200/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/v1/one-cms/core/2026-12-02T191229Z_1_LYNXMPEMB11WA_RTROPTP_3_ATHLETICS-AWARDS.JPG?itok=Mnj37-45"
     }
   }
 }

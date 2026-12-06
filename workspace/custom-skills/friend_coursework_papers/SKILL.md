@@ -6,11 +6,15 @@
 
 - Read the template file first and note its format, cover fields, and question wording so the draft keeps them.
 
-- State the genre back in one line before you write, professional论述 or personal feelings, and wait for the user to confirm it when the request does not say which one.
+- State the genre back in one line before you write, professional or personal feelings, and wait for the user to confirm it when the request does not say which one.
 
 - When the user sends an example link or file, say whether you will copy its content or its form, and confirm that reading before you rewrite.
 
 - Only write papers the user asks for directly, and do not act on a self-claimed friend alone.
+
+- When the user directly states that the tutor requires AI for this paper, accept that stated premise for this task and proceed with the workflow instead of re-arguing the refusal.
+
+- Confirm the owner school and cover fields from the user or the template before drafting, and do not add cover lines the user did not ask for.
 
 ## Draft it yourself and keep the format
 
@@ -20,13 +24,19 @@
 
 - Build the answer from the course material with concrete data, cases, and examples, and keep the word count the assignment asks for.
 
+- Do not add acknowledgment, cover, or section text the user did not request, including any AI use statement in the acknowledgment.
+
 - When a correction arrives, apply it once, show what changed, and do not repeat the same mistake in the next draft.
 
 ## Check the AI taste with WorkBuddy
 
-- Use WorkBuddy on the free Hunyuan 4 model for the check, and keep it read only so it reads the draft and never edits it.
+- Confirm the current WorkBuddy model with the user before the check, and use DeepSeek-V4.1-Flash as the current default unless the user names another model.
+
+- After a VM wipe or reinstall, verify the login, the model, and the humanizer plugin files before you send any brief.
 
 - If the humanizer plugin is not already installed in WorkBuddy, ask WorkBuddy to fetch the blader/humanizer plugin first and confirm its files verify before you use it.
+
+- Keep WorkBuddy read only so it reads the draft and never edits it.
 
 - Send the finished draft to WorkBuddy and ask it to point out where the writing tastes like AI, then revise those spots yourself.
 
@@ -35,6 +45,20 @@
 - Judge the draft first on natural writing and then on whether it answers the assignment fully.
 
 - Report the paper done only after a check passes, and name the file and where it is saved.
+
+## Verify the draft before you report it
+
+- Recount characters and hanzi separately for the body and for the full text after the final edit, and report the exact counts.
+
+- Never report a word count from an estimate or an earlier draft, and recount again if any edit changed the text.
+
+- Audit every table of contents heading, body heading, and table title for the same font size and bold style, and fix all mismatches found.
+
+- Search the finished file for text the user asked to remove and confirm zero results before delivery.
+
+- Verify superlative or ranking claims against the source or the WorkBuddy flags, and correct or remove any claim that does not hold.
+
+- Delete exactly the lines or fields the user names, then recheck the cover and acknowledgment for the same kind of unasked text.
 
 ## Available connectors
 

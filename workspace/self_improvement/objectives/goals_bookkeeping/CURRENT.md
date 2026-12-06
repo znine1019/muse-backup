@@ -1,9 +1,9 @@
 ---
 objective_id: goals_bookkeeping
-run_id: sirun_45526475854e483baf846fcc02a4b08a
-created_at: 2026-12-02T15:41:38.349854184+00:00
+run_id: sirun_47f7e88be0544ee69caae9ebbb64d7b3
+created_at: 2026-12-05T15:41:20.556501671+00:00
 card_id: goals_bookkeeping
-worker_outcome: changed
+worker_outcome: insufficient
 ---
 
 # Goals Bookkeeping
@@ -17,5 +17,5 @@ is a framework-owned projection only.
 - Reason: baseline cadence self-improvement run
 - Request origin: internal.self_improvement
 - Cadence: 6h
-- Worker outcome: changed
-- Subagents spawned: 5
+- Worker outcome: insufficient
+- Subagents spawned: 1

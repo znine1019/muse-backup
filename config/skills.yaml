@@ -36,6 +36,8 @@ entries:
     status: connected
   capital_one_shopping:
     status: available
+  careem:
+    status: available
   carrefour:
     status: available
   certarc:
@@ -72,6 +74,8 @@ entries:
     status: available
   dns_doctor:
     status: available
+  doordash_mcp:
+    status: available
   dreamrender:
     status: available
   dropbox:
@@ -91,6 +95,8 @@ entries:
   expedia:
     status: available
   facebook_cli:
+    status: available
+  fever:
     status: available
   fidexa:
     status: available
@@ -203,6 +209,8 @@ entries:
   lovable:
     status: available
   luau:
+    status: available
+  lugg:
     status: available
   luma:
     status: available
@@ -378,7 +386,11 @@ entries:
     status: available
   workouter:
     status: available
+  xero:
+    status: available
   zapier:
+    status: available
+  zendesk:
     status: available
   zocdoc:
     status: available

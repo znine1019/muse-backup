@@ -1,0 +1,41 @@
+=== rebuild.sh Thu Dec  3 16:20:28 UTC 2026 ===
+清单 MANIFEST：91 个文件
+补包清单 MANIFEST：24 个文件
+重建时间：2026-12-04 00:20 CST
+主包：/home/hatch/workspace/your_files/muse-migration-2026-11-12.zip
+  文件数（不含目录）：92，解压后总大小：45754244 字节，zip 大小：11816512 字节，SHA-256：dc7233d2273c73a82ee690503788338cd848370c898d330c2de1138b1af154e5
+  memory.md 是否包含：yes，Gmail 上限（25000000 字节）是否满足：True
+补包：/home/hatch/workspace/your_files/muse-migration-2026-11-12-supplement.zip
+  文件数（不含目录）：25，解压后总大小：4938581 字节，zip 大小：4782873 字节，SHA-256：59e68334bf9d8000b47040b1e1837de477c1c7bb60c5e2e5af3e1a0a36d9a4a2
+  Gmail 上限（25000000 字节）是否满足：True
+REBUILD OK 2026-12-04 00:20 CST
+EXIT rebuild.sh: 0
+=== rebuild-gpt.sh ===
+GPT 包：24 个文件
+重建时间：2026-12-04 00:20 CST
+GPT 包：/home/hatch/workspace/your_files/gpt-data-package.zip
+  文件数（不含目录）：25，解压后总大小：29319977 字节，zip 大小：28759551 字节，SHA-256：e979a0227013af5fa2e01e97f46948516b0661e1e13385a83557f532d65ef87d
+GPT REBUILD OK 2026-12-04 00:20 CST
+EXIT rebuild-gpt.sh: 0
+=== rebuild-global.sh ===
+全局包暂存：2730 个文件（不含清单本身）
+重建时间：2026-12-04 00:20 CST
+全局包：/home/hatch/workspace/migration-backup/global-test.zip
+  文件数（不含目录）：2731，解压后总大小：570169063 字节，zip 大小：469517522 字节，SHA-256：16b16ada8f64b08ca4f635d8fda6b1e8dd1ab50fb352b37a3f04c0235d1f921a
+  发送方式：Drive 上传（超 Gmail 25MB 上限，不走邮件附件）
+GLOBAL REBUILD OK 2026-12-04 00:20 CST
+EXIT rebuild-global.sh: 0
+=== rebuild-nongithub.sh ===
+非 GitHub 数据包暂存：二进制 1307 个/812605761 字节（全局暂存 566 + .dat 741），敏感源 1 个/201272 字节，空间库 2 个/61440 字节，合计 1310 个文件，CHANGED=1
+zip 写入完成：/home/hatch/workspace/migration-backup/non-github-test.zip
+重建时间：2026-12-04 00:21 CST
+非 GitHub 数据包：/home/hatch/workspace/migration-backup/non-github-test.zip
+  类别1 二进制：1307 个文件，812605761 字节（其中全局包暂存 566 个，ChatGPT 导出 .dat 741 个/415115518 字节）
+  类别2 补包敏感源文件：1 个文件，201272 字节
+  类别3 空间 app.db 快照：2 个文件，61440 字节
+  收录合计：1310 个文件，812868473 字节（另含 README-标注.md 与 NON-GITHUB-MANIFEST.md）
+  zip 内文件数（不含目录）：1312，解压后总大小：813032724 字节，zip 大小：783340753 字节，SHA-256 前16位：b1ecd7190d54db08
+  内容总哈希：cc63252f0df629e3858fc12498b1a7ce393c00c7511b1b48a6158e41983ea882，CHANGED=1（1=内容有变化，每日任务需上传 Drive；0=无变化，沿用旧链接）
+  发送方式：Drive 上传（超 Gmail 25MB 上限，不走邮件附件），仅 CHANGED=1 时上传
+NON-GITHUB REBUILD OK 2026-12-04 00:21 CST CHANGED=1
+EXIT rebuild-nongithub.sh: 0
