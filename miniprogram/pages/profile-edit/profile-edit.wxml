@@ -8,12 +8,18 @@
 
   <view wx:if="{{loading}}" class="jg-skeleton jg-skeleton-card"></view>
 
-  <view wx:if="{{error && !loading}}" class="jg-state-err jg-shake">
+  <view wx:if="{{loadError && !loading}}" class="jg-state-err jg-shake">
     <view class="jg-state-err-t">档案加载失败</view>
-    <view class="jg-state-err-m">{{error}}</view>
+    <view class="jg-state-err-m">{{loadError}}</view>
+    <view class="jg-retry" bindtap="loadPage">重新加载</view>
   </view>
 
   <block wx:if="{{!loading}}">
+    <view wx:if="{{submitError}}" class="jg-state-err jg-shake jg-mb-12">
+      <view class="jg-state-err-t">保存失败</view>
+      <view class="jg-state-err-m">{{submitError}}</view>
+    </view>
+
     <!-- 01 // 专项与经历 -->
     <view class="jg-band jg-stagger jg-stagger-0">
       <view class="jg-band-head">
@@ -60,7 +66,7 @@
       </view>
     </view>
 
-    <!-- 02 // 体考目标（双列紧凑数字表单） -->
+    <!-- 02 // 体考目标（双列紧凑数字表单 + 实时单位/区间提示） -->
     <view class="jg-band">
       <view class="jg-band-head">
         <view class="jg-band-title-wrap">
@@ -80,8 +86,14 @@
           </view>
           <view class="jg-form-col">
             <text class="jg-form-col-l">数值目标</text>
-            <input class="jg-input jg-mono" type="digit" value="{{examGoal.targetValue}}" data-field="targetValue" bindinput="onExamGoalInput" placeholder="数值目标（可选）" />
+            <input class="jg-input jg-mono" type="text" value="{{examGoal.targetValue}}" data-field="targetValue" bindinput="onExamGoalInput" placeholder="如 11.5 或 1:50" />
           </view>
+        </view>
+
+        <view class="jg-field-hint">{{examGoalHint}}</view>
+        <view wx:if="{{examGoalError}}" class="jg-field-err">{{examGoalError}}</view>
+
+        <view class="jg-form-2col jg-mt-12">
           <view class="jg-form-col">
             <text class="jg-form-col-l">目标成绩</text>
             <input class="jg-input" value="{{examGoal.targetScore}}" data-field="targetScore" bindinput="onExamGoalInput" placeholder="目标成绩" />
@@ -135,7 +147,9 @@
         <view class="jg-field-row jg-mt-0">
           <text class="jg-field-label">测量日期</text>
           <view class="jg-field-body">
-            <input class="jg-input jg-mono" type="date" value="{{measuredAt}}" data-field="measuredAt" bindinput="onFieldInput" />
+            <picker mode="date" value="{{measuredAt}}" end="{{todayDate}}" data-field="measuredAt" bindchange="onMeasuredDateChange">
+              <view class="jg-input jg-picker jg-mono">{{measuredAt || '请选择测量日期'}}</view>
+            </picker>
           </view>
         </view>
 

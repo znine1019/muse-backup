@@ -1588,6 +1588,19 @@ page {
   margin-bottom: 16rpx;
   box-sizing: border-box;
 }
+.jg-field-hint {
+  font-size: 22rpx;
+  color: var(--jg-muted, #5A6678);
+  line-height: 1.45;
+  margin-top: 8rpx;
+}
+.jg-field-err {
+  font-size: 22rpx;
+  font-weight: 700;
+  color: var(--jg-danger, #D9304F);
+  line-height: 1.45;
+  margin-top: 8rpx;
+}
 
 /* ---------- 兼容旧 Deck 容器类（平滑承托未切换子页） ---------- */
 .jg-deck-page { min-height: 100vh; background: #FFFFFF; padding: 20rpx 32rpx 56rpx; box-sizing: border-box; }

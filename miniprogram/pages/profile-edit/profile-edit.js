@@ -5,16 +5,42 @@ const {
   getSessionDestination,
   sessionHasRole
 } = require('../../utils/session');
+const formInput = require('../../utils/form-input');
 
 function todayIso() {
-  return new Date().toISOString().slice(0, 10);
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+function goalHintForEvent(eventDef) {
+  if (!eventDef || !eventDef.code) {
+    return '选择目标项目后可填写数值目标（秒制项目支持 1:50 格式）';
+  }
+  return formInput && typeof formInput.buildEventHint === 'function'
+    ? formInput.buildEventHint(eventDef)
+    : `${eventDef.name} · ${eventDef.unit || ''}`;
+}
+
+function validateGoalValue(rawValue, eventDef) {
+  if (!eventDef || !eventDef.code || !formInput || typeof formInput.validateMetricInRange !== 'function') {
+    return '';
+  }
+  const check = formInput.validateMetricInRange(rawValue, eventDef, {
+    required: false,
+    label: '目标数值'
+  });
+  return check.ok ? '' : check.message;
 }
 
 Page({
   data: {
     loading: true,
     saving: false,
-    error: '',
+    loadError: '',
+    submitError: '',
     events: [],
     primaryEventIndex: 0,
     targetEventOptions: [],
@@ -30,9 +56,12 @@ Page({
       targetSchool: '',
       note: ''
     },
+    examGoalHint: '选择目标项目后可填写数值目标（秒制项目支持 1:50 格式）',
+    examGoalError: '',
     measurementHeight: '',
     measurementWeight: '',
     measuredAt: todayIso(),
+    todayDate: todayIso(),
     measurements: []
   },
 
@@ -41,7 +70,7 @@ Page({
   },
 
   async loadPage() {
-    this.setData({ loading: true, error: '' });
+    this.setData({ loading: true, loadError: '' });
     try {
       const session = await getApp().ensureSession({ force: true });
       if (!sessionHasRole(session, 'student')) {
@@ -82,9 +111,20 @@ Page({
         ? targetEventOptions.findIndex((event) => event.code === targetEventCode)
         : 0;
       const targetIndex = matchedTargetIndex > 0 ? matchedTargetIndex : 0;
+      const targetEvent = targetEventOptions[targetIndex] || null;
+      const nextExamGoal = {
+        targetEventCode: '',
+        targetValue: '',
+        targetScore: '',
+        examYear: '',
+        targetSchool: '',
+        note: '',
+        ...(profile.examGoal || {})
+      };
 
       this.setData({
         loading: false,
+        loadError: '',
         events,
         targetEventOptions,
         primaryEventIndex: primaryIndex,
@@ -95,15 +135,9 @@ Page({
         })),
         trainingStartYear: profile.trainingStartYear || '',
         trainingExperienceSummary: profile.trainingExperienceSummary || '',
-        examGoal: {
-          targetEventCode: '',
-          targetValue: '',
-          targetScore: '',
-          examYear: '',
-          targetSchool: '',
-          note: '',
-          ...(profile.examGoal || {})
-        },
+        examGoal: nextExamGoal,
+        examGoalHint: goalHintForEvent(targetEvent),
+        examGoalError: validateGoalValue(nextExamGoal.targetValue, targetEvent),
         measurementHeight: profile.currentHeightCm || profile.heightCm || '',
         measurementWeight: profile.currentWeightKg || profile.weightKg || '',
         measurements: measurementResult.measurements || []
@@ -111,17 +145,24 @@ Page({
     } catch (error) {
       this.setData({
         loading: false,
-        error: error.message || '档案加载失败。'
+        loadError: (error && error.message) || '档案加载失败，请重试。'
       });
     }
   },
 
   onPrimaryEventChange(event) {
-    this.setData({ primaryEventIndex: Number(event.detail.value) });
+    this.setData({ primaryEventIndex: Number(event.detail.value), submitError: '' });
   },
 
   onTargetEventChange(event) {
-    this.setData({ targetEventIndex: Number(event.detail.value) });
+    const index = Number(event.detail.value);
+    const targetEvent = this.data.targetEventOptions[index] || null;
+    this.setData({
+      targetEventIndex: index,
+      examGoalHint: goalHintForEvent(targetEvent),
+      examGoalError: validateGoalValue(this.data.examGoal.targetValue, targetEvent),
+      submitError: ''
+    });
   },
 
   onSecondaryEventChange(event) {
@@ -130,23 +171,45 @@ Page({
       secondaryEvents: this.data.secondaryEvents.map((item) => ({
         ...item,
         checked: selected.has(item.code)
-      }))
+      })),
+      submitError: ''
     });
   },
 
   onFieldInput(event) {
     const field = event.currentTarget.dataset.field;
-    this.setData({ [field]: event.detail.value });
+    this.setData({ [field]: event.detail.value, submitError: '' });
+  },
+
+  onMeasuredDateChange(event) {
+    const raw = (event && event.detail && event.detail.value) || '';
+    const normalized =
+      formInput && typeof formInput.normalizeIsoDate === 'function'
+        ? formInput.normalizeIsoDate(raw)
+        : { ok: true, value: raw };
+    this.setData({
+      measuredAt: normalized.ok ? normalized.value : raw,
+      submitError: normalized.ok ? '' : normalized.message
+    });
   },
 
   onExamGoalInput(event) {
     const field = event.currentTarget.dataset.field;
-    this.setData({
-      examGoal: {
-        ...this.data.examGoal,
-        [field]: event.detail.value
-      }
-    });
+    const value = event.detail.value;
+    const nextGoal = {
+      ...this.data.examGoal,
+      [field]: value
+    };
+    const targetEvent =
+      this.data.targetEventOptions[this.data.targetEventIndex] || null;
+    const patch = {
+      examGoal: nextGoal,
+      submitError: ''
+    };
+    if (field === 'targetValue') {
+      patch.examGoalError = validateGoalValue(value, targetEvent);
+    }
+    this.setData(patch);
   },
 
   buildProfilePayload() {
@@ -174,30 +237,55 @@ Page({
   },
 
   async saveProfile() {
-    this.setData({ saving: true, error: '' });
+    const targetEvent =
+      this.data.targetEventOptions[this.data.targetEventIndex] || null;
+    const goalErr = validateGoalValue(this.data.examGoal.targetValue, targetEvent);
+    if (goalErr) {
+      this.setData({ examGoalError: goalErr, submitError: goalErr });
+      return;
+    }
+
+    this.setData({ saving: true, submitError: '' });
     try {
       await api.updateStudentProfile(this.buildProfilePayload());
       wx.showToast({ title: '档案已保存', icon: 'success' });
       await this.loadPage();
     } catch (error) {
-      this.setData({ error: error.message || '档案保存失败。' });
+      this.setData({
+        submitError: (error && error.message) || '档案保存失败，请检查输入后重试。'
+      });
     } finally {
       this.setData({ saving: false });
     }
   },
 
   async addMeasurement() {
-    this.setData({ saving: true, error: '' });
+    const dateCheck =
+      formInput && typeof formInput.normalizeIsoDate === 'function'
+        ? formInput.normalizeIsoDate(this.data.measuredAt)
+        : { ok: Boolean(this.data.measuredAt), value: this.data.measuredAt, message: '请选择有效测量日期。' };
+    if (!dateCheck.ok) {
+      this.setData({ submitError: dateCheck.message });
+      return;
+    }
+
+    this.setData({
+      saving: true,
+      submitError: '',
+      measuredAt: dateCheck.value
+    });
     try {
       await api.addMeasurement({
         heightCm: this.data.measurementHeight,
         weightKg: this.data.measurementWeight,
-        measuredAt: this.data.measuredAt
+        measuredAt: dateCheck.value
       });
       wx.showToast({ title: '记录已保存', icon: 'success' });
       await this.loadPage();
     } catch (error) {
-      this.setData({ error: error.message || '身体记录保存失败。' });
+      this.setData({
+        submitError: (error && error.message) || '身体记录保存失败，请检查输入后重试。'
+      });
     } finally {
       this.setData({ saving: false });
     }

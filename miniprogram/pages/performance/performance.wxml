@@ -8,9 +8,10 @@
 
   <view wx:if="{{loading}}" class="jg-skeleton jg-skeleton-card"></view>
 
-  <view wx:if="{{error && !loading}}" class="jg-state-err jg-shake">
+  <view wx:if="{{loadError && !loading}}" class="jg-state-err jg-shake">
     <view class="jg-state-err-t">成绩信息加载失败</view>
-    <view class="jg-state-err-m">{{error}}</view>
+    <view class="jg-state-err-m">{{loadError}}</view>
+    <view class="jg-retry" bindtap="loadPage">重新加载</view>
   </view>
 
   <block wx:if="{{!loading}}">
@@ -24,6 +25,11 @@
         <text class="jg-band-meta">提交后待教练审核</text>
       </view>
 
+      <view wx:if="{{submitError}}" class="jg-state-err jg-shake jg-mb-12">
+        <view class="jg-state-err-t">成绩提交失败</view>
+        <view class="jg-state-err-m">{{submitError}}</view>
+      </view>
+
       <view class="jg-card">
         <view class="jg-field-row jg-mt-0">
           <text class="jg-field-label">体育项目</text>
@@ -34,22 +40,28 @@
           </view>
         </view>
 
-        <view wx:if="{{events[eventIndex]}}" class="jg-sub jg-mt-8">
-          单位：{{events[eventIndex].unit}}，{{events[eventIndex].comparison == 'lower' ? '数值越小越好' : '数值越大越好'}}
+        <view wx:if="{{events[eventIndex]}}" class="jg-field-hint">
+          <text wx:if="{{valueHint}}">{{valueHint}}</text>
+          <text wx:else>单位：{{events[eventIndex].unit}}</text>
+          <text> · {{events[eventIndex].comparison == 'lower' ? '数值越小越好' : '数值越大越好'}}</text>
         </view>
 
         <view class="jg-form-2col">
           <view class="jg-form-col">
             <text class="jg-form-col-l">成绩数值</text>
-            <input class="jg-input jg-mono" type="digit" value="{{value}}" data-field="value" bindinput="onFieldInput" placeholder="成绩数值" />
+            <input class="jg-input jg-mono" type="text" value="{{value}}" data-field="value" bindinput="onFieldInput" placeholder="如 11.48 或 1:50" />
           </view>
           <view class="jg-form-col">
             <text class="jg-form-col-l">取得日期</text>
-            <input class="jg-input jg-mono" type="date" value="{{achievedAt}}" data-field="achievedAt" bindinput="onFieldInput" />
+            <picker mode="date" value="{{achievedAt}}" end="{{todayDate}}" data-field="achievedAt" bindchange="onDateChange">
+              <view class="jg-input jg-picker jg-mono">{{achievedAt || '请选择日期'}}</view>
+            </picker>
           </view>
         </view>
 
-        <view class="jg-field-row jg-mt-0">
+        <view wx:if="{{valueError}}" class="jg-field-err">{{valueError}}</view>
+
+        <view class="jg-field-row jg-mt-8">
           <text class="jg-field-label">成绩说明</text>
           <view class="jg-field-body">
             <textarea class="jg-textarea" value="{{note}}" data-field="note" bindinput="onFieldInput" maxlength="200" placeholder="成绩说明，可选" />
