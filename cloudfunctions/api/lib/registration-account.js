@@ -57,7 +57,9 @@ async function getOrCreateRegistrationUser(
   }
 
   const createdAt = new Date();
-  /* .doc(userId).set() 的 data 中不能再写 _id，否则真实云数据库会拒绝写入 */
+  /* .doc(userId).set() 的 data 中不能再写 _id，否则真实云数据库会拒绝写入。
+     按 V1.6.2 安全约束，业务文档不写入 openid；users 的 uk_users_openid 已改为稀疏唯一索引，
+     允许服务端创建的账号不带 _openid。 */
   const userData = {
     status: USER_STATUS.PENDING_PROFILE,
     roles: [],

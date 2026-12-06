@@ -78,4 +78,5 @@ test('registration account creation writes user data without _id', async () => {
   assert.equal(Object.prototype.hasOwnProperty.call(captured.data, '_id'), false);
   assert.equal(result.user._id, 'usr_hotfix_probe');
   assert.equal(captured.data.status, 'pending_profile');
+  assert.equal(JSON.stringify(captured.data).includes('openid'), false);
 });
