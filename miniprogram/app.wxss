@@ -1516,36 +1516,43 @@ page {
 }
 .jg-drawer-sheet {
   width: 100%;
-  max-height: 82vh;
+  max-height: 85vh;
   background: #FFFFFF;
   border-radius: 36rpx 36rpx 0 0;
-  padding: 16rpx 32rpx calc(36rpx + env(safe-area-inset-bottom));
   box-shadow: var(--jg-shadow-sheet);
   box-sizing: border-box;
-  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   animation: jg-sheet-up 280ms var(--jg-ease) forwards;
 }
 @keyframes jg-sheet-up {
   from { opacity: 0; transform: translateY(64rpx); }
   to { opacity: 1; transform: translateY(0); }
 }
+.jg-drawer-top {
+  flex-shrink: 0;
+  padding: 16rpx 32rpx 0;
+  box-sizing: border-box;
+}
 .jg-drawer-grab {
   width: 72rpx;
   height: 8rpx;
   border-radius: 999rpx;
   background: var(--jg-line, #E3E8EF);
-  margin: 0 auto 20rpx;
+  margin: 0 auto 16rpx;
 }
 .jg-drawer-head {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: 18rpx;
-  margin-bottom: 18rpx;
+  padding-bottom: 16rpx;
   border-bottom: 2rpx solid var(--jg-line, #E3E8EF);
 }
 .jg-drawer-title { font-size: 32rpx; font-weight: 800; color: var(--jg-ink, #0B1220); }
 .jg-drawer-close {
+  flex-shrink: 0;
   min-width: 88rpx;
   min-height: 72rpx;
   padding: 0 20rpx;
@@ -1557,6 +1564,29 @@ page {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+}
+.jg-drawer-body {
+  flex: 1;
+  min-height: 0;
+  max-height: 56vh;
+  width: 100%;
+  padding: 20rpx 32rpx;
+  box-sizing: border-box;
+}
+.jg-drawer-foot {
+  flex-shrink: 0;
+  padding: 18rpx 32rpx calc(26rpx + env(safe-area-inset-bottom));
+  background: #FFFFFF;
+  border-top: 2rpx solid var(--jg-line, #E3E8EF);
+  box-sizing: border-box;
+}
+.jg-review-hero {
+  background: var(--jg-tint, #EEF0FF);
+  border: 2rpx solid rgba(124, 92, 255, 0.2);
+  border-radius: 22rpx;
+  padding: 20rpx 24rpx;
+  margin-bottom: 16rpx;
+  box-sizing: border-box;
 }
 
 /* ---------- 兼容旧 Deck 容器类（平滑承托未切换子页） ---------- */

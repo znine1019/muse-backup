@@ -112,8 +112,8 @@
     </block>
   </block>
 
-  <!-- 底部筛选抽屉 -->
-  <view wx:if="{{filterOpen}}" class="jg-drawer-mask" bindtap="onCloseFilter">
+  <!-- 底部筛选抽屉：固定头部 + 独立滚动内容区 + 常驻底部操作区 -->
+  <view wx:if="{{filterOpen}}" class="jg-drawer-mask" catchtouchmove="noop" bindtap="onCloseFilter">
     <view
       class="jg-drawer-sheet"
       catchtap="noop"
@@ -121,64 +121,68 @@
       bindtouchmove="{{motion.onDrawerMove}}"
       bindtouchend="{{motion.onDrawerEnd}}"
     >
-      <view class="jg-drawer-grab"></view>
-      <view class="jg-drawer-head">
-        <view class="jg-band-title-wrap">
-          <text class="jg-band-idx">FLT</text>
-          <text class="jg-drawer-title">项目与周期筛选</text>
+      <view class="jg-drawer-top">
+        <view class="jg-drawer-grab"></view>
+        <view class="jg-drawer-head">
+          <view class="jg-band-title-wrap">
+            <text class="jg-band-idx">FLT</text>
+            <text class="jg-drawer-title">项目与周期筛选</text>
+          </view>
+          <text class="jg-drawer-close" bindtap="onCloseFilter">完成</text>
         </view>
-        <text class="jg-drawer-close" bindtap="onCloseFilter">完成</text>
       </view>
+      <scroll-view scroll-y class="jg-drawer-body">
+        <view class="jg-form-2col jg-mb-12">
+          <view class="jg-form-col">
+            <text class="jg-field-label">运动项目</text>
+            <picker range="{{events}}" range-key="name" value="{{eventIndex}}" bindchange="onEventChange">
+              <view class="jg-input jg-picker">{{events[eventIndex].name}}</view>
+            </picker>
+          </view>
+          <view class="jg-form-col">
+            <text class="jg-field-label">训练组</text>
+            <picker range="{{groupOptions}}" range-key="name" value="{{groupIndex}}" bindchange="onGroupChange">
+              <view class="jg-input jg-picker">{{groupOptions[groupIndex].name}}</view>
+            </picker>
+          </view>
+        </view>
 
-      <view class="jg-form-2col jg-mb-12">
-        <view class="jg-form-col">
-          <text class="jg-field-label">运动项目</text>
-          <picker range="{{events}}" range-key="name" value="{{eventIndex}}" bindchange="onEventChange">
-            <view class="jg-input jg-picker">{{events[eventIndex].name}}</view>
+        <view class="jg-form-2col jg-mb-12">
+          <view class="jg-form-col">
+            <text class="jg-field-label">统计周期</text>
+            <picker range="{{periodTypeOptions}}" range-key="label" value="{{periodTypeIndex}}" bindchange="onPeriodTypeChange">
+              <view class="jg-input jg-picker">{{periodTypeOptions[periodTypeIndex].label}}</view>
+            </picker>
+          </view>
+          <view class="jg-form-col">
+            <text class="jg-field-label">年份</text>
+            <picker range="{{yearOptions}}" range-key="label" value="{{yearIndex}}" bindchange="onYearChange">
+              <view class="jg-input jg-picker">{{yearOptions[yearIndex].label}}</view>
+            </picker>
+          </view>
+        </view>
+
+        <view wx:if="{{periodTypeOptions[periodTypeIndex].value === 'month'}}" class="jg-field-row">
+          <text class="jg-field-label">月份</text>
+          <picker range="{{monthOptions}}" range-key="label" value="{{monthIndex}}" bindchange="onMonthChange">
+            <view class="jg-input jg-picker">{{monthOptions[monthIndex].label}}</view>
           </picker>
         </view>
-        <view class="jg-form-col">
-          <text class="jg-field-label">训练组</text>
-          <picker range="{{groupOptions}}" range-key="name" value="{{groupIndex}}" bindchange="onGroupChange">
-            <view class="jg-input jg-picker">{{groupOptions[groupIndex].name}}</view>
+        <view wx:elif="{{periodTypeOptions[periodTypeIndex].value === 'quarter'}}" class="jg-field-row">
+          <text class="jg-field-label">季度</text>
+          <picker range="{{quarterOptions}}" range-key="label" value="{{quarterIndex}}" bindchange="onQuarterChange">
+            <view class="jg-input jg-picker">{{quarterOptions[quarterIndex].label}}</view>
           </picker>
         </view>
+      </scroll-view>
+      <view class="jg-drawer-foot">
+        <button class="jg-btn jg-btn-accent jg-btn-block" bindtap="onCloseFilter">确定并查看榜单</button>
       </view>
-
-      <view class="jg-form-2col jg-mb-12">
-        <view class="jg-form-col">
-          <text class="jg-field-label">统计周期</text>
-          <picker range="{{periodTypeOptions}}" range-key="label" value="{{periodTypeIndex}}" bindchange="onPeriodTypeChange">
-            <view class="jg-input jg-picker">{{periodTypeOptions[periodTypeIndex].label}}</view>
-          </picker>
-        </view>
-        <view class="jg-form-col">
-          <text class="jg-field-label">年份</text>
-          <picker range="{{yearOptions}}" range-key="label" value="{{yearIndex}}" bindchange="onYearChange">
-            <view class="jg-input jg-picker">{{yearOptions[yearIndex].label}}</view>
-          </picker>
-        </view>
-      </view>
-
-      <view wx:if="{{periodTypeOptions[periodTypeIndex].value === 'month'}}" class="jg-field-row">
-        <text class="jg-field-label">月份</text>
-        <picker range="{{monthOptions}}" range-key="label" value="{{monthIndex}}" bindchange="onMonthChange">
-          <view class="jg-input jg-picker">{{monthOptions[monthIndex].label}}</view>
-        </picker>
-      </view>
-      <view wx:elif="{{periodTypeOptions[periodTypeIndex].value === 'quarter'}}" class="jg-field-row">
-        <text class="jg-field-label">季度</text>
-        <picker range="{{quarterOptions}}" range-key="label" value="{{quarterIndex}}" bindchange="onQuarterChange">
-          <view class="jg-input jg-picker">{{quarterOptions[quarterIndex].label}}</view>
-        </picker>
-      </view>
-
-      <button class="jg-btn jg-btn-accent jg-btn-block jg-mt-12" bindtap="onCloseFilter">确定并查看榜单</button>
     </view>
   </view>
 
   <!-- 底部选手成绩详情抽屉 -->
-  <view wx:if="{{drawerRow}}" class="jg-drawer-mask" bindtap="onCloseDrawer">
+  <view wx:if="{{drawerRow}}" class="jg-drawer-mask" catchtouchmove="noop" bindtap="onCloseDrawer">
     <view
       class="jg-drawer-sheet"
       catchtap="noop"
@@ -186,34 +190,41 @@
       bindtouchmove="{{motion.onDrawerMove}}"
       bindtouchend="{{motion.onDrawerEnd}}"
     >
-      <view class="jg-drawer-grab"></view>
-      <view class="jg-drawer-head">
-        <view class="jg-band-title-wrap">
-          <text class="jg-band-idx">#{{drawerRow.rank}}</text>
-          <text class="jg-drawer-title">{{drawerRow.studentName}}</text>
+      <view class="jg-drawer-top">
+        <view class="jg-drawer-grab"></view>
+        <view class="jg-drawer-head">
+          <view class="jg-band-title-wrap">
+            <text class="jg-band-idx">#{{drawerRow.rank}}</text>
+            <text class="jg-drawer-title">{{drawerRow.studentName}}</text>
+          </view>
+          <text class="jg-drawer-close" bindtap="onCloseDrawer">关闭</text>
         </view>
-        <text class="jg-drawer-close" bindtap="onCloseDrawer">关闭</text>
       </view>
-      <view class="jg-mb-16">
-        <jg-roll-num value="{{drawerRow.valueText}}" size="lg" tone="primary" />
-      </view>
-      <view class="jg-kv-grid">
-        <view class="jg-kv">
-          <view class="jg-kv-l">成绩发生日期</view>
-          <view class="jg-kv-v jg-mono">{{drawerRow.achievedAt || '未标注'}}</view>
+      <scroll-view scroll-y class="jg-drawer-body">
+        <view class="jg-mb-16">
+          <jg-roll-num value="{{drawerRow.valueText}}" size="lg" tone="primary" />
         </view>
-        <view class="jg-kv">
-          <view class="jg-kv-l">历史个人 PB</view>
-          <view class="jg-kv-v jg-mono">{{drawerRow.historicalText}}</view>
+        <view class="jg-kv-grid">
+          <view class="jg-kv">
+            <view class="jg-kv-l">成绩发生日期</view>
+            <view class="jg-kv-v jg-mono">{{drawerRow.achievedAt || '未标注'}}</view>
+          </view>
+          <view class="jg-kv">
+            <view class="jg-kv-l">历史个人 PB</view>
+            <view class="jg-kv-v jg-mono">{{drawerRow.historicalText}}</view>
+          </view>
+          <view class="jg-kv">
+            <view class="jg-kv-l">所属训练组</view>
+            <view class="jg-kv-v">{{drawerRow.trainingGroupNames.length ? drawerRow.trainingGroupNames.join('、') : '未标注'}}</view>
+          </view>
+          <view class="jg-kv">
+            <view class="jg-kv-l">指导教练</view>
+            <view class="jg-kv-v">{{drawerRow.coachNames.length ? drawerRow.coachNames.join('、') : '未标注'}}</view>
+          </view>
         </view>
-        <view class="jg-kv">
-          <view class="jg-kv-l">所属训练组</view>
-          <view class="jg-kv-v">{{drawerRow.trainingGroupNames.length ? drawerRow.trainingGroupNames.join('、') : '未标注'}}</view>
-        </view>
-        <view class="jg-kv">
-          <view class="jg-kv-l">指导教练</view>
-          <view class="jg-kv-v">{{drawerRow.coachNames.length ? drawerRow.coachNames.join('、') : '未标注'}}</view>
-        </view>
+      </scroll-view>
+      <view class="jg-drawer-foot">
+        <button class="jg-btn jg-btn-secondary jg-btn-block" bindtap="onCloseDrawer">关闭详情</button>
       </view>
     </view>
   </view>

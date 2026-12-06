@@ -436,8 +436,8 @@
     </view>
   </view>
 
-  <!-- 底部弹性详情抽屉（WXS 下滑关闭） -->
-  <view wx:if="{{drawerOpen && drawerItem}}" class="jg-drawer-mask" bindtap="onCloseDrawer">
+  <!-- 底部弹性详情抽屉：固定头部 + 独立滚动内容区 + 常驻底部操作区 -->
+  <view wx:if="{{drawerOpen && drawerItem}}" class="jg-drawer-mask" catchtouchmove="noop" bindtap="onCloseDrawer">
     <view
       class="jg-drawer-sheet"
       catchtap="noop"
@@ -445,17 +445,23 @@
       bindtouchmove="{{motion.onDrawerMove}}"
       bindtouchend="{{motion.onDrawerEnd}}"
     >
-      <view class="jg-drawer-grab"></view>
-      <view class="jg-drawer-head">
-        <view class="jg-band-title-wrap">
-          <text class="jg-band-idx">{{drawerItem.tag}}</text>
-          <text class="jg-drawer-title">{{drawerItem.title}}</text>
+      <view class="jg-drawer-top">
+        <view class="jg-drawer-grab"></view>
+        <view class="jg-drawer-head">
+          <view class="jg-band-title-wrap">
+            <text class="jg-band-idx">{{drawerItem.tag}}</text>
+            <text class="jg-drawer-title">{{drawerItem.title}}</text>
+          </view>
+          <text class="jg-drawer-close" bindtap="onCloseDrawer">关闭</text>
         </view>
-        <text class="jg-drawer-close" bindtap="onCloseDrawer">关闭</text>
       </view>
-      <view class="jg-body-s jg-mono jg-mb-12">{{drawerItem.meta}}</view>
-      <view class="jg-body jg-mb-16">{{drawerItem.body}}</view>
-      <button class="jg-btn jg-btn-accent jg-btn-block" bindtap="onDrawerAction">{{drawerItem.actionLabel}}</button>
+      <scroll-view scroll-y class="jg-drawer-body">
+        <view class="jg-body-s jg-mono jg-mb-12">{{drawerItem.meta}}</view>
+        <view class="jg-body">{{drawerItem.body}}</view>
+      </scroll-view>
+      <view class="jg-drawer-foot">
+        <button class="jg-btn jg-btn-accent jg-btn-block" bindtap="onDrawerAction">{{drawerItem.actionLabel}}</button>
+      </view>
     </view>
   </view>
 </view>

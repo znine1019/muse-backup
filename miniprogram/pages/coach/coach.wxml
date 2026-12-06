@@ -225,9 +225,8 @@
             <text class="jg-tbl-gutter-sub">注册</text>
           </view>
           <view class="jg-tbl-body">
-            <view class="jg-tbl-t">{{item.name}}</view>
-            <view class="jg-tbl-m">申请训练组：{{item.requestedTrainingGroupName || '未填写'}}</view>
-            <view class="jg-tbl-m">主项：{{item.primaryTrainingProject || '未填写'}} · 出生：{{item.birthDate || '未填写'}}</view>
+            <view class="jg-tbl-t jg-truncate">{{item.name}}</view>
+            <view class="jg-tbl-m jg-truncate">{{item.requestedTrainingGroupName || '未填写'}} · {{item.primaryTrainingProject || '未填写'}} · {{item.birthDate || '未填写'}}</view>
           </view>
           <view class="jg-tbl-end">
             <button class="jg-btn jg-btn-sm" data-user-id="{{item.userId}}" data-decision="approve" loading="{{reviewingUserId === item.userId}}" catchtap="review">通过</button>
@@ -383,8 +382,8 @@
     </view>
   </view>
 
-  <!-- 底部弹性审批/详情抽屉 -->
-  <view wx:if="{{drawerOpen && drawerData}}" class="jg-drawer-mask" bindtap="onCloseDrawer">
+  <!-- 底部弹性审批/详情抽屉：固定头部 + 独立滚动内容区 + 常驻底部操作区 -->
+  <view wx:if="{{drawerOpen && drawerData}}" class="jg-drawer-mask" catchtouchmove="noop" bindtap="onCloseDrawer">
     <view
       class="jg-drawer-sheet"
       catchtap="noop"
@@ -392,50 +391,63 @@
       bindtouchmove="{{motion.onDrawerMove}}"
       bindtouchend="{{motion.onDrawerEnd}}"
     >
-      <view class="jg-drawer-grab"></view>
       <block wx:if="{{drawerKind === 'todo'}}">
-        <view class="jg-drawer-head">
-          <view class="jg-band-title-wrap">
-            <text class="jg-band-idx">{{drawerData.typeLabel}}</text>
-            <text class="jg-drawer-title">{{drawerData.title}}</text>
+        <view class="jg-drawer-top">
+          <view class="jg-drawer-grab"></view>
+          <view class="jg-drawer-head">
+            <view class="jg-band-title-wrap">
+              <text class="jg-band-idx">{{drawerData.typeLabel}}</text>
+              <text class="jg-drawer-title">{{drawerData.title}}</text>
+            </view>
+            <text class="jg-drawer-close" bindtap="onCloseDrawer">关闭</text>
           </view>
-          <text class="jg-drawer-close" bindtap="onCloseDrawer">关闭</text>
         </view>
-        <view class="jg-body jg-mb-12">{{drawerData.detail}}</view>
-        <view wx:if="{{drawerData.reason}}" class="jg-note jg-mb-16">
-          <view class="jg-note-m">{{drawerData.reason}}</view>
+        <scroll-view scroll-y class="jg-drawer-body">
+          <view class="jg-body jg-mb-12">{{drawerData.detail}}</view>
+          <view wx:if="{{drawerData.reason}}" class="jg-note">
+            <view class="jg-note-m">{{drawerData.reason}}</view>
+          </view>
+        </scroll-view>
+        <view class="jg-drawer-foot">
+          <button class="jg-btn jg-btn-accent jg-btn-block" data-url="{{drawerData.url}}" bindtap="onTodoTap">{{drawerData.actionLabel}} →</button>
         </view>
-        <button class="jg-btn jg-btn-accent jg-btn-block" data-url="{{drawerData.url}}" bindtap="onTodoTap">{{drawerData.actionLabel}} →</button>
       </block>
       <block wx:elif="{{drawerKind === 'reg'}}">
-        <view class="jg-drawer-head">
-          <view class="jg-band-title-wrap">
-            <text class="jg-band-idx">REG</text>
-            <text class="jg-drawer-title">{{drawerData.name}}</text>
-          </view>
-          <text class="jg-drawer-close" bindtap="onCloseDrawer">关闭</text>
-        </view>
-        <view class="jg-kv-grid jg-mb-16">
-          <view class="jg-kv">
-            <view class="jg-kv-l">申请训练组</view>
-            <view class="jg-kv-v">{{drawerData.requestedTrainingGroupName || '未填写'}}</view>
-          </view>
-          <view class="jg-kv">
-            <view class="jg-kv-l">主要项目</view>
-            <view class="jg-kv-v">{{drawerData.primaryTrainingProject || '未填写'}}</view>
-          </view>
-          <view class="jg-kv">
-            <view class="jg-kv-l">出生日期</view>
-            <view class="jg-kv-v jg-mono">{{drawerData.birthDate || '未填写'}}</view>
-          </view>
-          <view class="jg-kv">
-            <view class="jg-kv-l">申请状态</view>
-            <view class="jg-kv-v">待教练审核</view>
+        <view class="jg-drawer-top">
+          <view class="jg-drawer-grab"></view>
+          <view class="jg-drawer-head">
+            <view class="jg-band-title-wrap">
+              <text class="jg-band-idx">REG</text>
+              <text class="jg-drawer-title">{{drawerData.name}}</text>
+            </view>
+            <text class="jg-drawer-close" bindtap="onCloseDrawer">关闭</text>
           </view>
         </view>
-        <view class="jg-btn-row">
-          <button class="jg-btn jg-btn-accent" data-user-id="{{drawerData.userId}}" data-decision="approve" loading="{{reviewingUserId === drawerData.userId}}" bindtap="review">通过注册</button>
-          <button class="jg-btn jg-btn-danger" data-user-id="{{drawerData.userId}}" data-decision="reject" loading="{{reviewingUserId === drawerData.userId}}" bindtap="review">驳回注册</button>
+        <scroll-view scroll-y class="jg-drawer-body">
+          <view class="jg-kv-grid">
+            <view class="jg-kv">
+              <view class="jg-kv-l">申请训练组</view>
+              <view class="jg-kv-v">{{drawerData.requestedTrainingGroupName || '未填写'}}</view>
+            </view>
+            <view class="jg-kv">
+              <view class="jg-kv-l">主要项目</view>
+              <view class="jg-kv-v">{{drawerData.primaryTrainingProject || '未填写'}}</view>
+            </view>
+            <view class="jg-kv">
+              <view class="jg-kv-l">出生日期</view>
+              <view class="jg-kv-v jg-mono">{{drawerData.birthDate || '未填写'}}</view>
+            </view>
+            <view class="jg-kv">
+              <view class="jg-kv-l">申请状态</view>
+              <view class="jg-kv-v">待教练审核</view>
+            </view>
+          </view>
+        </scroll-view>
+        <view class="jg-drawer-foot">
+          <view class="jg-btn-row">
+            <button class="jg-btn jg-btn-accent" data-user-id="{{drawerData.userId}}" data-decision="approve" loading="{{reviewingUserId === drawerData.userId}}" bindtap="review">通过注册</button>
+            <button class="jg-btn jg-btn-danger" data-user-id="{{drawerData.userId}}" data-decision="reject" loading="{{reviewingUserId === drawerData.userId}}" bindtap="review">驳回注册</button>
+          </view>
         </view>
       </block>
     </view>

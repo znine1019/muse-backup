@@ -181,8 +181,8 @@
     </view>
   </block>
 
-  <!-- 底部项目筛选抽屉 -->
-  <view wx:if="{{filterOpen}}" class="jg-drawer-mask" bindtap="onCloseFilter">
+  <!-- 底部项目筛选抽屉：固定头部 + 独立滚动内容区 + 常驻底部操作区 -->
+  <view wx:if="{{filterOpen}}" class="jg-drawer-mask" catchtouchmove="noop" bindtap="onCloseFilter">
     <view
       class="jg-drawer-sheet"
       catchtap="noop"
@@ -190,26 +190,32 @@
       bindtouchmove="{{motion.onDrawerMove}}"
       bindtouchend="{{motion.onDrawerEnd}}"
     >
-      <view class="jg-drawer-grab"></view>
-      <view class="jg-drawer-head">
-        <view class="jg-band-title-wrap">
-          <text class="jg-idx-tag">EVT</text>
-          <text class="jg-drawer-title">切换趋势运动项目</text>
-        </view>
-        <text class="jg-drawer-close" bindtap="onCloseFilter">完成 ×</text>
-      </view>
-      <view class="jg-field-row jg-mt-0">
-        <text class="jg-field-label">运动项目</text>
-        <view class="jg-field-body">
-          <picker range="{{events}}" range-key="name" value="{{eventIndex}}" bindchange="onEventChange">
-            <view class="jg-input jg-picker">{{selectedEvent.name || '请选择项目'}}</view>
-          </picker>
+      <view class="jg-drawer-top">
+        <view class="jg-drawer-grab"></view>
+        <view class="jg-drawer-head">
+          <view class="jg-band-title-wrap">
+            <text class="jg-idx-tag">EVT</text>
+            <text class="jg-drawer-title">切换趋势运动项目</text>
+          </view>
+          <text class="jg-drawer-close" bindtap="onCloseFilter">完成 ×</text>
         </view>
       </view>
-      <view wx:if="{{selectedEvent}}" class="jg-sub jg-mt-8">
-        单位：{{selectedEvent.unit}}，{{selectedEvent.comparison == 'lower' ? '数值越低越好' : '数值越高越好'}}
+      <scroll-view scroll-y class="jg-drawer-body">
+        <view class="jg-field-row jg-mt-0">
+          <text class="jg-field-label">运动项目</text>
+          <view class="jg-field-body">
+            <picker range="{{events}}" range-key="name" value="{{eventIndex}}" bindchange="onEventChange">
+              <view class="jg-input jg-picker">{{selectedEvent.name || '请选择项目'}}</view>
+            </picker>
+          </view>
+        </view>
+        <view wx:if="{{selectedEvent}}" class="jg-sub jg-mt-8">
+          单位：{{selectedEvent.unit}}，{{selectedEvent.comparison == 'lower' ? '数值越低越好' : '数值越高越好'}}
+        </view>
+      </scroll-view>
+      <view class="jg-drawer-foot">
+        <button class="jg-btn jg-btn-accent jg-btn-block" bindtap="onCloseFilter">查看所选项目趋势</button>
       </view>
-      <button class="jg-btn jg-btn-accent jg-btn-block jg-mt-16" bindtap="onCloseFilter">查看所选项目趋势</button>
     </view>
   </view>
 </view>

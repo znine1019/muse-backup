@@ -487,8 +487,8 @@
     </view>
   </view>
 
-  <!-- 底部弹性抽屉：注册审批 / 账号筛选 / 训练组配置 -->
-  <view wx:if="{{drawerOpen && drawerData}}" class="jg-drawer-mask" bindtap="onCloseDrawer">
+  <!-- 底部弹性抽屉：固定头部 + 独立滚动内容区 + 常驻底部操作区 -->
+  <view wx:if="{{drawerOpen && drawerData}}" class="jg-drawer-mask" catchtouchmove="noop" bindtap="onCloseDrawer">
     <view
       class="jg-drawer-sheet"
       catchtap="noop"
@@ -496,95 +496,115 @@
       bindtouchmove="{{motion.onDrawerMove}}"
       bindtouchend="{{motion.onDrawerEnd}}"
     >
-      <view class="jg-drawer-grab"></view>
-
       <block wx:if="{{drawerKind === 'reg'}}">
-        <view class="jg-drawer-head">
-          <view class="jg-band-title-wrap">
-            <text class="jg-band-idx">{{drawerData.profileType === 'parent' ? '家长' : (drawerData.profileType === 'coach' ? '教练' : '学生')}}</text>
-            <text class="jg-drawer-title">{{drawerData.name}}</text>
+        <view class="jg-drawer-top">
+          <view class="jg-drawer-grab"></view>
+          <view class="jg-drawer-head">
+            <view class="jg-band-title-wrap">
+              <text class="jg-band-idx">{{drawerData.profileType === 'parent' ? '家长' : (drawerData.profileType === 'coach' ? '教练' : '学生')}}</text>
+              <text class="jg-drawer-title">{{drawerData.name}}</text>
+            </view>
+            <text class="jg-drawer-close" bindtap="onCloseDrawer">关闭</text>
           </view>
-          <text class="jg-drawer-close" bindtap="onCloseDrawer">关闭</text>
         </view>
-        <view class="jg-body jg-mb-16">
-          <text wx:if="{{drawerData.profileType === 'parent'}}">监护人关系：{{drawerData.parentRelation}} · 无需训练组归属</text>
-          <text wx:elif="{{drawerData.profileType === 'coach'}}">身份说明：{{drawerData.coachIdentityNote || '未填写'}}</text>
-          <text wx:else>申请训练组：{{drawerData.requestedTrainingGroupName || '未填写'}} · 主要项目：{{drawerData.primaryTrainingProject || '未填写'}}</text>
-        </view>
-        <view class="jg-btn-row">
-          <button class="jg-btn jg-btn-accent" data-user-id="{{drawerData.userId}}" data-profile-type="{{drawerData.profileType}}" data-decision="approve" loading="{{reviewingUserId === drawerData.userId}}" bindtap="review">通过注册</button>
-          <button class="jg-btn jg-btn-danger" data-user-id="{{drawerData.userId}}" data-profile-type="{{drawerData.profileType}}" data-decision="reject" loading="{{reviewingUserId === drawerData.userId}}" bindtap="review">驳回注册</button>
+        <scroll-view scroll-y class="jg-drawer-body">
+          <view class="jg-body">
+            <text wx:if="{{drawerData.profileType === 'parent'}}">监护人关系：{{drawerData.parentRelation}} · 无需训练组归属</text>
+            <text wx:elif="{{drawerData.profileType === 'coach'}}">身份说明：{{drawerData.coachIdentityNote || '未填写'}}</text>
+            <text wx:else>申请训练组：{{drawerData.requestedTrainingGroupName || '未填写'}} · 主要项目：{{drawerData.primaryTrainingProject || '未填写'}}</text>
+          </view>
+        </scroll-view>
+        <view class="jg-drawer-foot">
+          <view class="jg-btn-row">
+            <button class="jg-btn jg-btn-accent" data-user-id="{{drawerData.userId}}" data-profile-type="{{drawerData.profileType}}" data-decision="approve" loading="{{reviewingUserId === drawerData.userId}}" bindtap="review">通过注册</button>
+            <button class="jg-btn jg-btn-danger" data-user-id="{{drawerData.userId}}" data-profile-type="{{drawerData.profileType}}" data-decision="reject" loading="{{reviewingUserId === drawerData.userId}}" bindtap="review">驳回注册</button>
+          </view>
         </view>
       </block>
 
       <block wx:elif="{{drawerKind === 'filter'}}">
-        <view class="jg-drawer-head">
-          <view class="jg-band-title-wrap">
-            <text class="jg-band-idx">FLT</text>
-            <text class="jg-drawer-title">账号条件筛选</text>
+        <view class="jg-drawer-top">
+          <view class="jg-drawer-grab"></view>
+          <view class="jg-drawer-head">
+            <view class="jg-band-title-wrap">
+              <text class="jg-band-idx">FLT</text>
+              <text class="jg-drawer-title">账号条件筛选</text>
+            </view>
+            <text class="jg-drawer-close" bindtap="onCloseDrawer">完成</text>
           </view>
-          <text class="jg-drawer-close" bindtap="onCloseDrawer">完成</text>
         </view>
-        <view class="jg-filter-grid">
-          <picker range="{{userNameFilters}}" range-key="label" value="{{userFilterIndexes.nameStatus}}" data-filter="nameStatus" bindchange="onUserFilterChange">
-            <view class="jg-input jg-picker">{{userNameFilters[userFilterIndexes.nameStatus].label}}</view>
-          </picker>
-          <picker range="{{userRoleFilters}}" range-key="label" value="{{userFilterIndexes.role}}" data-filter="role" bindchange="onUserFilterChange">
-            <view class="jg-input jg-picker">{{userRoleFilters[userFilterIndexes.role].label}}</view>
-          </picker>
-          <picker range="{{userStatusFilters}}" range-key="label" value="{{userFilterIndexes.status}}" data-filter="status" bindchange="onUserFilterChange">
-            <view class="jg-input jg-picker">{{userStatusFilters[userFilterIndexes.status].label}}</view>
-          </picker>
-          <picker range="{{userTimeFilters}}" range-key="label" value="{{userFilterIndexes.time}}" data-filter="time" bindchange="onUserFilterChange">
-            <view class="jg-input jg-picker">{{userTimeFilters[userFilterIndexes.time].label}}</view>
-          </picker>
+        <scroll-view scroll-y class="jg-drawer-body">
+          <view class="jg-filter-grid">
+            <picker range="{{userNameFilters}}" range-key="label" value="{{userFilterIndexes.nameStatus}}" data-filter="nameStatus" bindchange="onUserFilterChange">
+              <view class="jg-input jg-picker">{{userNameFilters[userFilterIndexes.nameStatus].label}}</view>
+            </picker>
+            <picker range="{{userRoleFilters}}" range-key="label" value="{{userFilterIndexes.role}}" data-filter="role" bindchange="onUserFilterChange">
+              <view class="jg-input jg-picker">{{userRoleFilters[userFilterIndexes.role].label}}</view>
+            </picker>
+            <picker range="{{userStatusFilters}}" range-key="label" value="{{userFilterIndexes.status}}" data-filter="status" bindchange="onUserFilterChange">
+              <view class="jg-input jg-picker">{{userStatusFilters[userFilterIndexes.status].label}}</view>
+            </picker>
+            <picker range="{{userTimeFilters}}" range-key="label" value="{{userFilterIndexes.time}}" data-filter="time" bindchange="onUserFilterChange">
+              <view class="jg-input jg-picker">{{userTimeFilters[userFilterIndexes.time].label}}</view>
+            </picker>
+          </view>
+        </scroll-view>
+        <view class="jg-drawer-foot">
+          <button class="jg-btn jg-btn-accent jg-btn-block" bindtap="onCloseDrawer">应用筛选（当前 {{users.length}} 人）</button>
         </view>
-        <button class="jg-btn jg-btn-accent jg-btn-block jg-mt-16" bindtap="onCloseDrawer">应用筛选（当前 {{users.length}} 人）</button>
       </block>
 
       <block wx:elif="{{drawerKind === 'group'}}">
-        <view class="jg-drawer-head">
-          <view class="jg-band-title-wrap">
-            <text class="jg-band-idx">GRP</text>
-            <text class="jg-drawer-title">新建训练组与教练范围</text>
-          </view>
-          <text class="jg-drawer-close" bindtap="onCloseDrawer">关闭</text>
-        </view>
-        <view class="jg-form-2col jg-mb-12">
-          <view class="jg-form-col">
-            <text class="jg-field-label">新建训练组</text>
-            <input class="jg-input" value="{{newGroupName}}" bindinput="onNewGroupInput" placeholder="例如 短跑一组" />
-          </view>
-          <view class="jg-form-col">
-            <text class="jg-field-label">年份或周期</text>
-            <input class="jg-input" value="{{newGroupSeasonLabel}}" bindinput="onNewGroupSeasonInput" placeholder="例如 2026春季" />
+        <view class="jg-drawer-top">
+          <view class="jg-drawer-grab"></view>
+          <view class="jg-drawer-head">
+            <view class="jg-band-title-wrap">
+              <text class="jg-band-idx">GRP</text>
+              <text class="jg-drawer-title">新建训练组与教练范围</text>
+            </view>
+            <text class="jg-drawer-close" bindtap="onCloseDrawer">关闭</text>
           </view>
         </view>
-        <button class="jg-btn jg-btn-secondary jg-btn-block jg-mb-16" bindtap="createGroup">创建训练组</button>
-
-        <block wx:if="{{coachOptions.length && groupOptions.length}}">
+        <scroll-view scroll-y class="jg-drawer-body">
           <view class="jg-form-2col jg-mb-12">
             <view class="jg-form-col">
-              <text class="jg-field-label">教练员</text>
-              <picker range="{{coachOptions}}" range-key="label" value="{{coachIndex}}" bindchange="onCoachChange">
-                <view class="jg-input jg-picker">{{coachOptions[coachIndex].label}}</view>
-              </picker>
+              <text class="jg-field-label">新建训练组</text>
+              <input class="jg-input" value="{{newGroupName}}" bindinput="onNewGroupInput" placeholder="例如 短跑一组" />
             </view>
             <view class="jg-form-col">
-              <text class="jg-field-label">训练组</text>
-              <picker range="{{groupOptions}}" range-key="name" value="{{groupIndex}}" bindchange="onGroupChange">
-                <view class="jg-input jg-picker">{{groupOptions[groupIndex].name}}</view>
-              </picker>
+              <text class="jg-field-label">年份或周期</text>
+              <input class="jg-input" value="{{newGroupSeasonLabel}}" bindinput="onNewGroupSeasonInput" placeholder="例如 2026春季" />
             </view>
           </view>
-          <view class="jg-btn-row">
+          <button class="jg-btn jg-btn-secondary jg-btn-block jg-mb-16" bindtap="createGroup">创建训练组</button>
+
+          <block wx:if="{{coachOptions.length && groupOptions.length}}">
+            <view class="jg-form-2col">
+              <view class="jg-form-col">
+                <text class="jg-field-label">教练员</text>
+                <picker range="{{coachOptions}}" range-key="label" value="{{coachIndex}}" bindchange="onCoachChange">
+                  <view class="jg-input jg-picker">{{coachOptions[coachIndex].label}}</view>
+                </picker>
+              </view>
+              <view class="jg-form-col">
+                <text class="jg-field-label">训练组</text>
+                <picker range="{{groupOptions}}" range-key="name" value="{{groupIndex}}" bindchange="onGroupChange">
+                  <view class="jg-input jg-picker">{{groupOptions[groupIndex].name}}</view>
+                </picker>
+              </view>
+            </view>
+          </block>
+          <view wx:else class="jg-note">
+            <view class="jg-note-t">暂无法配置教练范围</view>
+            <view class="jg-note-m">至少需要一个教练员账号和一个训练组。</view>
+          </view>
+        </scroll-view>
+        <view class="jg-drawer-foot">
+          <view wx:if="{{coachOptions.length && groupOptions.length}}" class="jg-btn-row">
             <button class="jg-btn jg-btn-accent" data-active="true" bindtap="assignCoach">启用范围</button>
             <button class="jg-btn jg-btn-danger" data-active="false" bindtap="assignCoach">移除范围</button>
           </view>
-        </block>
-        <view wx:else class="jg-note">
-          <view class="jg-note-t">暂无法配置教练范围</view>
-          <view class="jg-note-m">至少需要一个教练员账号和一个训练组。</view>
+          <button wx:else class="jg-btn jg-btn-ghost jg-btn-block" bindtap="onCloseDrawer">关闭</button>
         </view>
       </block>
     </view>

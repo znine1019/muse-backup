@@ -15,16 +15,16 @@
   </view>
 
   <block wx:if="{{!loading && !error}}">
-    <!-- 00 // 待审核队列遥测带 -->
-    <view class="jg-hero-band jg-stagger jg-stagger-0">
+    <!-- 00 // 紧凑待审核遥测条（首屏即见列表与快捷通过按钮） -->
+    <view class="jg-review-hero jg-stagger jg-stagger-0">
       <view class="jg-flex-between">
-        <view class="jg-hero-k"><text class="jg-dot-live"></text>成绩待审 · 待审核 {{pendingCount}} 条</view>
-        <text class="jg-delta"><text class="jg-delta-dot"></text>正式排行准入</text>
+        <view class="jg-flex-row">
+          <text class="jg-dot-live"></text>
+          <text class="jg-strong">待审核 {{pendingCount}} 条</text>
+        </view>
+        <jg-roll-num value="{{pendingCount}}" unit="条" size="sm" tone="primary" />
       </view>
-      <view class="jg-mt-12">
-        <jg-roll-num value="{{pendingCount}}" unit="条待审核" size="lg" tone="primary" />
-      </view>
-      <view class="jg-data-meta">通过后成绩计入正式成绩和 PB；驳回记录不会进入排行榜。点击任意行展开审批抽屉。</view>
+      <view class="jg-data-meta jg-mt-8">点行打开审批抽屉，或直接点右侧「通过」完成审核。</view>
     </view>
 
     <view wx:if="{{truncated}}" class="jg-note jg-note-warn jg-mb-12">
@@ -34,7 +34,7 @@
       </view>
     </view>
 
-    <!-- 01 // 待审核双栏连续表（左成绩读数 + 右选手/项目/快捷操作，点击展开底部审批抽屉） -->
+    <!-- 01 // 待审核双栏连续表（紧凑排布，首屏即可触达通过按钮） -->
     <view class="jg-band jg-stagger jg-stagger-1">
       <view class="jg-deck-head">
         <view class="jg-band-title-wrap">
@@ -63,10 +63,9 @@
             <text class="jg-tbl-gutter-sub" data-unit="{{item.unit}}">{{item.valueText}}</text>
           </view>
           <view class="jg-tbl-body">
-            <view class="jg-tbl-t">{{item.studentName || '学生'}} · {{item.eventName}}</view>
-            <view class="jg-tbl-m">训练组：{{item.groupText || '未分组'}} · 来源：{{item.sourceLabel}}</view>
-            <view class="jg-tbl-m jg-mono">取得日期：{{item.achievedAt}}</view>
-            <view wx:if="{{item.note}}" class="jg-tbl-m">学生说明：{{item.note}}</view>
+            <view class="jg-tbl-t jg-truncate">{{item.studentName || '学生'}} · {{item.eventName}}</view>
+            <view class="jg-tbl-m jg-truncate">{{item.groupText || '未分组'}} · {{item.sourceLabel}} · {{item.achievedAt}}</view>
+            <view wx:if="{{item.note}}" class="jg-tbl-m jg-truncate">说明：{{item.note}}</view>
           </view>
           <view class="jg-tbl-end">
             <button
@@ -89,8 +88,8 @@
     <button class="jg-btn jg-btn-ghost jg-btn-block jg-mt-12" bindtap="goHome">退出当前会话</button>
   </block>
 
-  <!-- 底部成绩审批抽屉 -->
-  <view wx:if="{{drawerItem}}" class="jg-drawer-mask" bindtap="onCloseDrawer">
+  <!-- 底部成绩审批抽屉：固定头部 + 独立滚动内容区 + 常驻底部操作区 -->
+  <view wx:if="{{drawerItem}}" class="jg-drawer-mask" catchtouchmove="noop" bindtap="onCloseDrawer">
     <view
       class="jg-drawer-sheet"
       catchtap="noop"
@@ -98,52 +97,58 @@
       bindtouchmove="{{motion.onDrawerMove}}"
       bindtouchend="{{motion.onDrawerEnd}}"
     >
-      <view class="jg-drawer-grab"></view>
-      <view class="jg-drawer-head">
-        <view class="jg-band-title-wrap">
-          <text class="jg-idx-tag">审绩</text>
-          <text class="jg-drawer-title">{{drawerItem.studentName || '学生'}} · {{drawerItem.eventName}}</text>
-        </view>
-        <text class="jg-drawer-close" bindtap="onCloseDrawer">关闭 ×</text>
-      </view>
-      <view class="jg-data-v jg-mb-12">
-        <text class="jg-hero-num">{{drawerItem.valueText}}</text>
-      </view>
-      <view class="jg-kv-grid jg-mb-16">
-        <view class="jg-kv">
-          <view class="jg-kv-l">训练组</view>
-          <view class="jg-kv-v">{{drawerItem.groupText || '未分组'}}</view>
-        </view>
-        <view class="jg-kv">
-          <view class="jg-kv-l">取得日期</view>
-          <view class="jg-kv-v jg-mono">{{drawerItem.achievedAt}}</view>
-        </view>
-        <view class="jg-kv">
-          <view class="jg-kv-l">申报来源</view>
-          <view class="jg-kv-v">{{drawerItem.sourceLabel}}</view>
-        </view>
-        <view class="jg-kv">
-          <view class="jg-kv-l">说明备注</view>
-          <view class="jg-kv-v">{{drawerItem.note || '无'}}</view>
+      <view class="jg-drawer-top">
+        <view class="jg-drawer-grab"></view>
+        <view class="jg-drawer-head">
+          <view class="jg-band-title-wrap">
+            <text class="jg-idx-tag">审绩</text>
+            <text class="jg-drawer-title">{{drawerItem.studentName || '学生'}} · {{drawerItem.eventName}}</text>
+          </view>
+          <text class="jg-drawer-close" bindtap="onCloseDrawer">关闭 ×</text>
         </view>
       </view>
-      <view class="jg-btn-row">
-        <button
-          class="jg-btn jg-btn-accent"
-          data-performance-id="{{drawerItem.id}}"
-          data-decision="approve"
-          bindtap="review"
-          loading="{{reviewingId === drawerItem.id}}"
-          disabled="{{reviewingId !== ''}}"
-        >通过</button>
-        <button
-          class="jg-btn jg-btn-danger"
-          data-performance-id="{{drawerItem.id}}"
-          data-decision="reject"
-          bindtap="review"
-          loading="{{reviewingId === drawerItem.id}}"
-          disabled="{{reviewingId !== ''}}"
-        >驳回</button>
+      <scroll-view scroll-y class="jg-drawer-body">
+        <view class="jg-data-v jg-mb-12">
+          <text class="jg-hero-num">{{drawerItem.valueText}}</text>
+        </view>
+        <view class="jg-kv-grid">
+          <view class="jg-kv">
+            <view class="jg-kv-l">训练组</view>
+            <view class="jg-kv-v">{{drawerItem.groupText || '未分组'}}</view>
+          </view>
+          <view class="jg-kv">
+            <view class="jg-kv-l">取得日期</view>
+            <view class="jg-kv-v jg-mono">{{drawerItem.achievedAt}}</view>
+          </view>
+          <view class="jg-kv">
+            <view class="jg-kv-l">申报来源</view>
+            <view class="jg-kv-v">{{drawerItem.sourceLabel}}</view>
+          </view>
+          <view class="jg-kv">
+            <view class="jg-kv-l">说明备注</view>
+            <view class="jg-kv-v">{{drawerItem.note || '无'}}</view>
+          </view>
+        </view>
+      </scroll-view>
+      <view class="jg-drawer-foot">
+        <view class="jg-btn-row">
+          <button
+            class="jg-btn jg-btn-accent"
+            data-performance-id="{{drawerItem.id}}"
+            data-decision="approve"
+            bindtap="review"
+            loading="{{reviewingId === drawerItem.id}}"
+            disabled="{{reviewingId !== ''}}"
+          >通过</button>
+          <button
+            class="jg-btn jg-btn-danger"
+            data-performance-id="{{drawerItem.id}}"
+            data-decision="reject"
+            bindtap="review"
+            loading="{{reviewingId === drawerItem.id}}"
+            disabled="{{reviewingId !== ''}}"
+          >驳回</button>
+        </view>
       </view>
     </view>
   </view>

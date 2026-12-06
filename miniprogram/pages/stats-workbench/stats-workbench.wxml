@@ -183,8 +183,8 @@
     </view>
   </block>
 
-  <!-- 底部筛选抽屉 -->
-  <view wx:if="{{filterOpen}}" class="jg-drawer-mask" bindtap="onCloseFilter">
+  <!-- 底部筛选抽屉：固定头部 + 独立滚动内容区 + 常驻底部操作区 -->
+  <view wx:if="{{filterOpen}}" class="jg-drawer-mask" catchtouchmove="noop" bindtap="onCloseFilter">
     <view
       class="jg-drawer-sheet"
       catchtap="noop"
@@ -192,47 +192,53 @@
       bindtouchmove="{{motion.onDrawerMove}}"
       bindtouchend="{{motion.onDrawerEnd}}"
     >
-      <view class="jg-drawer-grab"></view>
-      <view class="jg-drawer-head">
-        <view class="jg-band-title-wrap">
-          <text class="jg-idx-tag">FLT</text>
-          <text class="jg-drawer-title">统计范围与周期筛选</text>
-        </view>
-        <text class="jg-drawer-close" bindtap="onCloseFilter">完成 ×</text>
-      </view>
-      <view class="jg-form-2col">
-        <view class="jg-form-col">
-          <text class="jg-form-col-l">训练组</text>
-          <picker range="{{groups}}" range-key="name" value="{{groupIndex}}" bindchange="onGroupChange">
-            <view class="jg-input jg-picker">{{groups[groupIndex].name}}</view>
-          </picker>
-        </view>
-        <view class="jg-form-col">
-          <text class="jg-form-col-l">统计周期</text>
-          <picker range="{{periodTypeOptions}}" range-key="label" value="{{periodTypeIndex}}" bindchange="onPeriodTypeChange">
-            <view class="jg-input jg-picker">{{periodTypeOptions[periodTypeIndex].label}}</view>
-          </picker>
-        </view>
-        <view class="jg-form-col">
-          <text class="jg-form-col-l">年份</text>
-          <picker range="{{yearOptions}}" range-key="label" value="{{yearIndex}}" bindchange="onYearChange">
-            <view class="jg-input jg-picker">{{yearOptions[yearIndex].label}}</view>
-          </picker>
-        </view>
-        <view wx:if="{{periodTypeOptions[periodTypeIndex].value === 'month'}}" class="jg-form-col">
-          <text class="jg-form-col-l">月份</text>
-          <picker range="{{monthOptions}}" range-key="label" value="{{monthIndex}}" bindchange="onMonthChange">
-            <view class="jg-input jg-picker">{{monthOptions[monthIndex].label}}</view>
-          </picker>
-        </view>
-        <view wx:elif="{{periodTypeOptions[periodTypeIndex].value === 'quarter'}}" class="jg-form-col">
-          <text class="jg-form-col-l">季度</text>
-          <picker range="{{quarterOptions}}" range-key="label" value="{{quarterIndex}}" bindchange="onQuarterChange">
-            <view class="jg-input jg-picker">{{quarterOptions[quarterIndex].label}}</view>
-          </picker>
+      <view class="jg-drawer-top">
+        <view class="jg-drawer-grab"></view>
+        <view class="jg-drawer-head">
+          <view class="jg-band-title-wrap">
+            <text class="jg-idx-tag">FLT</text>
+            <text class="jg-drawer-title">统计范围与周期筛选</text>
+          </view>
+          <text class="jg-drawer-close" bindtap="onCloseFilter">完成 ×</text>
         </view>
       </view>
-      <button class="jg-btn jg-btn-accent jg-btn-block jg-mt-12" bindtap="onCloseFilter">应用筛选</button>
+      <scroll-view scroll-y class="jg-drawer-body">
+        <view class="jg-form-2col">
+          <view class="jg-form-col">
+            <text class="jg-form-col-l">训练组</text>
+            <picker range="{{groups}}" range-key="name" value="{{groupIndex}}" bindchange="onGroupChange">
+              <view class="jg-input jg-picker">{{groups[groupIndex].name}}</view>
+            </picker>
+          </view>
+          <view class="jg-form-col">
+            <text class="jg-form-col-l">统计周期</text>
+            <picker range="{{periodTypeOptions}}" range-key="label" value="{{periodTypeIndex}}" bindchange="onPeriodTypeChange">
+              <view class="jg-input jg-picker">{{periodTypeOptions[periodTypeIndex].label}}</view>
+            </picker>
+          </view>
+          <view class="jg-form-col">
+            <text class="jg-form-col-l">年份</text>
+            <picker range="{{yearOptions}}" range-key="label" value="{{yearIndex}}" bindchange="onYearChange">
+              <view class="jg-input jg-picker">{{yearOptions[yearIndex].label}}</view>
+            </picker>
+          </view>
+          <view wx:if="{{periodTypeOptions[periodTypeIndex].value === 'month'}}" class="jg-form-col">
+            <text class="jg-form-col-l">月份</text>
+            <picker range="{{monthOptions}}" range-key="label" value="{{monthIndex}}" bindchange="onMonthChange">
+              <view class="jg-input jg-picker">{{monthOptions[monthIndex].label}}</view>
+            </picker>
+          </view>
+          <view wx:elif="{{periodTypeOptions[periodTypeIndex].value === 'quarter'}}" class="jg-form-col">
+            <text class="jg-form-col-l">季度</text>
+            <picker range="{{quarterOptions}}" range-key="label" value="{{quarterIndex}}" bindchange="onQuarterChange">
+              <view class="jg-input jg-picker">{{quarterOptions[quarterIndex].label}}</view>
+            </picker>
+          </view>
+        </view>
+      </scroll-view>
+      <view class="jg-drawer-foot">
+        <button class="jg-btn jg-btn-accent jg-btn-block" bindtap="onCloseFilter">应用筛选</button>
+      </view>
     </view>
   </view>
 </view>
