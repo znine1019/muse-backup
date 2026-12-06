@@ -1,4 +1,4 @@
-'use strict';
+﻿'use strict';
 
 const {
   ATTENDANCE_RECORD_STATUS,
@@ -103,9 +103,33 @@ function isValidIsoDate(value) {
   return date.toISOString().slice(0, 10) === value && date <= new Date();
 }
 
+/* 兼容部分安卓机 date 输入框产出的 2026-10-8 这类未补零日期，统一补零后再校验 */
+function normalizeDateValue(value, fieldLabel) {
+  const raw = requiredString(value, fieldLabel, 10);
+  const match = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(raw);
+  if (!match) {
+    fail('INVALID_FIELD', `${fieldLabel}格式不正确，请按 年-月-日 填写。`);
+  }
+  return `${match[1]}-${String(match[2]).padStart(2, '0')}-${String(
+    match[3]
+  ).padStart(2, '0')}`;
+}
+
+/* 兼容 800 米这类以秒为单位的项目被写成 1:50 / 1：50 的输法 */
+function toSecondValue(value, unit) {
+  if (unit !== '秒' || typeof value !== 'string') {
+    return value;
+  }
+  const match = /^(\d{1,3})[:：](\d{1,2}(?:\.\d+)?)$/.exec(value.trim());
+  if (!match) {
+    return value;
+  }
+  return Number(match[1]) * 60 + Number(match[2]);
+}
+
 function validateProfilePayload(payload) {
   const input = asObject(payload);
-  const birthDate = requiredString(input.birthDate, '出生日期', 10);
+  const birthDate = normalizeDateValue(input.birthDate, '出生日期');
   const gender = requiredString(input.gender, '性别', 20);
 
   if (!isValidIsoDate(birthDate)) {
@@ -264,14 +288,26 @@ function validateStudentProfileUpdatePayload(payload) {
   const targetEvent = targetEventCode
     ? normalizePerformanceEventCode(targetEventCode, '体考目标项目')
     : null;
-  const targetValue = targetEvent
-    ? optionalNumberInRange(
-        goalInput.targetValue,
-        '体考目标值',
-        targetEvent.min,
-        targetEvent.max
-      )
-    : null;
+  let targetValue = null;
+  if (
+    targetEvent &&
+    goalInput.targetValue !== undefined &&
+    goalInput.targetValue !== null &&
+    goalInput.targetValue !== ''
+  ) {
+    const parsedTarget = Number(toSecondValue(goalInput.targetValue, targetEvent.unit));
+    if (
+      !Number.isFinite(parsedTarget) ||
+      parsedTarget < targetEvent.min ||
+      parsedTarget > targetEvent.max
+    ) {
+      fail(
+        'INVALID_FIELD',
+        `${targetEvent.name}的体考目标值应在 ${targetEvent.min}–${targetEvent.max} ${targetEvent.unit}之间（当前填的是 ${goalInput.targetValue}）。`
+      );
+    }
+    targetValue = parsedTarget;
+  }
   if (goalInput.targetValue !== undefined && goalInput.targetValue !== '' && !targetEvent) {
     fail('INVALID_FIELD', '填写体考目标值前请选择体考目标项目。');
   }
@@ -306,7 +342,7 @@ function validateStudentProfileUpdatePayload(payload) {
 
 function validateMeasurementPayload(payload) {
   const input = asObject(payload);
-  const measuredAt = requiredString(input.measuredAt, '测量日期', 10);
+  const measuredAt = normalizeDateValue(input.measuredAt, '测量日期');
   if (!isValidIsoDate(measuredAt)) {
     fail('INVALID_FIELD', '测量日期格式不正确。');
   }
@@ -330,7 +366,7 @@ function validateMeasurementPayload(payload) {
 function validatePerformanceSubmissionPayload(payload) {
   const input = asObject(payload);
   const event = normalizePerformanceEventCode(input.eventCode, '体育项目');
-  const achievedAt = requiredString(input.achievedAt, '成绩取得日期', 10);
+  const achievedAt = normalizeDateValue(input.achievedAt, '成绩取得日期');
   if (!isValidIsoDate(achievedAt)) {
     fail('INVALID_FIELD', '成绩取得日期格式不正确。');
   }
@@ -339,7 +375,7 @@ function validatePerformanceSubmissionPayload(payload) {
     eventName: event.name,
     unit: event.unit,
     comparison: event.comparison,
-    value: numberInRange(input.value, '成绩', event.min, event.max),
+    value: numberInRange(toSecondValue(input.value, event.unit), '成绩', event.min, event.max),
     achievedAt,
     note: optionalString(input.note, '成绩说明', 200)
   };
