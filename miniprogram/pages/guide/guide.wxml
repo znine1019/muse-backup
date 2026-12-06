@@ -1,0 +1,94 @@
+<view class="jg-page jg-safe-bottom jg-enter-fwd">
+  <jg-page-head
+    title="{{guide ? guide.title : '使用教程'}}"
+    meta="{{guide ? (guide.version + ' · ' + guide.subtitle) : '请从对应角色工作台打开本页面'}}"
+    role-label="{{guide ? guide.roleLabel : '教程'}}"
+    role-tone="{{guide ? guide.roleTone : 'brand'}}"
+    compact="{{true}}"
+  />
+
+  <view wx:if="{{error}}" class="jg-state-err">
+    <view class="jg-state-err-t">无法加载使用教程</view>
+    <view class="jg-state-err-m">{{error}}</view>
+    <view class="jg-retry" bindtap="goBack">返回工作台</view>
+  </view>
+
+  <block wx:if="{{guide && !error}}">
+    <!-- 章节目录（点击跳转到对应章节或常见问题） -->
+    <view class="jg-bento-tile jg-bento-tile-tint jg-mb-20">
+      <view class="jg-flex-between jg-mb-12">
+        <view class="jg-flex-row">
+          <text class="jg-dot-live"></text>
+          <text class="jg-h3">章节目录</text>
+        </view>
+        <text class="jg-cap jg-mono">{{guide.sections.length}} 章 · {{guide.faqs.length}} 条问答</text>
+      </view>
+      <view class="jg-jump">
+        <block wx:for="{{guide.sections}}" wx:key="id">
+          <text
+            class="jg-jump-chip {{activeSectionId === item.id ? 'jg-chip-brand' : ''}}"
+            data-section-id="{{item.id}}"
+            bindtap="onJumpSection"
+          >{{item.index}} {{item.title}}</text>
+        </block>
+        <text
+          class="jg-jump-chip {{activeSectionId === 'faq' ? 'jg-chip-brand' : ''}}"
+          bindtap="onJumpFaq"
+        >常见问题（{{guide.faqs.length}}）</text>
+      </view>
+    </view>
+
+    <!-- 章节正文 -->
+    <view
+      wx:for="{{guide.sections}}"
+      wx:key="id"
+      id="guide-{{item.id}}"
+      class="jg-band"
+    >
+      <view class="jg-band-head">
+        <view class="jg-band-title-wrap">
+          <text class="jg-band-idx">{{item.index}}</text>
+          <text class="jg-band-title">{{item.title}}</text>
+        </view>
+      </view>
+      <view class="jg-sub jg-mb-12">{{item.summary}}</view>
+      <view class="guide-points">
+        <view wx:for="{{item.points}}" wx:for-item="point" wx:key="*this" class="guide-point">
+          <view class="guide-dot"></view>
+          <view class="guide-point-t">{{point}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 常见问题解答（手风琴折叠，默认全部收起） -->
+    <view id="guide-faq" class="jg-band">
+      <view class="jg-band-head">
+        <view class="jg-band-title-wrap">
+          <text class="jg-band-idx">FAQ</text>
+          <text class="jg-band-title">常见问题解答</text>
+        </view>
+        <text class="jg-band-meta jg-mono">{{guide.faqs.length}} 题</text>
+      </view>
+      <view class="jg-list">
+        <view wx:for="{{guide.faqs}}" wx:key="id" class="faq-item">
+          <view
+            class="faq-q"
+            hover-class="jg-row-hover"
+            data-faq-id="{{item.id}}"
+            bindtap="onToggleFaq"
+          >
+            <view class="faq-q-t">{{item.question}}</view>
+            <text class="faq-chev">{{expandedFaqId === item.id ? '收起 ▴' : '展开 ▾'}}</text>
+          </view>
+          <view wx:if="{{expandedFaqId === item.id}}" class="faq-a">
+            <text>{{item.answer}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="jg-btn-row jg-mt-12">
+      <button class="jg-btn jg-btn-secondary" bindtap="goBack">返回原页面</button>
+    </view>
+  </block>
+</view>

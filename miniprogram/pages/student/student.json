@@ -6,6 +6,7 @@
     "jg-empty": "/components/jg-empty/jg-empty",
     "jg-flip-card": "/components/jg-flip-card/jg-flip-card",
     "jg-stat-ring": "/components/jg-stat-ring/jg-stat-ring",
-    "jg-roll-num": "/components/jg-roll-num/jg-roll-num"
+    "jg-roll-num": "/components/jg-roll-num/jg-roll-num",
+    "jg-guide-modal": "/components/jg-guide-modal/jg-guide-modal"
   }
 }

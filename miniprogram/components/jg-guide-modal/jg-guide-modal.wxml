@@ -1,0 +1,40 @@
+<view wx:if="{{open && guide}}" class="gm-mask" catchtouchmove="noop">
+  <view class="gm-card" catchtap="noop">
+    <!-- 固定头部：角色标签 + 版本 + 右上角关闭 -->
+    <view class="gm-head">
+      <view class="gm-head-main">
+        <view class="gm-meta">
+          <text class="gm-badge">{{guide.roleLabel}}</text>
+          <text class="gm-ver">{{guide.version}} 首次使用引导</text>
+        </view>
+        <view class="gm-title">{{guide.title}}</view>
+      </view>
+      <view class="gm-close" bindtap="onClose">×</view>
+    </view>
+
+    <!-- 独立滚动内容区 -->
+    <scroll-view scroll-y class="gm-body">
+      <view class="gm-sub">{{guide.subtitle}}</view>
+
+      <view class="gm-steps">
+        <view wx:for="{{guide.highlights}}" wx:key="step" class="gm-step">
+          <view class="gm-step-no">{{item.step}}</view>
+          <view class="gm-step-main">
+            <view class="gm-step-t">{{item.title}}</view>
+            <view class="gm-step-d">{{item.desc}}</view>
+          </view>
+        </view>
+      </view>
+
+      <view class="gm-link" hover-class="gm-link-hover" bindtap="onOpenFullGuide">
+        <text>查看完整章节目录与常见问题 →</text>
+      </view>
+    </scroll-view>
+
+    <!-- 常驻底部操作区：开始使用 + 跳过 -->
+    <view class="gm-foot">
+      <button class="gm-btn gm-btn-ghost" bindtap="onSkip">跳过</button>
+      <button class="gm-btn gm-btn-primary" bindtap="onStart">开始使用</button>
+    </view>
+  </view>
+</view>

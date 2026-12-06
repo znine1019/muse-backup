@@ -5,6 +5,7 @@
     "pages/pending/pending",
     "pages/role-select/role-select",
     "pages/all-features/all-features",
+    "pages/guide/guide",
     "pages/parent-register/parent-register",
     "pages/coach-register/coach-register",
     "pages/parent/parent",

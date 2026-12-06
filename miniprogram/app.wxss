@@ -1602,6 +1602,56 @@ page {
   margin-top: 8rpx;
 }
 
+/* ---------- 首页底部常驻使用教程入口栏（避开底部安全区） ---------- */
+.jg-page-with-dock {
+  padding-bottom: calc(168rpx + env(safe-area-inset-bottom));
+}
+.jg-guide-dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 90;
+  background: #FFFFFF;
+  border-top: 2rpx solid var(--jg-line, #E3E8EF);
+  padding: 16rpx 28rpx calc(18rpx + env(safe-area-inset-bottom));
+  box-shadow: 0 -8rpx 24rpx rgba(11, 18, 32, 0.06);
+  box-sizing: border-box;
+}
+.jg-guide-dock-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 88rpx;
+  padding: 0 24rpx;
+  border-radius: 20rpx;
+  background: var(--jg-tint, #EEF0FF);
+  border: 2rpx solid rgba(59, 91, 255, 0.18);
+  box-sizing: border-box;
+}
+.jg-guide-dock-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rpx 14rpx;
+  border-radius: 999rpx;
+  background: var(--jg-primary, #3B5BFF);
+  color: #FFFFFF;
+  font-size: 21rpx;
+  font-weight: 700;
+  margin-right: 14rpx;
+}
+.jg-guide-dock-t {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: var(--jg-ink, #0B1220);
+}
+.jg-guide-dock-go {
+  font-size: 24rpx;
+  font-weight: 700;
+  color: var(--jg-primary, #3B5BFF);
+}
+
 /* ---------- 兼容旧 Deck 容器类（平滑承托未切换子页） ---------- */
 .jg-deck-page { min-height: 100vh; background: #FFFFFF; padding: 20rpx 32rpx 56rpx; box-sizing: border-box; }
 .jg-deck-top { margin-bottom: 16rpx; }

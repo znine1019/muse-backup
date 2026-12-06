@@ -1,5 +1,12 @@
 'use strict';
 
+let guideStorage = null;
+try {
+  guideStorage = require('../../utils/guide-storage');
+} catch (error) {
+  guideStorage = null;
+}
+
 const api = require('../../services/api');
 const {
   getSessionDestination,
@@ -125,7 +132,8 @@ Page({
 
     activeTab: 0,
     drawerOpen: false,
-    drawerItem: null
+    drawerItem: null,
+    guideModalOpen: false
   },
 
   onShow() {
@@ -237,6 +245,7 @@ Page({
     }
 
     persistActiveRole('student', session);
+    this.maybeOpenGuide(session);
 
     if (!silent) {
       this.setSectionsLoading(true);
@@ -673,6 +682,29 @@ Page({
   goAllFeatures() {
     this.markNeedsRefresh();
     wx.navigateTo({ url: '/pages/all-features/all-features' });
+  },
+
+  maybeOpenGuide(session) {
+    if (!guideStorage || typeof guideStorage.shouldShowFirstRunGuide !== 'function' || this.data.guideModalOpen) {
+      return;
+    }
+    if (guideStorage.shouldShowFirstRunGuide({ role: 'student', session })) {
+      this._guideUserId = session && session.user ? session.user.id : '';
+      this.setData({ guideModalOpen: true });
+    }
+  },
+
+  onCloseGuideModal() {
+    const appSession = getApp() && getApp().globalData ? getApp().globalData.session : null;
+    const userId = this._guideUserId || (appSession && appSession.user ? appSession.user.id : '');
+    if (guideStorage && typeof guideStorage.markGuideSeen === 'function' && userId) {
+      guideStorage.markGuideSeen({ role: 'student', userId });
+    }
+    this.setData({ guideModalOpen: false });
+  },
+
+  goGuide() {
+    wx.navigateTo({ url: '/pages/guide/guide?role=student' });
   },
 
   async goHome() {

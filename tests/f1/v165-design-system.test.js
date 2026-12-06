@@ -44,7 +44,7 @@ test('V1.6.5 品牌色板与全局窗口配置为白底+墨黑+主蓝+靛紫单�
   assert.equal(appJson.window.navigationBarTextStyle, 'black');
   assert.equal(appJson.window.backgroundColor, '#FFFFFF');
   assert.equal(appJson.tabBar, undefined, '禁止引入原生 tabBar');
-  assert.equal(appJson.pages.length, 38, '应保持 38 个已注册页面');
+  assert.equal(appJson.pages.length, 39, '应保持 39 个已注册页面');
 
   const appWxss = read('miniprogram/app.wxss');
   const tokens = [

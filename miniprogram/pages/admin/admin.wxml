@@ -1,5 +1,5 @@
 <wxs src="../../utils/motion.wxs" module="motion" />
-<view class="jg-page jg-safe-bottom jg-enter-fwd">
+<view class="jg-page jg-safe-bottom jg-page-with-dock jg-enter-fwd">
   <jg-page-head
     title="开发者工作台"
     meta="{{headMeta}}"
@@ -486,6 +486,20 @@
       </view>
     </view>
   </view>
+
+  <!-- 首页底部常驻使用教程入口栏 -->
+  <view class="jg-guide-dock">
+    <view class="jg-guide-dock-btn" hover-class="jg-row-hover" bindtap="goGuide">
+      <view class="jg-flex-row">
+        <text class="jg-guide-dock-tag">教程</text>
+        <text class="jg-guide-dock-t">使用教程与常见问题</text>
+      </view>
+      <text class="jg-guide-dock-go">查看 ›</text>
+    </view>
+  </view>
+
+  <!-- 首次进入开发者工作台自动弹出引导层 -->
+  <jg-guide-modal open="{{guideModalOpen}}" role="developer" bind:complete="onCloseGuideModal" />
 
   <!-- 底部弹性抽屉：固定头部 + 独立滚动内容区 + 常驻底部操作区 -->
   <view wx:if="{{drawerOpen && drawerData}}" class="jg-drawer-mask" catchtouchmove="noop" bindtap="onCloseDrawer">

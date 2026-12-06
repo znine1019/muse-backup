@@ -1,0 +1,67 @@
+/* 三端共用使用教程页（复用 app.wxss jg- 体系，无外链/外部图片） */
+.guide-points {
+  display: flex;
+  flex-direction: column;
+}
+.guide-point {
+  display: flex;
+  align-items: flex-start;
+  padding: 12rpx 0;
+  border-top: 2rpx solid var(--jg-line, #E3E8EF);
+}
+.guide-point:first-child {
+  border-top: none;
+  padding-top: 4rpx;
+}
+.guide-dot {
+  flex-shrink: 0;
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 999rpx;
+  background: var(--jg-primary, #3B5BFF);
+  margin-top: 14rpx;
+  margin-right: 16rpx;
+}
+.guide-point-t {
+  flex: 1;
+  font-size: 26rpx;
+  color: var(--jg-ink, #0B1220);
+  line-height: 1.65;
+}
+.faq-item {
+  border-bottom: 2rpx solid var(--jg-line, #E3E8EF);
+}
+.faq-item:last-child {
+  border-bottom: none;
+}
+.faq-q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 92rpx;
+  padding: 20rpx 24rpx;
+  box-sizing: border-box;
+}
+.faq-q-t {
+  flex: 1;
+  font-size: 27rpx;
+  font-weight: 700;
+  color: var(--jg-ink, #0B1220);
+  line-height: 1.45;
+  padding-right: 16rpx;
+}
+.faq-chev {
+  flex-shrink: 0;
+  font-size: 23rpx;
+  font-weight: 700;
+  color: var(--jg-primary, #3B5BFF);
+}
+.faq-a {
+  padding: 0 24rpx 22rpx;
+  font-size: 25rpx;
+  color: var(--jg-muted, #5A6678);
+  line-height: 1.68;
+  background: var(--jg-tray, #F5F7FA);
+  padding-top: 16rpx;
+  border-top: 2rpx solid var(--jg-line, #E3E8EF);
+}
