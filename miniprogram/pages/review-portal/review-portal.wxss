@@ -1,0 +1,148 @@
+/* 审核体验通道四端演示工作台局部样式（复用 app.wxss 的 jg- 体系，无 grid/blur/sticky） */
+.rp-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 20rpx;
+  border-radius: 18rpx;
+  background: #EEF0FF;
+  border: 2rpx solid #C7D2FE;
+  margin-bottom: 16rpx;
+}
+.rp-banner-main {
+  flex: 1;
+  min-width: 0;
+  padding-right: 12rpx;
+}
+.rp-banner-title {
+  font-size: 25rpx;
+  font-weight: 800;
+  color: #3B5BFF;
+}
+.rp-banner-sub {
+  font-size: 21rpx;
+  color: #5A6678;
+  margin-top: 2rpx;
+}
+.rp-exit {
+  flex-shrink: 0;
+  padding: 10rpx 20rpx;
+  border-radius: 999rpx;
+  background: #FFFFFF;
+  border: 2rpx solid #C7D2FE;
+  color: #0B1220;
+  font-size: 22rpx;
+  font-weight: 700;
+}
+.rp-role-bar {
+  display: flex;
+  background: #F5F7FA;
+  border: 2rpx solid #E3E8EF;
+  border-radius: 20rpx;
+  padding: 6rpx;
+  margin-bottom: 16rpx;
+}
+.rp-role-tab {
+  flex: 1;
+  text-align: center;
+  padding: 14rpx 6rpx;
+  border-radius: 14rpx;
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #5A6678;
+}
+.rp-role-tab-on {
+  background: #3B5BFF;
+  color: #FFFFFF;
+}
+.rp-sub-scroll {
+  width: 100%;
+  white-space: nowrap;
+  margin-bottom: 18rpx;
+}
+.rp-sub-row {
+  display: inline-flex;
+  padding-bottom: 4rpx;
+}
+.rp-sub-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 12rpx 22rpx;
+  margin-right: 12rpx;
+  border-radius: 999rpx;
+  background: #F5F7FA;
+  border: 2rpx solid #E3E8EF;
+  font-size: 23rpx;
+  font-weight: 700;
+  color: #5A6678;
+}
+.rp-sub-pill-on {
+  background: #EEF0FF;
+  border-color: #3B5BFF;
+  color: #3B5BFF;
+}
+.rp-toast {
+  padding: 16rpx 22rpx;
+  border-radius: 16rpx;
+  background: #EEF0FF;
+  border: 2rpx solid #7C5CFF;
+  color: #0B1220;
+  font-size: 24rpx;
+  font-weight: 600;
+  margin-bottom: 16rpx;
+}
+.rp-readonly-tag {
+  display: inline-block;
+  padding: 6rpx 16rpx;
+  border-radius: 999rpx;
+  background: #EEF0FF;
+  color: #7C5CFF;
+  font-size: 22rpx;
+  font-weight: 700;
+  margin-bottom: 12rpx;
+}
+.rp-rank-badge {
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: 14rpx;
+  background: #F5F7FA;
+  color: #0B1220;
+  font-size: 24rpx;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-right: 16rpx;
+}
+.rp-rank-top {
+  background: #3B5BFF;
+  color: #FFFFFF;
+}
+.rp-search-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 14rpx;
+}
+.rp-search-input {
+  flex: 1;
+  min-width: 0;
+  margin-right: 12rpx;
+}
+.rp-plan-detail {
+  margin-top: 12rpx;
+  padding: 14rpx 16rpx;
+  border-radius: 14rpx;
+  background: #F5F7FA;
+}
+.rp-plan-item {
+  font-size: 23rpx;
+  color: #0B1220;
+  line-height: 1.5;
+  margin-bottom: 6rpx;
+}
+.rp-inline-hint {
+  font-size: 22rpx;
+  color: #5A6678;
+  margin-top: 6rpx;
+}

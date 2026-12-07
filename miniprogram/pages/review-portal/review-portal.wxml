@@ -1,0 +1,1130 @@
+<view class="jg-page jg-safe-bottom {{role !== 'parent' ? 'jg-page-with-dock' : ''}} jg-enter-fwd">
+  <!-- 顶部常驻隔离标识与退出 -->
+  <view class="rp-banner">
+    <view class="rp-banner-main">
+      <view class="rp-banner-title">审核演示 · 虚构数据</view>
+      <view class="rp-banner-sub">隔离演示会话 · 读写均不落正式业务集合</view>
+    </view>
+    <text class="rp-exit" bindtap="onLogout">退出</text>
+  </view>
+
+  <!-- 四端视角一键切换（仅在隔离演示数据内切换） -->
+  <view class="rp-role-bar">
+    <view
+      wx:for="{{roleTabs}}"
+      wx:key="key"
+      class="rp-role-tab {{role === item.key ? 'rp-role-tab-on' : ''}}"
+      data-role="{{item.key}}"
+      bindtap="onSwitchRole"
+    >{{item.label}}</view>
+  </view>
+
+  <jg-page-head
+    title="{{headTitle}}"
+    meta="{{headMeta}}"
+    role-label="{{headRoleLabel}}"
+    role-tone="{{role === 'parent' ? 'accent' : 'brand'}}"
+    compact="{{true}}"
+  />
+
+  <!-- 子模块切换胶囊 -->
+  <scroll-view scroll-x class="rp-sub-scroll">
+    <view class="rp-sub-row">
+      <view
+        wx:for="{{subTabs}}"
+        wx:key="key"
+        class="rp-sub-pill {{subTab === item.key ? 'rp-sub-pill-on' : ''}}"
+        data-tab="{{item.key}}"
+        bindtap="onSelectSubTab"
+      >{{item.label}}</view>
+    </view>
+  </scroll-view>
+
+  <view wx:if="{{toastMessage}}" class="rp-toast">{{toastMessage}}</view>
+
+  <view wx:if="{{loading}}" class="jg-skeleton jg-skeleton-card"></view>
+
+  <view wx:if="{{error && !loading}}" class="jg-state-err">
+    <view class="jg-state-err-t">审核演示会话异常</view>
+    <view class="jg-state-err-m">{{error}}</view>
+    <view class="jg-retry" bindtap="reloadOrRelogin">{{sessionExpired ? '重新登录审核通道' : '重新加载'}}</view>
+  </view>
+
+  <block wx:if="{{snapshot && !loading && !error}}">
+
+    <!-- ======================== 一、学生端（student） ======================== -->
+    <block wx:if="{{role === 'student'}}">
+      <!-- 1.1 学生概览 -->
+      <block wx:if="{{subTab === 'overview'}}">
+        <view class="jg-bento-row">
+          <view class="jg-bento-col-lg">
+            <view class="jg-bento-tile jg-bento-tile-grow">
+              <view class="jg-bento-k">
+                <view class="jg-flex-row">
+                  <text class="jg-dot-live"></text>
+                  <text>演示档案</text>
+                </view>
+                <text class="jg-mono">100米</text>
+              </view>
+              <view class="jg-h3 jg-mt-12">{{snapshot.profile.name}}</view>
+              <view class="jg-sub jg-mt-8">{{snapshot.profile.groupName}}</view>
+              <view class="jg-sub jg-mt-8">{{snapshot.profile.goalText}}</view>
+              <button
+                class="jg-btn jg-btn-accent jg-btn-block jg-mt-16"
+                data-tab="performance"
+                bindtap="onSelectSubTab"
+              >去申报成绩与看排行 →</button>
+            </view>
+          </view>
+          <view class="jg-bento-col-sm">
+            <view class="jg-bento-tile jg-bento-tile-tint" data-tab="report" bindtap="onSelectSubTab">
+              <view class="jg-bento-k"><text>当前 PB</text></view>
+              <view class="jg-bento-v jg-mt-8">{{snapshot.report.pbText}}</view>
+              <view class="jg-bento-s">{{snapshot.report.pbDate}} · 已审核</view>
+            </view>
+            <view class="jg-bento-tile jg-flex-between" data-tab="attendance" bindtap="onSelectSubTab">
+              <jg-stat-ring
+                wx:if="{{!drawerItem}}"
+                percent="{{snapshot.stats.attendanceRatePercent}}"
+                value-text="{{snapshot.stats.attendanceRateText}}"
+                label="演示周期"
+                empty="{{false}}"
+              />
+            </view>
+          </view>
+        </view>
+
+        <view class="jg-kpi-row jg-mt-16">
+          <view class="jg-kpi">
+            <view class="jg-kpi-l">已审成绩</view>
+            <view class="jg-kpi-v jg-kpi-v-ok">{{snapshot.stats.approvedCount}}</view>
+          </view>
+          <view class="jg-kpi">
+            <view class="jg-kpi-l">待审成绩</view>
+            <view class="jg-kpi-v">{{snapshot.stats.pendingCount}}</view>
+          </view>
+          <view class="jg-kpi">
+            <view class="jg-kpi-l">未读通知</view>
+            <view class="jg-kpi-v">{{snapshot.unreadNoticeCount}}</view>
+          </view>
+          <view class="jg-kpi">
+            <view class="jg-kpi-l">已发计划</view>
+            <view class="jg-kpi-v">{{snapshot.stats.publishedPlansCount}}</view>
+          </view>
+        </view>
+
+        <view class="jg-band">
+          <view class="jg-band-head">
+            <view class="jg-band-title-wrap">
+              <text class="jg-band-idx">01</text>
+              <text class="jg-band-title">快捷功能导航</text>
+            </view>
+            <text class="jg-band-meta">虚构数据</text>
+          </view>
+          <view class="jg-btn-row">
+            <button class="jg-btn jg-btn-secondary" data-tab="plans" bindtap="onSelectSubTab">训练计划</button>
+            <button class="jg-btn jg-btn-secondary" data-tab="report" bindtap="onSelectSubTab">运动报告</button>
+          </view>
+          <view class="jg-btn-row jg-mt-12">
+            <button class="jg-btn jg-btn-secondary" data-tab="community" bindtap="onSelectSubTab">反馈·赛事·通知</button>
+            <button class="jg-btn jg-btn-ghost" data-tab="attendance" bindtap="onSelectSubTab">考勤说明</button>
+          </view>
+        </view>
+      </block>
+
+      <!-- 1.2 学生训练计划 -->
+      <block wx:if="{{subTab === 'plans'}}">
+        <view class="jg-band">
+          <view class="jg-band-head">
+            <view class="jg-band-title-wrap">
+              <text class="jg-band-idx">01</text>
+              <text class="jg-band-title">已发布训练计划</text>
+            </view>
+            <text class="jg-band-meta jg-mono">{{snapshot.plans.length}} 份</text>
+          </view>
+          <view class="jg-body-s jg-mb-12">仅展示教练已发布的本组训练计划；未发布草稿对学生端不可见。</view>
+          <view wx:for="{{snapshot.plans}}" wx:key="id" class="jg-bento-tile jg-mb-12">
+            <view class="jg-flex-between">
+              <text class="jg-h3">{{item.title}}</text>
+              <text class="jg-chip jg-chip-ok">{{item.statusLabel}}</text>
+            </view>
+            <view class="jg-sub jg-mt-8">{{item.groupName}} · {{item.dateRange}} · {{item.coachName}}</view>
+            <view class="jg-body-s jg-mt-8">{{item.summary}}</view>
+            <view class="rp-plan-detail">
+              <view wx:for="{{item.items}}" wx:for-item="step" wx:key="name" class="rp-plan-item">· {{step.name}}：{{step.detail}}</view>
+            </view>
+          </view>
+        </view>
+      </block>
+
+      <!-- 1.3 学生成绩申报与正式排行榜 -->
+      <block wx:if="{{subTab === 'performance'}}">
+        <view class="jg-band">
+          <view class="jg-band-head">
+            <view class="jg-band-title-wrap">
+              <text class="jg-band-idx">01</text>
+              <text class="jg-band-title">申报训练成绩</text>
+            </view>
+            <text class="jg-band-meta">需教练审核</text>
+          </view>
+          <view class="jg-field">
+            <view class="jg-label">运动项目</view>
+            <picker range="{{eventOptions}}" range-key="name" value="{{perfEventIndex}}" bindchange="onPerfEventChange">
+              <view class="jg-picker-field">{{eventOptions[perfEventIndex].name}}（{{eventOptions[perfEventIndex].unit}}）</view>
+            </picker>
+            <view class="rp-inline-hint">{{eventOptions[perfEventIndex].hint}}</view>
+          </view>
+          <view class="jg-field">
+            <view class="jg-label">成绩数值（{{eventOptions[perfEventIndex].unit}}）</view>
+            <input class="jg-input" value="{{perfValue}}" data-field="perfValue" placeholder="如 11.30 或 2:15" bindinput="onFieldInput" />
+          </view>
+          <view class="jg-field">
+            <view class="jg-label">取得日期</view>
+            <picker mode="date" value="{{perfDate}}" start="2020-01-01" end="2026-12-31" bindchange="onPerfDateChange">
+              <view class="jg-picker-field">{{perfDate}}</view>
+            </picker>
+          </view>
+          <view class="jg-field">
+            <view class="jg-label">说明备注</view>
+            <input class="jg-input" value="{{perfNote}}" data-field="perfNote" placeholder="例如：队内电计时测验（演示）" bindinput="onFieldInput" />
+          </view>
+          <button class="jg-btn jg-btn-accent jg-btn-block" loading="{{busy}}" bindtap="onSubmitPerformance">提交成绩申报</button>
+        </view>
+
+        <view class="jg-band">
+          <view class="jg-band-head">
+            <view class="jg-band-title-wrap">
+              <text class="jg-band-idx">02</text>
+              <text class="jg-band-title">正式成绩排行榜（{{snapshot.leaderboard.eventName}}）</text>
+            </view>
+            <text class="jg-band-meta jg-mono">{{snapshot.leaderboard.items.length}} 人</text>
+          </view>
+          <view class="jg-body-s jg-mb-12">{{snapshot.leaderboard.ruleNote}}</view>
+          <view class="jg-tbl">
+            <view wx:for="{{snapshot.leaderboard.items}}" wx:key="performanceId" class="jg-tbl-row">
+              <view class="rp-rank-badge {{item.rank === 1 ? 'rp-rank-top' : ''}}">{{item.rank}}</view>
+              <view class="jg-tbl-body">
+                <view class="jg-tbl-t">{{item.studentName}} <text wx:if="{{item.isLatestApproved}}" class="jg-chip jg-chip-brand">最新上榜</text></view>
+                <view class="jg-tbl-m">{{item.groupName}} · {{item.achievedAt}}</view>
+              </view>
+              <view class="jg-tbl-end"><text class="jg-mono jg-strong">{{item.valueText}}</text></view>
+            </view>
+          </view>
+        </view>
+
+        <view class="jg-band">
+          <view class="jg-band-head">
+            <view class="jg-band-title-wrap">
+              <text class="jg-band-idx">03</text>
+              <text class="jg-band-title">我的申报记录</text>
+            </view>
+            <text class="jg-band-meta jg-mono">{{snapshot.performances.length}} 条</text>
+          </view>
+          <view class="jg-tbl">
+            <view wx:for="{{snapshot.performances}}" wx:key="id" class="jg-tbl-row">
+              <view class="jg-tbl-body">
+                <view class="jg-tbl-t">{{item.eventName}} · {{item.valueText}}</view>
+                <view class="jg-tbl-m">{{item.achievedAt}} · {{item.sourceLabel}}</view>
+              </view>
+              <view class="jg-tbl-end">
+                <text class="jg-chip {{item.status === 'approved' ? 'jg-chip-ok' : 'jg-chip-warn'}}">{{item.statusLabel}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </block>
+
+      <!-- 1.4 运动报告与训练统计 -->
+      <block wx:if="{{subTab === 'report'}}">
+        <view class="jg-band">
+          <view class="jg-band-head">
+            <view class="jg-band-title-wrap">
+              <text class="jg-band-idx">01</text>
+              <text class="jg-band-title">运动数据报告（{{snapshot.report.eventName}}）</text>
+            </view>
+            <text class="jg-band-meta">{{snapshot.report.deltaText}}</text>
+          </view>
+          <view class="jg-chips jg-mb-12">
+            <text
+              class="jg-chip {{selectedEventCode === 'sprint_100m' ? 'jg-chip-brand' : ''}}"
+              data-code="sprint_100m"
+              bindtap="onSwitchEventCode"
+            >100米</text>
+            <text
+              class="jg-chip {{selectedEventCode === 'run_800m' ? 'jg-chip-brand' : ''}}"
+              data-code="run_800m"
+              bindtap="onSwitchEventCode"
+            >800米</text>
+          </view>
+          <view class="jg-body-s jg-mb-12">最佳成绩：{{snapshot.report.pbText}}（{{snapshot.report.axisHint}}）</view>
+          <trend-chart
+            wx:if="{{!drawerItem}}"
+            title="{{snapshot.report.eventName}}已审核趋势"
+            unit="{{snapshot.report.unit}}"
+            comparison="{{snapshot.report.comparison}}"
+            series="{{snapshot.report.points}}"
+          />
+        </view>
+
+        <view class="jg-band">
+          <view class="jg-band-head">
+            <view class="jg-band-title-wrap">
+              <text class="jg-band-idx">02</text>
+              <text class="jg-band-title">训练统计概览</text>
+            </view>
+            <text class="jg-band-meta">{{snapshot.stats.periodLabel}}</text>
+          </view>
+          <view class="jg-kv-grid">
+            <view class="jg-kv">
+              <view class="jg-kv-l">已审核成绩</view>
+              <view class="jg-kv-v jg-mono">{{snapshot.stats.approvedCount}} 条</view>
+            </view>
+            <view class="jg-kv">
+              <view class="jg-kv-l">待审核成绩</view>
+              <view class="jg-kv-v jg-mono">{{snapshot.stats.pendingCount}} 条</view>
+            </view>
+            <view class="jg-kv">
+              <view class="jg-kv-l">已发布计划</view>
+              <view class="jg-kv-v jg-mono">{{snapshot.stats.publishedPlansCount}} 份</view>
+            </view>
+            <view class="jg-kv">
+              <view class="jg-kv-l">累计训练反馈</view>
+              <view class="jg-kv-v jg-mono">{{snapshot.stats.feedbackCount}} 条</view>
+            </view>
+          </view>
+        </view>
+      </block>
+
+      <!-- 1.5 反馈、赛事意向与材料上传、通知已读、模拟学员注册 -->
+      <block wx:if="{{subTab === 'community'}}">
+        <!-- 俱乐部通知与已读 -->
+        <view class="jg-band">
+          <view class="jg-band-head">
+            <view class="jg-band-title-wrap">
+              <text class="jg-band-idx">01</text>
+              <text class="jg-band-title">俱乐部通知</text>
+            </view>
+            <text class="jg-band-meta">未读 {{snapshot.unreadNoticeCount}} 条</text>
+          </view>
+          <view wx:for="{{snapshot.notices}}" wx:key="id" class="jg-bento-tile jg-mb-12">
+            <view class="jg-flex-between">
+              <text class="jg-h3">{{item.title}}</text>
+              <text class="jg-chip {{item.isRead ? 'jg-chip-ok' : 'jg-chip-brand'}}">{{item.isRead ? '已读' : '未读'}}</text>
+            </view>
+            <view class="jg-sub jg-mt-8">{{item.authorName}} · {{item.publishedAt}}</view>
+            <view class="jg-body-s jg-mt-8">{{item.content}}</view>
+            <button
+              wx:if="{{!item.isRead}}"
+              class="jg-btn jg-btn-accent jg-btn-sm jg-mt-12"
+              data-id="{{item.id}}"
+              bindtap="onMarkNoticeRead"
+            >标记已读</button>
+          </view>
+        </view>
+
+        <!-- 训练反馈 -->
+        <view class="jg-band">
+          <view class="jg-band-head">
+            <view class="jg-band-title-wrap">
+              <text class="jg-band-idx">02</text>
+              <text class="jg-band-title">训练反馈</text>
+            </view>
+            <text class="jg-band-meta jg-mono">{{snapshot.feedbacks.length}} 条</text>
+          </view>
+          <view class="jg-field">
+            <view class="jg-label">提交今日训练感受</view>
+            <input class="jg-input" value="{{feedbackComment}}" data-field="feedbackComment" placeholder="填写完成情况与体能状态（演示）" bindinput="onFieldInput" />
+          </view>
+          <button class="jg-btn jg-btn-accent jg-btn-block jg-mb-16" loading="{{busy}}" bindtap="onSubmitFeedback">提交训练反馈</button>
+          <view wx:for="{{snapshot.feedbacks}}" wx:key="id" class="jg-bento-tile jg-mb-12">
+            <view class="jg-flex-between">
+              <text class="jg-strong">{{item.date}} · {{item.completionLabel}}</text>
+              <text class="jg-chip {{item.reviewed ? 'jg-chip-ok' : 'jg-chip-warn'}}">{{item.reviewed ? '教练已评' : '待教练查看'}}</text>
+            </view>
+            <view class="jg-body-s jg-mt-8">{{item.studentComment}}</view>
+            <view wx:if="{{item.coachReply}}" class="jg-note jg-mt-8">
+              <view class="jg-note-m">教练点评：{{item.coachReply}}</view>
+            </view>
+          </view>
+        </view>
+
+        <!-- 赛事意向与隔离材料上传 -->
+        <view class="jg-band">
+          <view class="jg-band-head">
+            <view class="jg-band-title-wrap">
+              <text class="jg-band-idx">03</text>
+              <text class="jg-band-title">赛事意向与材料上传</text>
+            </view>
+            <text class="jg-band-meta">隔离路径</text>
+          </view>
+          <view wx:for="{{snapshot.competitions}}" wx:key="id" class="jg-bento-tile jg-mb-12">
+            <view class="jg-h3">{{item.title}}</view>
+            <view class="jg-sub jg-mt-8">{{item.date}} · {{item.location}} · 截止 {{item.deadline}}</view>
+            <view class="jg-note jg-mt-8">
+              <view class="jg-note-m">{{item.officialNote}}</view>
+            </view>
+            <view class="jg-btn-row jg-mt-12">
+              <button class="jg-btn jg-btn-accent" data-id="{{item.id}}" bindtap="onSubmitCompetitionIntent">提交参赛意向</button>
+              <button class="jg-btn jg-btn-secondary" bindtap="onUploadDemoMaterial">上传模拟材料</button>
+            </view>
+          </view>
+          <view wx:for="{{snapshot.competitionIntents}}" wx:key="id" class="jg-bento-tile jg-mb-12">
+            <view class="jg-flex-between">
+              <text class="jg-strong">{{item.competitionTitle}}（{{item.selectedEvent}}）</text>
+              <text class="jg-chip jg-chip-brand">{{item.statusLabel}}</text>
+            </view>
+            <view class="jg-sub jg-mt-8">已传演示材料：{{item.materials.length}} 份</view>
+            <view wx:for="{{item.materials}}" wx:for-item="mat" wx:key="id" class="jg-cap jg-mono jg-mt-8">
+              {{mat.fileName}} → {{mat.storagePath}}
+            </view>
+          </view>
+        </view>
+
+        <!-- 模拟新学员实名注册申请 -->
+        <view class="jg-band">
+          <view class="jg-band-head">
+            <view class="jg-band-title-wrap">
+              <text class="jg-band-idx">04</text>
+              <text class="jg-band-title">模拟学员注册申请</text>
+            </view>
+            <text class="jg-band-meta">供教练/开发者审核</text>
+          </view>
+          <view class="jg-field">
+            <view class="jg-label">虚构申请人姓名</view>
+            <input class="jg-input" value="{{regApplicantName}}" data-field="regApplicantName" placeholder="例如：演示学生 E" bindinput="onFieldInput" />
+          </view>
+          <button class="jg-btn jg-btn-secondary jg-btn-block" loading="{{busy}}" bindtap="onSubmitDemoRegistration">提交模拟注册申请</button>
+        </view>
+      </block>
+
+      <!-- 1.6 学生考勤暂不开放说明 -->
+      <block wx:if="{{subTab === 'attendance'}}">
+        <view class="jg-band">
+          <view class="jg-band-head">
+            <view class="jg-band-title-wrap">
+              <text class="jg-band-idx">01</text>
+              <text class="jg-band-title">考勤与请假</text>
+            </view>
+            <text class="jg-chip jg-chip-warn">暂不开放</text>
+          </view>
+          <view class="jg-note">
+            <view class="jg-note-t">{{snapshot.attendanceNotice.title}}</view>
+            <view class="jg-note-m">{{snapshot.attendanceNotice.summary}}</view>
+            <view class="jg-note-m jg-mt-8">{{snapshot.attendanceNotice.detail}}</view>
+          </view>
+          <button class="jg-btn jg-btn-secondary jg-btn-block jg-mt-16" data-tab="overview" bindtap="onSelectSubTab">返回工作台概览</button>
+        </view>
+      </block>
+    </block>
+
+    <!-- ======================== 二、教练端（coach） ======================== -->
+    <block wx:if="{{role === 'coach'}}">
+      <!-- 2.1 教练概览与待办 -->
+      <block wx:if="{{subTab === 'overview'}}">
+        <view class="jg-kpi-row">
+          <view class="jg-kpi" data-tab="review" bindtap="onSelectSubTab">
+            <view class="jg-kpi-l">待审成绩</view>
+            <view class="jg-kpi-v jg-kpi-v-ok">{{snapshot.stats.pendingPerformanceCount}}</view>
+          </view>
+          <view class="jg-kpi" data-tab="review" bindtap="onSelectSubTab">
+            <view class="jg-kpi-l">待审注册</view>
+            <view class="jg-kpi-v">{{snapshot.stats.pendingRegistrationCount}}</view>
+          </view>
+          <view class="jg-kpi" data-tab="community" bindtap="onSelectSubTab">
+            <view class="jg-kpi-l">待评反馈</view>
+            <view class="jg-kpi-v">{{snapshot.stats.unreviewedFeedbackCount}}</view>
+          </view>
+          <view class="jg-kpi" data-tab="members" bindtap="onSelectSubTab">
+            <view class="jg-kpi-l">我的组员</view>
+            <view class="jg-kpi-v">{{snapshot.stats.memberCount}}</view>
+          </view>
+        </view>
+
+        <view class="jg-bento-tile jg-mb-16">
+          <view class="jg-flex-between">
+            <view>
+              <view class="jg-h3">{{snapshot.profile.name}}</view>
+              <view class="jg-sub jg-mt-8">负责范围：{{snapshot.profile.scopeSummary}}</view>
+              <view class="jg-sub jg-mt-8">已审有效成绩：{{snapshot.stats.approvedTotal}} 条</view>
+            </view>
+            <jg-stat-ring
+              wx:if="{{!drawerItem}}"
+              percent="{{snapshot.stats.ratePercent}}"
+              value-text="{{snapshot.stats.rateText}}"
+              label="带队进度"
+              empty="{{false}}"
+            />
+          </view>
+          <view class="jg-btn-row jg-mt-16">
+            <button class="jg-btn jg-btn-accent" data-tab="review" bindtap="onSelectSubTab">处理成绩与注册审批</button>
+            <button class="jg-btn jg-btn-secondary" data-tab="members" bindtap="onSelectSubTab">查看我的组员</button>
+          </view>
+        </view>
+
+        <view class="jg-note">
+          <view class="jg-note-t">{{snapshot.attendanceNotice.title}}</view>
+          <view class="jg-note-m">{{snapshot.attendanceNotice.summary}}</view>
+        </view>
+      </block>
+
+      <!-- 2.2 教练审绩、注册审核与实时排行榜 -->
+      <block wx:if="{{subTab === 'review'}}">
+        <view class="jg-band">
+          <view class="jg-band-head">
+            <view class="jg-band-title-wrap">
+              <text class="jg-band-idx">01</text>
+              <text class="jg-band-title">待审核成绩（点行开抽屉或直接通过）</text>
+            </view>
+            <text class="jg-band-meta jg-mono">{{snapshot.pendingPerformances.length}} 条</text>
+          </view>
+          <jg-empty
+            wx:if="{{!snapshot.pendingPerformances.length}}"
+            title="当前暂无待审成绩"
+            message="可切换至「学生」端提交一条新成绩后回到此处审核。"
+          />
+          <view wx:else class="jg-tbl">
+            <view
+              wx:for="{{snapshot.pendingPerformances}}"
+              wx:key="id"
+              class="jg-tbl-row"
+              data-type="performance"
+              data-id="{{item.id}}"
+              bindtap="onOpenDrawer"
+            >
+              <view class="jg-tbl-body">
+                <view class="jg-tbl-t">{{item.studentName}} · {{item.eventName}} · {{item.valueText}}</view>
+                <view class="jg-tbl-m">{{item.groupName}} · {{item.achievedAt}} · {{item.note}}</view>
+              </view>
+              <view class="jg-tbl-end">
+                <button
+                  class="jg-btn jg-btn-accent jg-btn-sm"
+                  data-id="{{item.id}}"
+                  data-decision="approve"
+                  catchtap="onReviewPerformance"
+                >通过</button>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <view class="jg-band">
+          <view class="jg-band-head">
+            <view class="jg-band-title-wrap">
+              <text class="jg-band-idx">02</text>
+              <text class="jg-band-title">实时正式排行榜（{{snapshot.leaderboard.eventName}}）</text>
+            </view>
+            <text class="jg-band-meta jg-mono">{{snapshot.leaderboard.items.length}} 人</text>
+          </view>
+          <view class="jg-body-s jg-mb-12">{{snapshot.leaderboard.ruleNote}}</view>
+          <view class="jg-tbl">
+            <view wx:for="{{snapshot.leaderboard.items}}" wx:key="performanceId" class="jg-tbl-row">
+              <view class="rp-rank-badge {{item.rank === 1 ? 'rp-rank-top' : ''}}">{{item.rank}}</view>
+              <view class="jg-tbl-body">
+                <view class="jg-tbl-t">{{item.studentName}} <text wx:if="{{item.isLatestApproved}}" class="jg-chip jg-chip-brand">刚审通过</text></view>
+                <view class="jg-tbl-m">{{item.groupName}} · {{item.achievedAt}}</view>
+              </view>
+              <view class="jg-tbl-end"><text class="jg-mono jg-strong">{{item.valueText}}</text></view>
+            </view>
+          </view>
+        </view>
+
+        <view class="jg-band">
+          <view class="jg-band-head">
+            <view class="jg-band-title-wrap">
+              <text class="jg-band-idx">03</text>
+              <text class="jg-band-title">本组待审学员注册</text>
+            </view>
+            <text class="jg-band-meta jg-mono">{{snapshot.pendingRegistrations.length}} 条</text>
+          </view>
+          <jg-empty
+            wx:if="{{!snapshot.pendingRegistrations.length}}"
+            title="当前暂无待审注册"
+            message="本组所有模拟注册申请已处理完毕。"
+          />
+          <view wx:else class="jg-tbl">
+            <view
+              wx:for="{{snapshot.pendingRegistrations}}"
+              wx:key="id"
+              class="jg-tbl-row"
+              data-type="registration"
+              data-id="{{item.id}}"
+              bindtap="onOpenDrawer"
+            >
+              <view class="jg-tbl-body">
+                <view class="jg-tbl-t">{{item.applicantName}} · {{item.roleLabel}}</view>
+                <view class="jg-tbl-m">{{item.submittedAt}} · {{item.note}}</view>
+              </view>
+              <view class="jg-tbl-end">
+                <button
+                  class="jg-btn jg-btn-accent jg-btn-sm"
+                  data-id="{{item.id}}"
+                  data-decision="approve"
+                  catchtap="onReviewRegistration"
+                >通过</button>
+              </view>
+            </view>
+          </view>
+        </view>
+      </block>
+
+      <!-- 2.3 教练端我的组员（含未实名脱敏） -->
+      <block wx:if="{{subTab === 'members'}}">
+        <view class="jg-band">
+          <view class="jg-band-head">
+            <view class="jg-band-title-wrap">
+              <text class="jg-band-idx">01</text>
+              <text class="jg-band-title">我的组员名单</text>
+            </view>
+            <text class="jg-band-meta jg-mono">{{snapshot.groupMembers.length}} 人</text>
+          </view>
+          <view class="jg-chips jg-mb-12">
+            <text
+              class="jg-chip {{selectedGroupId === '' ? 'jg-chip-brand' : ''}}"
+              data-group-id=""
+              bindtap="onFilterGroup"
+            >全部负责组</text>
+            <text
+              wx:for="{{snapshot.groups}}"
+              wx:key="id"
+              class="jg-chip {{selectedGroupId === item.id ? 'jg-chip-brand' : ''}}"
+              data-group-id="{{item.id}}"
+              bindtap="onFilterGroup"
+            >{{item.name}}</text>
+          </view>
+          <view class="jg-tbl">
+            <view
+              wx:for="{{snapshot.groupMembers}}"
+              wx:key="userId"
+              class="jg-tbl-row"
+              data-type="member"
+              data-id="{{item.userId}}"
+              bindtap="onOpenDrawer"
+            >
+              <view class="jg-tbl-body">
+                <view class="jg-tbl-t">{{item.name}} · {{item.primaryEventName}}</view>
+                <view class="jg-tbl-m">{{item.groupName}} · {{item.perfText}}</view>
+              </view>
+              <view class="jg-tbl-end">
+                <text class="jg-chip {{item.canViewProfile ? 'jg-chip-ok' : 'jg-chip-warn'}}">{{item.canViewProfile ? '查看档案' : '未实名脱敏'}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </block>
+
+      <!-- 2.4 教练发布训练计划 -->
+      <block wx:if="{{subTab === 'plans'}}">
+        <view class="jg-band">
+          <view class="jg-band-head">
+            <view class="jg-band-title-wrap">
+              <text class="jg-band-idx">01</text>
+              <text class="jg-band-title">新建并发布训练计划</text>
+            </view>
+            <text class="jg-band-meta">发布即同步学生/家长端</text>
+          </view>
+          <view class="jg-field">
+            <view class="jg-label">计划标题</view>
+            <input class="jg-input" value="{{planTitle}}" data-field="planTitle" placeholder="例如：周末专项冲刺计划（演示）" bindinput="onFieldInput" />
+          </view>
+          <view class="jg-field">
+            <view class="jg-label">课目摘要</view>
+            <input class="jg-input" value="{{planSummary}}" data-field="planSummary" placeholder="例如：30米加速×6 + 150米节奏×3" bindinput="onFieldInput" />
+          </view>
+          <button class="jg-btn jg-btn-accent jg-btn-block" loading="{{busy}}" bindtap="onPublishPlan">发布训练计划</button>
+        </view>
+
+        <view class="jg-band">
+          <view class="jg-band-head">
+            <view class="jg-band-title-wrap">
+              <text class="jg-band-idx">02</text>
+              <text class="jg-band-title">训练计划列表</text>
+            </view>
+            <text class="jg-band-meta jg-mono">{{snapshot.plans.length}} 份</text>
+          </view>
+          <view wx:for="{{snapshot.plans}}" wx:key="id" class="jg-bento-tile jg-mb-12">
+            <view class="jg-flex-between">
+              <text class="jg-h3">{{item.title}}</text>
+              <text class="jg-chip {{item.status === 'published' ? 'jg-chip-ok' : 'jg-chip-warn'}}">{{item.statusLabel}}</text>
+            </view>
+            <view class="jg-sub jg-mt-8">{{item.groupName}} · {{item.dateRange}}</view>
+            <view class="jg-body-s jg-mt-8">{{item.summary}}</view>
+          </view>
+        </view>
+      </block>
+
+      <!-- 2.5 教练反馈点评、赛事审核、发布通知 -->
+      <block wx:if="{{subTab === 'community'}}">
+        <view class="jg-band">
+          <view class="jg-band-head">
+            <view class="jg-band-title-wrap">
+              <text class="jg-band-idx">01</text>
+              <text class="jg-band-title">学员训练反馈点评</text>
+            </view>
+            <text class="jg-band-meta jg-mono">{{snapshot.feedbacks.length}} 条</text>
+          </view>
+          <view wx:for="{{snapshot.feedbacks}}" wx:key="id" class="jg-bento-tile jg-mb-12">
+            <view class="jg-flex-between">
+              <text class="jg-strong">{{item.studentName}} · {{item.date}}</text>
+              <text class="jg-chip {{item.reviewed ? 'jg-chip-ok' : 'jg-chip-warn'}}">{{item.reviewed ? '已点评' : '待点评'}}</text>
+            </view>
+            <view class="jg-body-s jg-mt-8">{{item.studentComment}}</view>
+            <view wx:if="{{item.coachReply}}" class="jg-sub jg-mt-8">已回复：{{item.coachReply}}</view>
+            <button
+              wx:if="{{!item.reviewed}}"
+              class="jg-btn jg-btn-accent jg-btn-sm jg-mt-12"
+              data-id="{{item.id}}"
+              bindtap="onReplyFeedback"
+            >一键回复点评</button>
+          </view>
+        </view>
+
+        <view class="jg-band">
+          <view class="jg-band-head">
+            <view class="jg-band-title-wrap">
+              <text class="jg-band-idx">02</text>
+              <text class="jg-band-title">赛事意向审核</text>
+            </view>
+            <text class="jg-band-meta jg-mono">{{snapshot.competitionIntents.length}} 条</text>
+          </view>
+          <view wx:for="{{snapshot.competitionIntents}}" wx:key="id" class="jg-bento-tile jg-mb-12">
+            <view class="jg-flex-between">
+              <text class="jg-strong">{{item.studentName}} · {{item.selectedEvent}}</text>
+              <text class="jg-chip jg-chip-brand">{{item.statusLabel}}</text>
+            </view>
+            <view class="jg-sub jg-mt-8">{{item.competitionTitle}} · 材料 {{item.materials.length}} 份</view>
+            <button
+              class="jg-btn jg-btn-secondary jg-btn-sm jg-mt-12"
+              data-id="{{item.id}}"
+              bindtap="onReviewCompetitionIntent"
+            >标记内部审核通过</button>
+          </view>
+        </view>
+
+        <view class="jg-band">
+          <view class="jg-band-head">
+            <view class="jg-band-title-wrap">
+              <text class="jg-band-idx">03</text>
+              <text class="jg-band-title">发布俱乐部通知</text>
+            </view>
+            <text class="jg-band-meta">学生端即时可见</text>
+          </view>
+          <view class="jg-field">
+            <view class="jg-label">通知标题</view>
+            <input class="jg-input" value="{{noticeTitle}}" data-field="noticeTitle" placeholder="例如：周日合练场地通知（演示）" bindinput="onFieldInput" />
+          </view>
+          <button class="jg-btn jg-btn-accent jg-btn-block" loading="{{busy}}" bindtap="onPublishNotice">发布通知</button>
+        </view>
+      </block>
+
+      <!-- 2.6 教练考勤暂不开放 -->
+      <block wx:if="{{subTab === 'attendance'}}">
+        <view class="jg-band">
+          <view class="jg-band-head">
+            <view class="jg-band-title-wrap">
+              <text class="jg-band-idx">01</text>
+              <text class="jg-band-title">考勤管理</text>
+            </view>
+            <text class="jg-chip jg-chip-warn">暂不开放</text>
+          </view>
+          <view class="jg-note">
+            <view class="jg-note-t">{{snapshot.attendanceNotice.title}}</view>
+            <view class="jg-note-m">{{snapshot.attendanceNotice.summary}}</view>
+            <view class="jg-note-m jg-mt-8">{{snapshot.attendanceNotice.detail}}</view>
+          </view>
+          <button class="jg-btn jg-btn-secondary jg-btn-block jg-mt-16" data-tab="overview" bindtap="onSelectSubTab">返回教练概览</button>
+        </view>
+      </block>
+    </block>
+
+    <!-- ======================== 三、开发者端（developer） ======================== -->
+    <block wx:if="{{role === 'developer'}}">
+      <!-- 3.1 实名审批与家长关联核验 -->
+      <block wx:if="{{subTab === 'approvals'}}">
+        <view class="jg-kpi-row">
+          <view class="jg-kpi">
+            <view class="jg-kpi-l">演示账号</view>
+            <view class="jg-kpi-v jg-kpi-v-ok">{{snapshot.stats.totalAccounts}}</view>
+          </view>
+          <view class="jg-kpi">
+            <view class="jg-kpi-l">启用分组</view>
+            <view class="jg-kpi-v">{{snapshot.stats.activeGroups}}</view>
+          </view>
+          <view class="jg-kpi">
+            <view class="jg-kpi-l">待办审批</view>
+            <view class="jg-kpi-v">{{snapshot.stats.pendingApprovals}}</view>
+          </view>
+          <view class="jg-kpi">
+            <view class="jg-kpi-l">已审成绩</view>
+            <view class="jg-kpi-v">{{snapshot.stats.approvedTotal}}</view>
+          </view>
+        </view>
+
+        <view class="jg-band">
+          <view class="jg-band-head">
+            <view class="jg-band-title-wrap">
+              <text class="jg-band-idx">01</text>
+              <text class="jg-band-title">待审实名注册</text>
+            </view>
+            <text class="jg-band-meta jg-mono">{{snapshot.pendingRegistrations.length}} 条</text>
+          </view>
+          <jg-empty
+            wx:if="{{!snapshot.pendingRegistrations.length}}"
+            title="暂无待审实名注册"
+            message="可点击下方新建模拟注册申请继续体验审批。"
+          />
+          <view wx:else class="jg-tbl">
+            <view
+              wx:for="{{snapshot.pendingRegistrations}}"
+              wx:key="id"
+              class="jg-tbl-row"
+              data-type="registration"
+              data-id="{{item.id}}"
+              bindtap="onOpenDrawer"
+            >
+              <view class="jg-tbl-body">
+                <view class="jg-tbl-t">{{item.applicantName}} · {{item.roleLabel}}</view>
+                <view class="jg-tbl-m">{{item.submittedAt}} · {{item.note}}</view>
+              </view>
+              <view class="jg-tbl-end">
+                <button class="jg-btn jg-btn-accent jg-btn-sm" data-id="{{item.id}}" data-decision="approve" catchtap="onReviewRegistration">通过</button>
+              </view>
+            </view>
+          </view>
+          <button class="jg-btn jg-btn-secondary jg-btn-block jg-mt-12" bindtap="onSubmitDemoRegistration">新建一条模拟注册申请</button>
+        </view>
+
+        <view class="jg-band">
+          <view class="jg-band-head">
+            <view class="jg-band-title-wrap">
+              <text class="jg-band-idx">02</text>
+              <text class="jg-band-title">家长关联核验</text>
+            </view>
+            <text class="jg-band-meta jg-mono">{{snapshot.pendingParentLinks.length}} 条</text>
+          </view>
+          <jg-empty
+            wx:if="{{!snapshot.pendingParentLinks.length}}"
+            title="暂无待核验家长关联"
+            message="家长关联须经学生确认与开发者核验后才生效。"
+          />
+          <view wx:else class="jg-tbl">
+            <view
+              wx:for="{{snapshot.pendingParentLinks}}"
+              wx:key="id"
+              class="jg-tbl-row"
+              data-type="parent_link"
+              data-id="{{item.id}}"
+              bindtap="onOpenDrawer"
+            >
+              <view class="jg-tbl-body">
+                <view class="jg-tbl-t">{{item.parentName}} → {{item.studentName}}</view>
+                <view class="jg-tbl-m">{{item.relationLabel}} · {{item.submittedAt}}</view>
+              </view>
+              <view class="jg-tbl-end">
+                <button class="jg-btn jg-btn-accent jg-btn-sm" data-id="{{item.id}}" data-decision="approve" catchtap="onReviewParentLink">通过</button>
+              </view>
+            </view>
+          </view>
+        </view>
+      </block>
+
+      <!-- 3.2 账号治理（含隔离检索验证 + 默认折叠操作面板） -->
+      <block wx:if="{{subTab === 'accounts'}}">
+        <view class="jg-band">
+          <view class="jg-band-head">
+            <view class="jg-band-title-wrap">
+              <text class="jg-band-idx">01</text>
+              <text class="jg-band-title">演示账号治理与隔离检索</text>
+            </view>
+            <text class="jg-band-meta jg-mono">{{snapshot.accounts.length}} 人</text>
+          </view>
+          <view class="rp-search-row">
+            <input
+              class="jg-input rp-search-input"
+              value="{{searchQuery}}"
+              data-field="searchQuery"
+              placeholder="检索演示姓名/ID（真实数据不可见）"
+              bindinput="onFieldInput"
+            />
+            <button class="jg-btn jg-btn-accent jg-btn-sm" bindtap="onRunSearch">检索</button>
+          </view>
+          <view wx:if="{{searchDone}}" class="jg-note jg-mb-12">
+            <view class="jg-note-m">隔离检索结果：命中 {{searchTotal}} 条虚构演示记录（严禁访问正式 users 集合）。</view>
+          </view>
+          <view class="jg-tbl">
+            <view wx:for="{{snapshot.accounts}}" wx:key="userId" class="jg-tbl-row">
+              <view class="jg-tbl-body">
+                <view class="jg-tbl-t">{{item.name}} <text class="jg-chip {{item.status === 'active' ? 'jg-chip-ok' : 'jg-chip-warn'}}">{{item.statusLabel}}</text></view>
+                <view class="jg-tbl-m">{{item.userId}} · {{item.groupName}}</view>
+              </view>
+              <view class="jg-tbl-end">
+                <button
+                  class="jg-btn jg-btn-secondary jg-btn-sm"
+                  data-user-id="{{item.userId}}"
+                  bindtap="onToggleAccountStatus"
+                >{{item.status === 'active' ? '停用' : '启用'}}</button>
+              </view>
+            </view>
+          </view>
+        </view>
+      </block>
+
+      <!-- 3.3 训练组与教练范围 -->
+      <block wx:if="{{subTab === 'groups'}}">
+        <view class="jg-band">
+          <view class="jg-band-head">
+            <view class="jg-band-title-wrap">
+              <text class="jg-band-idx">01</text>
+              <text class="jg-band-title">新建演示训练组</text>
+            </view>
+            <text class="jg-band-meta">隔离内存态</text>
+          </view>
+          <view class="rp-search-row">
+            <input class="jg-input rp-search-input" value="{{newGroupName}}" data-field="newGroupName" placeholder="例如：跨栏专项组（演示）" bindinput="onFieldInput" />
+            <button class="jg-btn jg-btn-accent jg-btn-sm" bindtap="onCreateGroup">新建</button>
+          </view>
+        </view>
+
+        <view class="jg-band">
+          <view class="jg-band-head">
+            <view class="jg-band-title-wrap">
+              <text class="jg-band-idx">02</text>
+              <text class="jg-band-title">训练组与负责教练范围</text>
+            </view>
+            <text class="jg-band-meta jg-mono">{{snapshot.groups.length}} 组</text>
+          </view>
+          <view wx:for="{{snapshot.groups}}" wx:key="id" class="jg-bento-tile jg-mb-12">
+            <view class="jg-flex-between">
+              <text class="jg-h3">{{item.name}}</text>
+              <text class="jg-chip {{item.enabled ? 'jg-chip-ok' : 'jg-chip-warn'}}">{{item.enabled ? '已启用' : '已停用'}}</text>
+            </view>
+            <view class="jg-sub jg-mt-8">负责教练：{{item.coachSummary}}</view>
+            <view class="jg-btn-row jg-mt-12">
+              <button class="jg-btn jg-btn-secondary" data-group-id="{{item.id}}" data-coach-id="rvw_coach_b" bindtap="onToggleGroupCoach">调整演示教练 B 范围</button>
+              <button class="jg-btn jg-btn-ghost" data-group-id="{{item.id}}" bindtap="onToggleGroupStatus">{{item.enabled ? '停用分组' : '启用分组'}}</button>
+            </view>
+          </view>
+        </view>
+      </block>
+
+      <!-- 3.4 全局审绩与排行榜 -->
+      <block wx:if="{{subTab === 'global'}}">
+        <view class="jg-band">
+          <view class="jg-band-head">
+            <view class="jg-band-title-wrap">
+              <text class="jg-band-idx">01</text>
+              <text class="jg-band-title">全局正式排行榜（{{snapshot.leaderboard.eventName}}）</text>
+            </view>
+            <text class="jg-band-meta jg-mono">{{snapshot.leaderboard.items.length}} 人</text>
+          </view>
+          <view class="jg-tbl">
+            <view wx:for="{{snapshot.leaderboard.items}}" wx:key="performanceId" class="jg-tbl-row">
+              <view class="rp-rank-badge {{item.rank === 1 ? 'rp-rank-top' : ''}}">{{item.rank}}</view>
+              <view class="jg-tbl-body">
+                <view class="jg-tbl-t">{{item.studentName}}</view>
+                <view class="jg-tbl-m">{{item.groupName}} · {{item.achievedAt}}</view>
+              </view>
+              <view class="jg-tbl-end"><text class="jg-mono jg-strong">{{item.valueText}}</text></view>
+            </view>
+          </view>
+        </view>
+      </block>
+
+      <!-- 3.5 开发者考勤暂不开放说明 -->
+      <block wx:if="{{subTab === 'attendance'}}">
+        <view class="jg-band">
+          <view class="jg-band-head">
+            <view class="jg-band-title-wrap">
+              <text class="jg-band-idx">01</text>
+              <text class="jg-band-title">考勤全局状态</text>
+            </view>
+            <text class="jg-chip jg-chip-warn">暂不开放</text>
+          </view>
+          <view class="jg-note">
+            <view class="jg-note-t">{{snapshot.attendanceNotice.title}}</view>
+            <view class="jg-note-m">{{snapshot.attendanceNotice.summary}}</view>
+            <view class="jg-note-m jg-mt-8">{{snapshot.attendanceNotice.detail}}</view>
+          </view>
+        </view>
+      </block>
+    </block>
+
+    <!-- ======================== 四、家长端（parent，严格只读） ======================== -->
+    <block wx:if="{{role === 'parent'}}">
+      <view class="rp-readonly-tag">家长严格只读 · 不可修改或审批</view>
+      <view class="jg-note jg-mb-16">
+        <view class="jg-note-m">{{snapshot.readonlyNotice}}</view>
+      </view>
+
+      <!-- 4.1 家长只读概览 -->
+      <block wx:if="{{subTab === 'overview'}}">
+        <view class="jg-bento-row">
+          <view class="jg-bento-col-lg">
+            <view class="jg-bento-tile jg-bento-tile-grow">
+              <view class="jg-bento-k">
+                <text>已关联学生</text>
+                <text class="jg-chip jg-chip-ok">{{snapshot.linkedStudent.linkStateLabel}}</text>
+              </view>
+              <view class="jg-h2 jg-mt-12">{{snapshot.linkedStudent.name}}</view>
+              <view class="jg-sub jg-mt-8">{{snapshot.linkedStudent.groupName}} · 主项 {{snapshot.linkedStudent.primaryEventName}}</view>
+              <view class="jg-sub jg-mt-8">个人最好成绩：{{snapshot.linkedStudent.pbText}}（{{snapshot.linkedStudent.pbDate}}）</view>
+            </view>
+          </view>
+          <view class="jg-bento-col-sm">
+            <view class="jg-bento-tile jg-bento-tile-tint">
+              <view class="jg-bento-k"><text>已审成绩</text></view>
+              <view class="jg-bento-v jg-mt-8">{{snapshot.linkedStudent.approvedCount}} 条</view>
+              <view class="jg-bento-s">仅展示已审核</view>
+            </view>
+            <view class="jg-bento-tile jg-flex-between">
+              <jg-stat-ring
+                percent="{{snapshot.linkedStudent.attendanceRatePercent}}"
+                value-text="{{snapshot.linkedStudent.attendanceRateText}}"
+                label="周期出勤"
+                empty="{{false}}"
+              />
+            </view>
+          </view>
+        </view>
+      </block>
+
+      <!-- 4.2 家长只读训练计划 -->
+      <block wx:if="{{subTab === 'plans'}}">
+        <view class="jg-band">
+          <view class="jg-band-head">
+            <view class="jg-band-title-wrap">
+              <text class="jg-band-idx">01</text>
+              <text class="jg-band-title">已发布训练计划（只读）</text>
+            </view>
+            <text class="jg-band-meta jg-mono">{{snapshot.plans.length}} 份</text>
+          </view>
+          <view wx:for="{{snapshot.plans}}" wx:key="id" class="jg-bento-tile jg-mb-12">
+            <view class="jg-h3">{{item.title}}</view>
+            <view class="jg-sub jg-mt-8">{{item.dateRange}} · {{item.coachName}}</view>
+            <view class="jg-body-s jg-mt-8">{{item.summary}}</view>
+            <view class="rp-plan-detail">
+              <view wx:for="{{item.items}}" wx:for-item="step" wx:key="name" class="rp-plan-item">· {{step.name}}：{{step.detail}}</view>
+            </view>
+          </view>
+        </view>
+      </block>
+
+      <!-- 4.3 家长只读成绩与报告 -->
+      <block wx:if="{{subTab === 'performance'}}">
+        <view class="jg-band">
+          <view class="jg-band-head">
+            <view class="jg-band-title-wrap">
+              <text class="jg-band-idx">01</text>
+              <text class="jg-band-title">已审核成绩趋势（只读）</text>
+            </view>
+            <text class="jg-band-meta">{{snapshot.report.pbText}}</text>
+          </view>
+          <trend-chart
+            title="{{snapshot.report.eventName}}已审核成绩"
+            unit="{{snapshot.report.unit}}"
+            comparison="{{snapshot.report.comparison}}"
+            series="{{snapshot.report.points}}"
+          />
+          <view class="jg-tbl jg-mt-16">
+            <view wx:for="{{snapshot.approvedPerformances}}" wx:key="id" class="jg-tbl-row">
+              <view class="jg-tbl-body">
+                <view class="jg-tbl-t">{{item.eventName}} · {{item.valueText}}</view>
+                <view class="jg-tbl-m">{{item.achievedAt}} · 已审核</view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </block>
+
+      <!-- 4.4 家长考勤说明 -->
+      <block wx:if="{{subTab === 'attendance'}}">
+        <view class="jg-band">
+          <view class="jg-band-head">
+            <view class="jg-band-title-wrap">
+              <text class="jg-band-idx">01</text>
+              <text class="jg-band-title">考勤概览（只读）</text>
+            </view>
+            <text class="jg-chip jg-chip-warn">暂不开放</text>
+          </view>
+          <view class="jg-note">
+            <view class="jg-note-t">{{snapshot.attendanceNotice.title}}</view>
+            <view class="jg-note-m">{{snapshot.attendanceNotice.summary}}</view>
+          </view>
+        </view>
+      </block>
+
+      <!-- 4.5 家长只读反馈摘要与通知 -->
+      <block wx:if="{{subTab === 'events'}}">
+        <view class="jg-band">
+          <view class="jg-band-head">
+            <view class="jg-band-title-wrap">
+              <text class="jg-band-idx">01</text>
+              <text class="jg-band-title">训练反馈摘要（不展示教练内部评语）</text>
+            </view>
+          </view>
+          <view wx:for="{{snapshot.feedbackSummaries}}" wx:key="id" class="jg-bento-tile jg-mb-12">
+            <view class="jg-strong">{{item.date}} · {{item.completionLabel}}</view>
+            <view class="jg-body-s jg-mt-8">{{item.summary}}</view>
+          </view>
+        </view>
+        <view class="jg-band">
+          <view class="jg-band-head">
+            <view class="jg-band-title-wrap">
+              <text class="jg-band-idx">02</text>
+              <text class="jg-band-title">俱乐部通知（只读）</text>
+            </view>
+          </view>
+          <view wx:for="{{snapshot.notices}}" wx:key="id" class="jg-bento-tile jg-mb-12">
+            <view class="jg-h3">{{item.title}}</view>
+            <view class="jg-sub jg-mt-8">{{item.publishedAt}}</view>
+            <view class="jg-body-s jg-mt-8">{{item.content}}</view>
+          </view>
+        </view>
+      </block>
+    </block>
+  </block>
+
+  <!-- 三端底部固定使用教程入口（学生 / 教练 / 开发者，直达共享教程页与 FAQ） -->
+  <view wx:if="{{role !== 'parent'}}" class="jg-guide-dock" bindtap="onOpenGuide">
+    <view class="jg-guide-dock-inner">
+      <text class="jg-guide-dock-badge">教程</text>
+      <text class="jg-guide-dock-t">使用教程与常见问题（{{headRoleLabel}}）</text>
+      <text class="jg-guide-dock-go">查看 ›</text>
+    </view>
+  </view>
+
+  <!-- 三段式常驻操作底部抽屉（审批 / 组员档案详情） -->
+  <view wx:if="{{drawerItem}}" class="jg-drawer-mask" catchtouchmove="noop" bindtap="onCloseDrawer">
+    <view class="jg-drawer-sheet" catchtap="noop">
+      <view class="jg-drawer-top">
+        <view class="jg-drawer-grab"></view>
+        <view class="jg-drawer-head">
+          <text class="jg-drawer-title">{{drawerItem.title}}</text>
+          <text class="jg-drawer-close" bindtap="onCloseDrawer">关闭 ×</text>
+        </view>
+      </view>
+      <scroll-view scroll-y class="jg-drawer-body">
+        <view class="jg-kv-grid">
+          <view wx:for="{{drawerItem.fields}}" wx:key="label" class="jg-kv">
+            <view class="jg-kv-l">{{item.label}}</view>
+            <view class="jg-kv-v">{{item.value}}</view>
+          </view>
+        </view>
+      </scroll-view>
+      <view class="jg-drawer-foot">
+        <view wx:if="{{drawerItem.canDecide}}" class="jg-btn-row">
+          <button
+            class="jg-btn jg-btn-accent"
+            data-decision="approve"
+            bindtap="onDrawerDecide"
+          >通过</button>
+          <button
+            class="jg-btn jg-btn-danger"
+            data-decision="reject"
+            bindtap="onDrawerDecide"
+          >驳回</button>
+        </view>
+        <button wx:else class="jg-btn jg-btn-secondary jg-btn-block" bindtap="onCloseDrawer">关闭详情</button>
+      </view>
+    </view>
+  </view>
+</view>

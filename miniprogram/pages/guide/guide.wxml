@@ -1,4 +1,8 @@
 <view class="jg-page jg-safe-bottom jg-enter-fwd">
+  <view wx:if="{{reviewMode}}" class="jg-note jg-mb-12">
+    <view class="jg-note-t">审核演示 · 虚构数据</view>
+    <view class="jg-note-m">当前为审核体验通道内置使用教程，内容为公开功能说明，不含真实学员信息。</view>
+  </view>
   <jg-page-head
     title="{{guide ? guide.title : '使用教程'}}"
     meta="{{guide ? (guide.version + ' · ' + guide.subtitle) : '请从对应角色工作台打开本页面'}}"

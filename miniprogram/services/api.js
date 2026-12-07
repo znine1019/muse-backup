@@ -269,6 +269,12 @@ module.exports = {
     executeApiCall('review.switch_role', { reviewToken, role }),
   reviewGetSession: (reviewToken) =>
     executeApiCall('review.get_session', { reviewToken }),
+  reviewGetState: (reviewToken, params = {}) =>
+    executeApiCall('review.get_state', { ...params, reviewToken }),
+  reviewAction: (reviewToken, operation, data = {}, extra = {}) =>
+    executeApiCall('review.action', { ...extra, reviewToken, operation, data }),
+  reviewSearch: (reviewToken, query) =>
+    executeApiCall('review.search', { reviewToken, query }),
   healthCheck,
   resetRequestCache
 };

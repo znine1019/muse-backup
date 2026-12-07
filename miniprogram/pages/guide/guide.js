@@ -24,6 +24,7 @@ Page({
     loading: false,
     error: '',
     role: '',
+    reviewMode: false,
     guide: null,
     activeSectionId: '',
     expandedFaqId: ''
@@ -31,6 +32,8 @@ Page({
 
   onLoad(options = {}) {
     const requested = String((options && options.role) || '').trim();
+    const reviewMode = String((options && options.review) || '') === '1';
+    this.setData({ reviewMode });
     this.resolveGuide(requested);
   },
 
@@ -110,6 +113,10 @@ Page({
     const pages = typeof getCurrentPages === 'function' ? getCurrentPages() : [];
     if (pages && pages.length > 1 && typeof wx.navigateBack === 'function') {
       wx.navigateBack({ delta: 1 });
+      return;
+    }
+    if (this.data.reviewMode) {
+      wx.reLaunch({ url: `/pages/review-portal/review-portal?role=${this.data.role || 'student'}` });
       return;
     }
     const fallback = ROLE_WORKBENCH_URLS[this.data.role] || '/pages/index/index';
