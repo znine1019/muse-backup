@@ -1,5 +1,7 @@
 version: 1
 entries:
+  accor:
+    status: available
   adobe:
     status: available
   agentman_skills:
