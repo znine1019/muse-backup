@@ -1,4 +1,4 @@
-'use strict';
+﻿'use strict';
 
 /**
  * 审核体验通道认证与安全守卫（R11）
@@ -6,7 +6,7 @@
  * 安全设计：
  *   1. 密码仅以 PBKDF2-SHA256（迭代 >= 100,000、随机盐）哈希存放，仓库/日志/响应绝不出现明文密码。
  *   2. 连续 5 次密码错误锁定 10 分钟，锁定写入审计（不记录密码与令牌明文）。
- *   3. 登录成功签发 2 小时 HMAC-SHA256 审核会话令牌（type = 'review_session'），服务端每次校验签名、有效期与开关。
+ *   3. 登录成功签发 7 天 HMAC-SHA256 审核会话令牌（type = 'review_session'），服务端每次校验签名、有效期与开关。
  *   4. 服务端开关 REVIEW_ACCESS_ENABLED（云端环境变量或 system_config/review_access 文档可一键关闭）：
  *      关闭后入口隐藏、review.login 拒绝、所有 review.* 拒绝、已签发令牌立即失效。
  *   5. 仅访问 system_config（读取开关与可选配置覆盖）与 audit_logs（写入审计），不接触任何正式业务集合。
@@ -24,7 +24,9 @@ const DEFAULT_PBKDF2_ITERATIONS = 120000;
 const PBKDF2_KEYLEN = 32;
 const MAX_FAILED_ATTEMPTS = 5;
 const LOCKOUT_DURATION_MS = 10 * 60 * 1000;
-const TOKEN_TTL_MS = 2 * 60 * 60 * 1000;
+/* 审核会话令牌有效期 7 天：审核员可能隔天才登录，会话过短会导致体验中断被再次驳回；
+   密码本身永久有效，随时可通过 REVIEW_ACCESS_ENABLED 关闭整个通道 */
+const TOKEN_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 const TOKEN_PREFIX = 'rvw1.';
 const REVIEW_CONFIG_DOC_ID = 'review_access';
 
@@ -276,7 +278,7 @@ function createReviewAuthManager({
       fail('REVIEW_UNAUTHORIZED', '审核演示会话已退出，请重新登录。');
     }
     if (typeof decoded.exp !== 'number' || nowFn() >= decoded.exp) {
-      fail('REVIEW_TOKEN_EXPIRED', '审核演示会话已过期（有效期 2 小时），请重新登录。');
+      fail('REVIEW_TOKEN_EXPIRED', '审核演示会话已过期（有效期 7 天），请重新登录。');
     }
     return decoded;
   }

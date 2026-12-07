@@ -1,4 +1,4 @@
-<view class="jg-page jg-safe-bottom jg-enter-fwd">
+﻿<view class="jg-page jg-safe-bottom jg-enter-fwd">
   <view class="rl-banner">
     <text class="rl-banner-t">审核演示 · 虚构数据</text>
     <text class="rl-banner-sub">隔离演示通道 · 不接触真实数据</text>
@@ -25,7 +25,7 @@
         <text class="jg-band-idx">01</text>
         <text class="jg-band-title">体验账号验证</text>
       </view>
-      <text class="jg-band-meta">有效期 2 小时</text>
+      <text class="jg-band-meta">有效期 7 天</text>
     </view>
 
     <view class="jg-field">
