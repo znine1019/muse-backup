@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "审核体验登录",
+  "usingComponents": {
+    "jg-page-head": "/components/jg-page-head/jg-page-head"
+  }
+}

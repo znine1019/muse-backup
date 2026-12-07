@@ -1,5 +1,6 @@
 'use strict';
 
+const api = require('../../services/api');
 const {
   getSessionDestination,
   getStatusLabel
@@ -13,10 +14,24 @@ Page({
     isUnregistered: false,
     statusLabel: '',
     actionLabel: '微信一键登录',
+    reviewAccessEnabled: false
   },
 
   onShow() {
     this.identify({ routeActive: true });
+    this.loadReviewConfig();
+  },
+
+  async loadReviewConfig() {
+    if (!api || typeof api.getReviewConfig !== 'function') {
+      return;
+    }
+    try {
+      const cfg = await api.getReviewConfig();
+      this.setData({ reviewAccessEnabled: Boolean(cfg && cfg.enabled) });
+    } catch (error) {
+      this.setData({ reviewAccessEnabled: false });
+    }
   },
 
   async identify({ routeActive = false, force = false, refresh = false } = {}) {
@@ -80,5 +95,12 @@ Page({
     }
     const destination = getSessionDestination(this.data.session);
     wx.reLaunch({ url: destination.url });
+  },
+
+  goReviewLogin() {
+    if (!this.data.reviewAccessEnabled) {
+      return;
+    }
+    wx.navigateTo({ url: '/pages/review-login/review-login' });
   }
 });

@@ -44,4 +44,11 @@
       </view>
     </view>
   </view>
+
+  <view wx:if="{{reviewAccessEnabled}}" class="jg-mt-24">
+    <button
+      class="jg-btn jg-btn-ghost jg-btn-block"
+      bindtap="goReviewLogin"
+    >审核体验登录（演示数据）</button>
+  </view>
 </view>

@@ -4,6 +4,7 @@
     "pages/register/register",
     "pages/pending/pending",
     "pages/role-select/role-select",
+    "pages/review-login/review-login",
     "pages/all-features/all-features",
     "pages/guide/guide",
     "pages/parent-register/parent-register",

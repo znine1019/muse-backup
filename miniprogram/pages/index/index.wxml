@@ -55,4 +55,11 @@
     <view class="jg-note-t">权限边界</view>
     <view class="jg-note-m">未授权账号不能访问内部数据；页面跳转不代表权限已通过，所有数据操作仍由云函数重新校验。</view>
   </view>
+
+  <view wx:if="{{reviewAccessEnabled}}" class="jg-mt-24">
+    <button
+      class="jg-btn jg-btn-ghost jg-btn-block"
+      bindtap="goReviewLogin"
+    >审核体验登录（演示数据）</button>
+  </view>
 </view>

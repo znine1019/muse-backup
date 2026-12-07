@@ -1,0 +1,20 @@
+/* 审核体验登录页局部微调：主体样式继承 app.wxss 的 jg- 体系 */
+.rl-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 22rpx;
+  border-radius: 16rpx;
+  background: #EEF0FF;
+  border: 2rpx solid #C7D2FE;
+  margin-bottom: 20rpx;
+}
+.rl-banner-t {
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #3B5BFF;
+}
+.rl-banner-sub {
+  font-size: 21rpx;
+  color: #5A6678;
+}

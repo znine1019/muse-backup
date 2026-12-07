@@ -260,6 +260,15 @@ module.exports = {
   setGroupCoach: (payload) => callApi('admin.set_group_coach', payload),
   listCoachGroupMembers: (payload = {}) =>
     callApi('coach.list_group_members', payload),
+  /* 审核体验通道独立接口：不复用正式会话 actingRole，不缓存开关状态 */
+  getReviewConfig: () => executeApiCall('review.config', {}),
+  reviewLogin: (payload = {}) => executeApiCall('review.login', payload),
+  reviewLogout: (reviewToken) =>
+    executeApiCall('review.logout', { reviewToken }),
+  reviewSwitchRole: (reviewToken, role) =>
+    executeApiCall('review.switch_role', { reviewToken, role }),
+  reviewGetSession: (reviewToken) =>
+    executeApiCall('review.get_session', { reviewToken }),
   healthCheck,
   resetRequestCache
 };

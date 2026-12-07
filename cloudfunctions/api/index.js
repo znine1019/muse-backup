@@ -7,6 +7,8 @@ const db = cloud.database();
 const { createRepository } = require('./lib/repository');
 const { createStorage } = require('./lib/storage');
 const { fail, toPublicError } = require('./lib/errors');
+const { AUDIT_ACTIONS } = require('./lib/constants');
+const { hasReviewTokenPayload } = require('./lib/review-auth');
 const createAuthActions = require('./actions/auth');
 const createAttendanceActions = require('./actions/attendance');
 const createCompetitionActions = require('./actions/competitions');
@@ -21,6 +23,7 @@ const createPerformanceActions = require('./actions/performance');
 const createPlanActions = require('./actions/plans');
 const createRegistrationActions = require('./actions/registrations');
 const createReportActions = require('./actions/report');
+const createReviewActions = require('./actions/review');
 const createStatisticsActions = require('./actions/statistics');
 const createUserAdminActions = require('./actions/users');
 
@@ -40,6 +43,10 @@ const actions = Object.freeze({
   ...createPlanActions({ repository }),
   ...createRegistrationActions({ repository }),
   ...createReportActions({ repository }),
+  ...createReviewActions({
+    systemCollection: repository.systemCollection,
+    auditCollection: repository.auditCollection
+  }),
   ...createStatisticsActions({ repository }),
   ...createUserAdminActions({ repository }),
   ...createGroupAdminActions({ repository })
@@ -69,6 +76,27 @@ exports.main = async (event, context) => {
       event.payload && typeof event.payload === 'object' && !Array.isArray(event.payload)
         ? event.payload
         : {};
+
+    /* 硬性会话类型分流：审核体验令牌绝不允许调用任何正式业务接口 */
+    if (!action.startsWith('review.') && hasReviewTokenPayload(event, payload)) {
+      try {
+        await repository.auditCollection.add({
+          data: {
+            actorUserId: 'review_channel_guard',
+            action: AUDIT_ACTIONS.REVIEW_ACTION_DENIED_FORBIDDEN,
+            targetType: 'api_action',
+            targetId: action.slice(0, 64),
+            result: 'denied',
+            metadata: { reason: 'review_session_blocked_on_formal_action' },
+            createdAt: new Date()
+          }
+        });
+      } catch (auditErr) {
+        /* 审计失败不放行越权请求 */
+      }
+      fail('FORBIDDEN', '审核演示会话仅允许访问隔离的演示接口，禁止访问正式业务数据。');
+    }
+
     const actingRole =
       payload.actingRole === 'developer' || payload.actingRole === 'coach'
         ? payload.actingRole

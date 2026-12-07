@@ -1,5 +1,6 @@
 'use strict';
 
+const api = require('../../services/api');
 const { getRoleLabel, getRoleRoute } = require('../../utils/session');
 const { saveActiveRole, sessionToken } = require('../../utils/active-role');
 
@@ -7,11 +8,25 @@ Page({
   data: {
     loading: true,
     error: '',
-    roles: []
+    roles: [],
+    reviewAccessEnabled: false
   },
 
   onShow() {
     this.loadRoles();
+    this.loadReviewConfig();
+  },
+
+  async loadReviewConfig() {
+    if (!api || typeof api.getReviewConfig !== 'function') {
+      return;
+    }
+    try {
+      const cfg = await api.getReviewConfig();
+      this.setData({ reviewAccessEnabled: Boolean(cfg && cfg.enabled) });
+    } catch (error) {
+      this.setData({ reviewAccessEnabled: false });
+    }
   },
 
   async loadRoles() {
@@ -50,5 +65,12 @@ Page({
       );
       wx.reLaunch({ url: route });
     }
+  },
+
+  goReviewLogin() {
+    if (!this.data.reviewAccessEnabled) {
+      return;
+    }
+    wx.navigateTo({ url: '/pages/review-login/review-login' });
   }
 });

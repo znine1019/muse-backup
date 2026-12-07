@@ -228,7 +228,14 @@ const AUDIT_ACTIONS = Object.freeze({
   PARENT_LINK_REJECTED: 'parent.link.rejected',
   PARENT_LINK_REVOKED: 'parent.link.revoked',
   GROUP_COACH_ASSIGNED: 'admin.training_group.coach_assigned',
-  COACH_GROUP_MEMBERS_VIEWED: 'coach.group_members.viewed'
+  COACH_GROUP_MEMBERS_VIEWED: 'coach.group_members.viewed',
+  REVIEW_LOGIN_SUCCEEDED: 'review.auth.login_succeeded',
+  REVIEW_LOGIN_FAILED: 'review.auth.login_failed',
+  REVIEW_LOGIN_LOCKED: 'review.auth.login_locked',
+  REVIEW_LOGOUT: 'review.auth.logout',
+  REVIEW_ROLE_SWITCHED: 'review.role.switched',
+  REVIEW_ACCESS_DENIED_DISABLED: 'review.access.denied_disabled',
+  REVIEW_ACTION_DENIED_FORBIDDEN: 'review.action.denied_forbidden'
 });
 
 const LIMITS = Object.freeze({

@@ -1,0 +1,79 @@
+<view class="jg-page jg-safe-bottom jg-enter-fwd">
+  <view class="rl-banner">
+    <text class="rl-banner-t">审核演示 · 虚构数据</text>
+    <text class="rl-banner-sub">隔离演示通道 · 不接触真实数据</text>
+  </view>
+
+  <jg-page-head
+    title="审核体验登录"
+    meta="使用提审提供的固定体验账号进入隔离演示环境，可完整体验学生、教练、开发者、家长（只读）四端流程。"
+    role-label="审核通道"
+    role-tone="accent"
+  />
+
+  <view wx:if="{{checking}}" class="jg-skeleton jg-skeleton-card"></view>
+
+  <view wx:elif="{{disabled}}" class="jg-state-err jg-shake">
+    <view class="jg-state-err-t">审核体验通道已关闭</view>
+    <view class="jg-state-err-m">当前版本已关闭审核演示入口，请返回使用正式微信身份登录。</view>
+    <button class="jg-btn jg-btn-secondary jg-btn-block jg-mt-16" bindtap="goBack">返回入口</button>
+  </view>
+
+  <view wx:else class="jg-band jg-stagger jg-stagger-0">
+    <view class="jg-band-head">
+      <view class="jg-band-title-wrap">
+        <text class="jg-band-idx">01</text>
+        <text class="jg-band-title">体验账号验证</text>
+      </view>
+      <text class="jg-band-meta">有效期 2 小时</text>
+    </view>
+
+    <view class="jg-field">
+      <view class="jg-label">账号</view>
+      <input
+        class="jg-input"
+        placeholder="请输入审核体验账号"
+        value="{{username}}"
+        data-field="username"
+        maxlength="64"
+        bindinput="onInput"
+      />
+    </view>
+
+    <view class="jg-field">
+      <view class="jg-label">密码</view>
+      <input
+        class="jg-input"
+        password="{{true}}"
+        placeholder="请输入审核体验密码"
+        value="{{password}}"
+        data-field="password"
+        maxlength="64"
+        bindinput="onInput"
+      />
+    </view>
+
+    <view wx:if="{{error}}" class="jg-state-err jg-mt-12 jg-shake">
+      <view class="jg-state-err-t">登录未通过</view>
+      <view class="jg-state-err-m">{{error}}</view>
+    </view>
+
+    <button
+      class="jg-btn jg-btn-accent jg-btn-block jg-mt-16"
+      loading="{{submitting}}"
+      disabled="{{submitting}}"
+      bindtap="onSubmit"
+    >登录</button>
+
+    <button
+      class="jg-btn jg-btn-ghost jg-btn-block jg-mt-12"
+      disabled="{{submitting}}"
+      bindtap="goBack"
+    >返回正式登录入口</button>
+  </view>
+
+  <view class="jg-note jg-stagger jg-stagger-1">
+    <view class="jg-note-t">隔离与安全说明</view>
+    <view class="jg-note-m">审核会话仅返回虚构演示数据，绝不读取或写入真实学员档案、成绩与考勤集合；连续 5 次密码错误将自动锁定 10 分钟。</view>
+  </view>
+</view>
