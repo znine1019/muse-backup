@@ -20,7 +20,8 @@ const DRAWER_PAGES = [
   'student',
   'attendance-statistics',
   'student-report',
-  'student-statistics'
+  'student-statistics',
+  'review-portal'
 ];
 
 function read(relPath) {
