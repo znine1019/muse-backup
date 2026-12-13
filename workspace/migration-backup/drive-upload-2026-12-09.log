@@ -1,0 +1,24 @@
+=== GPT update ===
+{
+  "id": "1Cev43g0uR2VZQWHz7c7v26HCeFUBkjEB",
+  "kind": "drive#file",
+  "mimeType": "application/zip",
+  "name": "gpt-data-package.zip"
+}
+EXIT GPT: 0
+=== GLOBAL update ===
+{
+  "id": "1hpSOfL03Gw_dRFEsL2WEA5p2b0CkgKpu",
+  "kind": "drive#file",
+  "mimeType": "application/zip",
+  "name": "global-backup.zip"
+}
+EXIT GLOBAL: 0
+=== NONGITHUB update ===
+{
+  "id": "1OGYFeq2HZziGLlxExlcsq0xHeq2i3Pew",
+  "kind": "drive#file",
+  "mimeType": "application/zip",
+  "name": "non-github-data.zip"
+}
+EXIT NONGITHUB: 0

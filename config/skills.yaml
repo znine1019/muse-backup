@@ -4,6 +4,10 @@ entries:
     status: available
   adobe:
     status: available
+  adspirer_search_ads:
+    status: available
+  agent_field_trip:
+    status: available
   agentman_skills:
     status: available
   agenttask:
@@ -14,29 +18,61 @@ entries:
     status: available
   airtable:
     status: available
+  akechi:
+    status: available
+  allergen_detector:
+    status: available
+  ampac:
+    status: available
   app_00widget:
+    status: available
+  app_2lnr:
     status: available
   argos:
     status: available
   arketa:
     status: available
+  arthr:
+    status: available
   asana:
     status: available
+  aso_studio:
+    status: available
   aura_historia:
+    status: available
+  automotion:
+    status: available
+  babia:
     status: available
   basecamp:
     status: available
   beehiiv:
     status: available
+  boat_trips_club:
+    status: available
+  body_trainer:
+    status: available
+  boulanger:
+    status: available
   box:
+    status: available
+  brix:
     status: available
   bulkpublish:
     status: available
+  buzzfy:
+    status: available
+  cadence_money:
+    status: available
   calendly:
+    status: available
+  callbox:
     status: available
   canva:
     status: connected
   capital_one_shopping:
+    status: available
+  car_rental_brain:
     status: available
   careem:
     status: available
@@ -44,11 +80,17 @@ entries:
     status: available
   certarc:
     status: available
+  chargingnear_me:
+    status: available
   chavruti:
+    status: available
+  cheapestinindia:
     status: available
   circle:
     status: available
   circleback:
+    status: available
+  clipy:
     status: available
   close:
     status: available
@@ -56,11 +98,19 @@ entries:
     status: available
   clutch:
     status: available
+  connily:
+    status: available
   crosswalk:
     status: available
   crunchbase:
     status: available
   cult_beauty:
+    status: available
+  cutwrap:
+    status: available
+  date_calculator:
+    status: available
+  dayora:
     status: available
   deal_ai:
     status: available
@@ -70,9 +120,17 @@ entries:
     status: available
   deglaze:
     status: available
+  deluxefx:
+    status: available
   descript:
     status: available
   despegar:
+    status: available
+  dinner_button:
+    status: available
+  distill_markets:
+    status: available
+  dmi_tools:
     status: available
   dns_doctor:
     status: available
@@ -88,9 +146,19 @@ entries:
     status: available
   elevenlabs:
     status: available
+  emos_advisor:
+    status: available
+  energy_drink_ratings:
+    status: available
   engentfy_cadence:
     status: available
+  enshape:
+    status: available
   estimatekit:
+    status: available
+  etx_connect:
+    status: available
+  eventory:
     status: available
   evernote:
     status: available
@@ -112,22 +180,34 @@ entries:
     status: available
   findtime_io:
     status: available
+  fizzy:
+    status: available
   flow_state_endurance:
     status: available
   flux:
     status: available
   forthclear:
     status: available
+  frank_ai_researcher:
+    status: available
+  freddy_coach:
+    status: available
   function_health:
     status: available
   gamma:
+    status: available
+  garagescout:
     status: available
   getmattered:
     status: available
   ghl:
     status: available
+  gift_genius:
+    status: available
   github:
     status: connected
+  glassnode:
+    status: available
   gmail:
     status: connected
   google_calendar:
@@ -156,15 +236,27 @@ entries:
     status: available
   grubhub:
     status: available
+  guidejar:
+    status: available
   gumroad_mcp:
     status: available
   gusto:
     status: available
+  haven:
+    status: available
   healthex:
+    status: available
+  help_me_find_jobs:
+    status: available
+  hey:
+    status: available
+  himalayas:
     status: available
   hootsuite:
     status: available
   hubspot:
+    status: available
+  ibotta:
     status: available
   ifttt:
     status: available
@@ -184,15 +276,31 @@ entries:
     status: available
   instaport:
     status: available
+  instore:
+    status: available
   intellist:
+    status: available
+  introwise:
+    status: available
+  invitio:
+    status: available
+  ioconnex_document_converter:
     status: available
   jellypod:
     status: available
   justpark:
     status: available
+  kaizer:
+    status: available
+  kakaopay:
+    status: available
   kavak:
     status: available
+  keywordise:
+    status: available
   klaviyo:
+    status: available
+  klook:
     status: available
   klynx:
     status: available
@@ -200,9 +308,19 @@ entries:
     status: available
   kukini:
     status: available
+  lemlist:
+    status: available
   lemonpost:
     status: available
+  lena:
+    status: available
+  life360:
+    status: available
   linear:
+    status: available
+  linko:
+    status: available
+  litehost:
     status: available
   local_falcon:
     status: available
@@ -214,11 +332,21 @@ entries:
     status: available
   lugg:
     status: available
+  lulu_hypermarket:
+    status: available
   luma:
+    status: available
+  mallary:
+    status: available
+  manifest:
     status: available
   manufact:
     status: available
+  meang:
+    status: available
   meltflex:
+    status: available
+  mempipe:
     status: available
   mercury:
     status: available
@@ -234,15 +362,31 @@ entries:
     status: connected
   myprotein:
     status: available
+  myrealtrip_inc:
+    status: available
+  networkos:
+    status: available
+  nikky:
+    status: available
   notion:
     status: available
+  novade:
+    status: available
+  nyc_rsvps:
+    status: available
+  omakase:
+    status: available
   onepassword:
+    status: available
+  onsa:
     status: available
   opendoor:
     status: available
   opentable:
     status: available
   opusclip:
+    status: available
+  ors_clean:
     status: available
   otter:
     status: available
@@ -251,6 +395,8 @@ entries:
   outlook_contacts:
     status: available
   outlook_mail:
+    status: available
+  ozvermont_southern_vermont_stays:
     status: available
   pandadoc:
     status: available
@@ -270,17 +416,27 @@ entries:
     status: available
   peristyle_grocery_cart:
     status: available
+  perspective_ai:
+    status: available
   pethubble:
     status: available
   philips_hue:
     status: available
   piki:
     status: available
+  pixmoto_recipe_videos:
+    status: available
   plaid:
     status: available
   playdrop:
     status: available
+  pod_benchmark:
+    status: available
+  pointbagel:
+    status: available
   pool:
+    status: available
+  poptin:
     status: available
   postiz:
     status: available
@@ -288,31 +444,61 @@ entries:
     status: available
   printify:
     status: available
+  prophecy_ai:
+    status: available
   quickbooks:
+    status: available
+  radisson_hotel_group:
     status: available
   rankify:
     status: available
   rappi_mcp:
     status: available
+  readezvous:
+    status: available
   readwise_mcp:
+    status: available
+  relay:
     status: available
   rememberthemilk:
     status: available
+  rentradar:
+    status: available
   replit:
     status: available
+  rescale:
+    status: available
   revup:
+    status: available
+  royalbook:
     status: available
   runway_mcp:
     status: available
   ryze_ai:
     status: available
+  salesforce:
+    status: available
+  salonrenter:
+    status: available
   secondpage:
     status: available
+  seller_profit_doctor:
+    status: available
+  sengi:
+    status: available
   sentisense:
+    status: available
+  sentworth:
+    status: available
+  sequenzy:
+    status: available
+  servicepros_hub:
     status: available
   shelvio:
     status: available
   shopback_mcp:
+    status: available
+  shopee:
     status: available
   shopify:
     status: available
@@ -320,17 +506,45 @@ entries:
     status: available
   siftivo:
     status: available
+  siteship:
+    status: available
   slack:
     status: available
+  snipd:
+    status: available
+  soclever:
+    status: available
   solmarrow:
+    status: available
+  sorted_travel:
+    status: available
+  sos_invoice:
+    status: available
+  source_verified_tax:
+    status: available
+  sparkl_gg:
+    status: available
+  speakapp:
+    status: available
+  spill_singapore_deals:
     status: available
   spotify:
     status: available
   spreeflo:
     status: available
+  starbucks:
+    status: available
+  staythere:
+    status: available
+  stayvisible:
+    status: available
+  stocklens:
+    status: available
   stripe:
     status: available
   studocu:
+    status: available
+  subo_the_survey_bot:
     status: available
   super_ai:
     status: available
@@ -342,25 +556,49 @@ entries:
     status: available
   tabico:
     status: available
+  tai_ecosistema:
+    status: available
   taim:
     status: available
   tella:
+    status: available
+  tern_visa:
     status: available
   tessie:
     status: available
   testbunny:
     status: available
+  testerswap:
+    status: available
+  textforge:
+    status: available
+  the_meal_plan_vault:
+    status: available
   the_prompting_company:
+    status: available
+  thetravelclub_ai:
     status: available
   threads:
     status: available
   threads_messages:
     status: available
+  timeline_trips_places:
+    status: available
+  tix_au:
+    status: available
   todoist:
+    status: available
+  total_parks:
+    status: available
+  tpc_benchmarks:
     status: available
   trainingdojo:
     status: available
   trustandwill:
+    status: available
+  trvlrr:
+    status: available
+  turkish_airlines:
     status: available
   typeform:
     status: available
@@ -370,29 +608,49 @@ entries:
     status: available
   vidiq_mcp:
     status: available
+  voder:
+    status: available
   vritto:
     status: available
   vurbalize:
     status: available
   walmart:
     status: available
+  wander:
+    status: available
   warp:
     status: available
   wavelength:
     status: available
+  webcad:
+    status: available
+  wem_price_compare:
+    status: available
   wendy:
+    status: available
+  wigoo:
+    status: available
+  within:
     status: available
   withings:
     status: available
   wix:
     status: available
+  wondering:
+    status: available
+  woopsocial:
+    status: available
   workouter:
     status: available
   xero:
     status: available
+  xevol:
+    status: available
   zapier:
     status: available
   zendesk:
+    status: available
+  zmanim_by_kavana:
     status: available
   zocdoc:
     status: available

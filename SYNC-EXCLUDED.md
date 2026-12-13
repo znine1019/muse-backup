@@ -1,7 +1,7 @@
 # GitHub 同步排除清单 SYNC-EXCLUDED
 
-生成时间：2026-12-08 05:53 UTC+08:00
-被排除文件条目数：1311（含目录级汇总条目）
+生成时间：2026-12-13 20:10 UTC+08:00
+被排除文件条目数：1319（含目录级汇总条目）
 说明：以下文件属于全局备份范围，但因二进制/敏感/凭证/体积等原因不进 GitHub 同步树；
 本体仍在邮件附件与 Google Drive 全局包里。敏感值本身从不写入本清单，只记名/大小/哈希。
 
@@ -854,24 +854,18 @@
 | workspace/browser_downloads/sess-17162883/browser-download-20261117T122035.802610585Z-18-___________________.docx | 56470 | 2234ec0b950851fc | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/browser_downloads/sess-17162883/browser-download-20261117T122046.447289607Z-19-___________________.docx | 2106425 | 968e7a3804029eee | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/browser_downloads/sess-17162883/browser-download-20261117T122057.618716916Z-20-______________.pdf | 4708592 | bd52b1ad9758ee96 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
-| workspace/feed/media/3p/015bfa42ce023692b5f590a90f4c1769ac1f1dc1066d82e7cb2cf62f3423a193/hero.png | 46584 | 73fc4fedde274d31 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
+| workspace/feed/media/1p/25f61746a0e6e39f037e7e0f5756dcefaee4211bb2c0d08a2d698710506a9261/image.jpg | 53582 | 162f28b58902b2eb | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/feed/media/3p/03540c16f67b788232a91d77ab7691e83e9fc5b32cb388499b572ce89cbbf0a0/hero.jpg | 239264 | f742869e5c459991 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/feed/media/3p/0c5e224eb629b76df14e7f136e1eda50cbf2f9662ca6a03ab2d8069099600ad6/hero.jpg | 186289 | c0c8b621fe0c3e76 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
+| workspace/feed/media/3p/228d98fe11d9891df5f312c6e1beac7916a3170ec97ab1f4e1f646367d265a99/hero.jpg | 188652 | 9661705c698e214f | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/feed/media/3p/2a83cb474712bfb72684946839112957c4a7ea8f2879e208bb94b0d85397e972/hero.png | 809255 | 2db87ca6f5857459 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
+| workspace/feed/media/3p/38dde945c3370ebd5901618ebb3f0ecbe99762dea5e550c0665fe784626b8ee0/hero.jpg | 162335 | f65e669b9abed3f1 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
+| workspace/feed/media/3p/39b70f386f48de5f0f1fa8f5cccb10da4b06775d06b24c331402478f3d031463/hero.webp | 137582 | e5062c4ef480226c | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/feed/media/3p/57f9ef4c0e9818ff67f7c372a65e90a269dae3ab29618368b8185b1d6e399ea9/hero.jpg | 72196 | 26ea7fbb4cbdbf83 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/feed/media/3p/6bb11df41e04a705cb21fdc70bb0b969bbc19f883ed07e50be63ade923b6dc87/hero.png | 126378 | a341f6da2ff0fa67 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
-| workspace/feed/media/3p/9b8d2c18a9e90556eff5f51136c5c113b39bf4aff60bc343c21ce99d44debcce/hero.jpg | 41781 | 7b6dc53f5bc56dda | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
-| workspace/feed/media/3p/9d4f3c2009a5a630bde067523d68df268e197f5947861727c22da6e3f0dee440/hero.jpg | 34922 | 0a862a106a8ce033 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
-| workspace/feed/media/3p/a45093f853139381edaad9327c007b64838ea1c983d40ae53476becd7b27e0b2/hero.jpg | 54505 | e1c1479bf8b6cdc0 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
-| workspace/feed/media/3p/a80ea5433406d68512663175ecc59a009d3d68cfb0cdcb5ffc6da38c190145d0/hero.jpg | 56909 | b60cba83b3442abc | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/feed/media/3p/ab8365abe2a7946abf970de28bba5e90ef56127744d83461b2e8aa6868aa0efe/hero.jpg | 225237 | a03d0b7aded9f627 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
-| workspace/feed/media/3p/b96ce87eedc0a8bd41e81eff245af8f7222a496c4619df5a4606c726a054c0e9/hero.jpg | 177963 | 72c3ab382167d96a | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
-| workspace/feed/media/3p/bb7612c53232d4d0bf6cfa0ebc46c7307e438ee17bbb08a0d9217b0bf6880555/hero.jpg | 414667 | 560c91509610a31c | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/feed/media/3p/bea9c5d41a0f478ff0b902ceffdca242f3f6bf2bd9758f8e2d85a3ce919b5d95/hero.jpg | 94063 | 694ca878ba445121 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
-| workspace/feed/media/3p/d42cef771290f7b72833c3b9c71258b8bdbe7843478de14d1da8d7e372c83a92/hero.jpg | 52689 | c8918d488b7e6e6c | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
-| workspace/feed/media/3p/de13a090fba3fce061c436328f84bafe615f85bca8c31ed6624502006c94cf99/hero.jpg | 325748 | 0d04eacf3920f36e | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
-| workspace/feed/media/3p/fb854898693c6369f6aeda9ed6cf0bed65271d742802b35f03c848fc4e3f1223/hero.jpg | 151493 | d3c1d7039feac125 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
-| workspace/feed/media/3p/fddf82a0928eeefa52ad42d9fd1c7287dc111e7a59bc0f138c209002729085cf/hero.png | 431509 | 2f2a45d1d5f22f9c | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
+| workspace/feed/media/3p/d4889092c8fe3892b61c978b1ac4cae6156239eb932bffe8e5eb725633d377d8/hero.png | 49589 | a541426965924064 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/finance-training/26-27-original.doc | 20992 | 8e34f7c3725786a1 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/finance-training/build/26-27-filled.docx | 186192 | 942c1f0c24398af1 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/finance-training/build/26-27-filled.pdf | 746651 | e7f3da56759ae5a3 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
@@ -975,6 +969,10 @@
 | workspace/goals/goal/files/gongzhonghao-2026-12-06/media-generation-gongzhonghao-illus-fenpei-0-3c2ae412-fdad-47b5-ae93-f8f13be60782.jpg | 165714 | b3602525d2dc0d20 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/goals/goal/files/gongzhonghao-2026-12-06/media-generation-gongzhonghao-illus-liancheng-0-49353934-05f2-4de9-af43-4ae9781eafaa.jpg | 270748 | 340bf74dfa947613 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/goals/goal/files/gongzhonghao-2026-12-06/media-generation-gongzhonghao-illus-wuqu-0-788ca471-561c-4da2-a1c4-6d2a35d24950.jpg | 215568 | d4d1af99a8d21c8b | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
+| workspace/goals/goal/files/gongzhonghao-2026-12-10/media-generation-gongzhonghao-cover-shencun-0-e88c3f21-a027-407a-a18d-dfea9a58f33f.jpg | 205255 | 2be0adf2482cf153 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
+| workspace/goals/goal/files/gongzhonghao-2026-12-10/media-generation-gongzhonghao-illus-liancheng-0-16ca3725-5777-4ecd-b256-26a0e304f25d.jpg | 256737 | 8efcbae4830f6727 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
+| workspace/goals/goal/files/gongzhonghao-2026-12-10/media-generation-gongzhonghao-illus-wuqu-0-5ad833e2-9b91-4b02-a92a-77e68d3fc379.jpg | 269827 | ccd01e7393ee1c6e | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
+| workspace/goals/goal/files/gongzhonghao-2026-12-10/media-generation-gongzhonghao-illus-yuanyin-0-aeae680c-be3e-4985-bb6b-d7f244b5e754.jpg | 228145 | 0cd168a2e2b28de0 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/goals/qiaoge-club-sop-and-refund-contract/files/qiaoge-refund/乔格体育俱乐部-售后与退费说明合同.docx | 39578 | 99da6cbb57e87f45 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/goals/qiaoge-club-sop-and-refund-contract/files/qiaoge-refund/乔格体育俱乐部-售后与退费说明合同.pdf | 363031 | 3382de86ac1e1014 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/goals/qiaoge-club-sop-and-refund-contract/files/qiaoge-sop/乔格体育俱乐部-训练服务流程SOP.docx | 39679 | 00e691476956f0e7 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
@@ -990,6 +988,10 @@
 | workspace/goals/workbuddy-100/hidden_files/2026-11-24-claimed.png | 105329 | 4f5b984d44992d8e | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/goals/workbuddy-100/hidden_files/2026-11-25-claimed.png | 106895 | f43d7605c5c983d1 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/goals/workbuddy-100/hidden_files/2026-12-04-claimed.png | 111135 | 35dc337b9aef693f | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
+| workspace/goals/workbuddy-100/hidden_files/2026-12-09-before-claim.png | 111398 | cbede3ec50b5dc20 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
+| workspace/goals/workbuddy-100/hidden_files/2026-12-09-claimed.png | 111314 | 18a5f3e4a30f8373 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
+| workspace/goals/workbuddy-100/hidden_files/2026-12-10-claimed.png | 111367 | 3bc9271489160972 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
+| workspace/goals/workbuddy-100/hidden_files/2026-12-12-claimed.png | 111225 | 38708389321e7f80 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/goals/workbuddy-100/hidden_files/wb-2026-11-28-claimed.png | 110970 | 2b999443cb148fe6 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/goals/workbuddy-100/hidden_files/wb-2026-11-29-claimed.png | 137729 | b3cdd59a9f784e50 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/goals/workbuddy-100/hidden_files/wb-2026-11-30-claimed.png | 108489 | 26dade2f03ed3f43 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
@@ -1000,6 +1002,8 @@
 | workspace/goals/workbuddy-100/hidden_files/wb-2026-12-05-final.png | 107168 | 18efe0ee163577ee | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/goals/workbuddy-100/hidden_files/wb-2026-12-06-claimed.png | 111200 | 811bfe9c99eff4a8 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/goals/workbuddy-100/hidden_files/wb-2026-12-07-claimed.png | 111279 | 264ccc3a4f36e25d | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
+| workspace/goals/workbuddy-100/hidden_files/wb-2026-12-08-claimed.png | 111291 | a8e37e0c02e56bf0 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
+| workspace/goals/workbuddy-100/hidden_files/wb-2026-12-11-claimed.png | 107444 | 2f43de5394f26944 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/imagine_media/.thumbnails/media-generation-demo-baoquan-0-7e930a25-df1a-4af4-b1f2-f4ff003fd97e.jpg | 168919 | e8553d49163a5a6f | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/imagine_media/.thumbnails/media-generation-huashan-mabu-demo-0-4df5b334-a68e-4535-8f24-ed425acd695c.jpg | 210523 | 36bc56212b9d317a | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/imagine_media/media-generation-demo-baoquan-0-7e930a25-df1a-4af4-b1f2-f4ff003fd97e.mp4 | 2339735 | 736b055386208324 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
@@ -1012,6 +1016,8 @@
 | workspace/imagine_media/qingjia-2026-11-24-top.jpg | 258790 | 24ddda9b7b7f7b54 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/imagine_media/qingjia-2026-12-01-pixel.jpg | 251256 | 59e2690f7d939a3a | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/imagine_media/qingjia-2026-12-02-pixel.jpg | 118994 | 0bbfe1e93aae4ef8 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
+| workspace/imagine_media/qingjia-2026-12-08-pixel.jpg | 119019 | f45022795014e59e | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
+| workspace/imagine_media/qingjia-2026-12-09-pixel.jpg | 118992 | b2c2659895f11f88 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/kailas-ref/hood-collar-zoom.png | 290239 | 0855b2cf03d51b52 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/kailas-ref/mont-x-pro-black.webp | 20434 | 506db3e5b51cea97 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/kailas-ref/sleeve-zoom.png | 101918 | 720f7c23b2f0a17c | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
@@ -1268,6 +1274,7 @@
 | workspace/user/files/26-27.doc | 20992 | 8e34f7c3725786a1 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/user/files/2814E120-84AA-4A7E-9426-E9084E7C9B3D-photo-23267BB4-FAA2-49B1-A6F0-02249378497A.jpg | 587958 | 07bf9f0f9d648ad0 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/user/files/2DA32844-44D4-4E58-B9FE-F3C4996E5239-photo-7E5AB0A5-C859-4E6A-A02D-3A669A00FBAA.jpg | 505355 | a77710925fe0bd1a | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
+| workspace/user/files/3222C1AD-4CBA-4188-923F-6A978115C105-photo-15652997-4D3C-47A4-9B7F-34E5EBB2ECB9.jpg | 115095 | f88456949fe71691 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/user/files/329D9907-A95B-4323-9A7E-C3887960F430-photo-7A532F1E-52DE-48CA-8309-DC45CEB0B564.jpg | 229362 | 660bd274c9dd620a | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/user/files/34661F5A-27D2-410A-AD10-576508F8ED9B-photo-666B4CB3-4976-401B-9152-E8E41CE4E20A.jpg | 204535 | 0b5a5f10dd6a0a07 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/user/files/39038FF2-43C0-4955-8450-36F6094E60BD-photo-2159DEBB-77D8-48C8-95F5-6E802BF8C891.jpg | 355182 | 7373650075b0040c | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
@@ -1285,6 +1292,7 @@
 | workspace/user/files/CFD6698E-2EB3-4CA0-8B0A-AA9719854276-photo-A5E10C59-3078-4BB3-A3D7-FEAC8614138B.jpg | 218888 | 0a1b7e8dc3014288 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/user/files/D9ED55F9-43CC-4FD4-9DD8-59DE82C2F22C-photo-EC07A77D-CC1E-409C-A0B0-D2CBFDA5DF16.jpg | 241560 | 3b152369418a36ee | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/user/files/E8047B0B-5688-4F11-BEDB-7992F86CC6AD-photo-E307DCB7-9873-46EA-93E0-79AF8A5534B5.jpg | 194926 | 425c174e81119dfd | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
+| workspace/user/files/EAD251C7-9230-4FE8-99B4-FE0336D4700F-photo-C67E3FDE-95DD-4965-A3B2-E79DCD63C722.jpg | 115095 | f88456949fe71691 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/user/files/ECF77C74-DA35-41E2-93A5-2640BEACE5C7-photo-4F6963D5-DB03-453F-A22E-F0D6F5FA3907.jpg | 361654 | b54cb0f273d8264d | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/user/files/EE207285-75B3-459A-B5F6-0B4AF4B48518-photo-1C73A30A-0071-4678-A83B-59936E60A758.jpg | 334029 | 3cb7c854d0cfb9d4 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/user/files/FA29A75A-7625-4F25-B60C-FC2F47044D37-photo-27EEF45D-FB20-406D-AE88-B9395217202A.jpg | 115245 | 8b8da652a80bf8f1 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |

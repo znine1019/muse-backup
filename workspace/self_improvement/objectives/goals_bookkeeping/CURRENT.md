@@ -1,7 +1,7 @@
 ---
 objective_id: goals_bookkeeping
-run_id: sirun_7e1f413c44dc4c0c856b74bf421632c6
-created_at: 2026-12-07T09:41:21.234465330+00:00
+run_id: sirun_a0da8b73f9f3440e84fc18d9ec6040a9
+created_at: 2026-12-12T16:19:11.059762488+00:00
 card_id: goals_bookkeeping
 worker_outcome: changed
 ---
