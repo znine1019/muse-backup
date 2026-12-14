@@ -82,6 +82,9 @@ def memory_skip(p):
     if p.name == SENSITIVE_NAME: return True
     return False
 copy_tree(home/'memory', 'memory', skip=memory_skip)
+# 2026-12-15：live ~/memory/bank 已不存在，用 bank-last-live 回退版补入 memory/bank
+if not (home/'memory/bank').exists():
+    copy_tree(home/'workspace/migration-backup/bank-last-live', 'memory/bank')
 # 2) ~/side-chats/：磁盘上不存在该目录（旁聊数据只在应用数据库里），存在才复制
 copy_tree(home/'side-chats', 'side-chats')
 # 3) ~/workspace/goals/ 递归全部（live）；但 goals/goal-2/files/ 里放的是五个备份 zip 的副本（备份产物），同 your_files 一样排除，防递归

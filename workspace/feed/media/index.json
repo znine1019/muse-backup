@@ -1,13 +1,5 @@
 {
   "entries": {
-    "2366d0a7d7a3aebfdd6e7ce80174603c13da641d83bebe9faa23b2ee0927e063": {
-      "path": "workspace/feed/media/3p/57f9ef4c0e9818ff67f7c372a65e90a269dae3ab29618368b8185b1d6e399ea9/hero.jpg",
-      "mime_type": "image/jpeg",
-      "size_bytes": 72196,
-      "modified_ms": 1796485405617,
-      "version": "26ea7fbb4cbdbf832a6575b908cd54fb5a0125548c0ebc9dbec0f2745308a90e",
-      "source_url": "https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc5/2026-12-05_teaser_qwen4.jpg"
-    },
     "29f65e7b7d966d3a37d19ab7270bfe1e57cc3adae83a0f01792e142ec59f314f": {
       "path": "workspace/feed/media/3p/bea9c5d41a0f478ff0b902ceffdca242f3f6bf2bd9758f8e2d85a3ce919b5d95/hero.jpg",
       "mime_type": "image/jpeg",
@@ -39,14 +31,6 @@
       "modified_ms": 1796658137147,
       "version": "2db87ca6f585745952003e512cbaa2f086e88a3f2cf6c7ecfd59965591584c2a",
       "source_url": "https://about.fb.com/wp-content/uploads/2026/12/Jolly-EU-2-1.png?w=1200"
-    },
-    "7eca9785b32eb3e839e328719f4841f605187ed356d575252cfe982cd9eacccc": {
-      "path": "workspace/feed/media/3p/03540c16f67b788232a91d77ab7691e83e9fc5b32cb388499b572ce89cbbf0a0/hero.jpg",
-      "mime_type": "image/jpeg",
-      "size_bytes": 239264,
-      "modified_ms": 1796485405620,
-      "version": "f742869e5c459991d85c0393e5203ac153e0b2800bdab3e0858e7b0890af6f2b",
-      "source_url": "https://cdn.wccftech.com/wp-content/uploads/2026/12/Benchmarks-2048x1365.jpg"
     },
     "835fe02c5e58b4302679ef80b4ba6c8bf99b5e9d131402b22a2a19814fbe5bc8": {
       "path": "workspace/feed/media/3p/ab8365abe2a7946abf970de28bba5e90ef56127744d83461b2e8aa6868aa0efe/hero.jpg",
@@ -80,21 +64,13 @@
       "version": "162f28b58902b2eb67f9a090b29a5a56626ad2f95f64cda39343971d770af8e8",
       "source_url": "https://scontent-fml20-1.xx.fbcdn.net/v/t15.5256-10/954779426_1472073431744110_6211924861818953562_n.jpg?stp=dst-jpg_p480x480_tt6&_nc_cat=101&ccb=1-7&_nc_sid=b9e228&_nc_ohc=URDzGjUwEQsQ7kNvwHyHgSa&_nc_oc=AdoBQx_priQb8EuD_Hhnh-tqkYNlbLpPOG195OczvrLqPaHedR2B0cJD4NMUgS6fKi4&_nc_zt=23&_nc_ht=scontent-fml20-1.xx&_nc_gid=O-j6K8SQfbvb_FuRIL-A6g&oh=00_AQWPba4Csfx5s7UEvFoXCt8-0iScm-eDM4jQeFcwHDtNMA&oe=6B224FC6"
     },
-    "c2445eb1e7b7b9848cc96982d40173f7a4fbcf590fb1bb661c73fe35566658b0": {
-      "path": "workspace/feed/media/3p/0c5e224eb629b76df14e7f136e1eda50cbf2f9662ca6a03ab2d8069099600ad6/hero.jpg",
+    "ecd4c2fec364d0f73b33943b40716038a2bfea6159003127b3ab50b7061fd2e0": {
+      "path": "workspace/feed/media/3p/d907f7b237473271291e90d762d41fc30fd89f54cf4242f74bea7cda686856a3/hero.jpg",
       "mime_type": "image/jpeg",
-      "size_bytes": 186289,
-      "modified_ms": 1796442186972,
-      "version": "c0c8b621fe0c3e760e21a8f9d7d0171d3242b845d5bef09d32d8503b56b2e582",
-      "source_url": "https://storage.googleapis.com/origin-awsassets.nst.com.my/images/socialmedia/F3762537F39995DDF09EF58230304FFC_data_0.jpg"
-    },
-    "c6c2338c80c783dac202a70608950d36aff5d619ad3f3c6b64b6ff1be484678b": {
-      "path": "workspace/feed/media/3p/6bb11df41e04a705cb21fdc70bb0b969bbc19f883ed07e50be63ade923b6dc87/hero.png",
-      "mime_type": "image/png",
-      "size_bytes": 126378,
-      "modified_ms": 1796571796220,
-      "version": "a341f6da2ff0fa672d824ce21e3ba2ed181a71e411881edd19a7f83d12db856d",
-      "source_url": "https://benchplot.com/og/benchmarks/cyberbench.png?v=10d840bc9d81"
+      "size_bytes": 196455,
+      "modified_ms": 1797133387618,
+      "version": "07bc1d4672c487626f1c438fdd8e9203b4cdde9c7d92b0446e6d5b8ce0af5439",
+      "source_url": "https://www.yardbarker.com/media/8/0/80a2f5ac62a2edb8c465bdb214e009d55baa0fb3/thumb_16x9/imago1047021490h.jpg-1080x720.jpg"
     }
   }
 }

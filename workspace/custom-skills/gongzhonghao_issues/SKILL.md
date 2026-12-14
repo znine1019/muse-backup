@@ -18,7 +18,19 @@
 
 - Do not deliver webp images because the editor reports a format error for them.
 
-- Check each image after conversion and confirm the text and lines sit where they should.
+- Generate each instructional image as a clean base scene without numbers, dimension lines, arrows, or trajectory lines baked in by the image model.
+
+- Add numbers, labels, dimension lines, arrows, and trajectory lines as an overlay in image editing after generation, so each line starts and ends exactly on the point it describes.
+
+- View every cover and illustration at full size before delivery and check each panel on its own.
+
+- Confirm in each panel that the whole body the caption describes is inside the frame, with no head, torso, or limb cut off at an edge.
+
+- Confirm the posture in each panel matches the movement phase its caption names, and that every label the text refers to is present and readable.
+
+- Confirm every overlay line touches the object or point it marks at both ends before you convert the image to JPG.
+
+- If a panel fails that check, remake that image with a simpler composition, such as one figure instead of a multi panel sequence, rather than repeating the same prompt.
 
 - If an image still has a visible defect after remakes, name the defect when you deliver it.
 

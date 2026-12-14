@@ -1,0 +1,5 @@
+GitHub 同步：2026-12-13 00:33 CST
+运行 ./sync-github.sh 时服务重启打断，进程终止，运行日志为空；暂存切分已生成 chunk-001.paths。
+事后只读核对 GitHub 仓库 znine1019/muse-backup：HEAD 仍为 ed9e1c576ccebbfd（Daily sync 2026-12-08），本次未推送成功。
+结论：本次同步失败（服务重启打断），不阻断发邮件。
+待推送：189 个文件（chunk-001.paths，未丢失）。

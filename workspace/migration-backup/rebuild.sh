@@ -74,7 +74,19 @@ mkdir -p "$STAGE_MAIN/memory"
 cp "$HOME_DIR"/memory/*.md "$STAGE_MAIN/memory/"
 cp "$SRC_MAIN"/memory/*.md "$STAGE_MAIN/memory/"
 # memory/bank、people、groups：当前 live 版本
-cp -r "$HOME_DIR/memory/bank" "$STAGE_MAIN/memory/bank"
+# 2026-12-15：live 的 ~/memory/bank 已不存在（系统移除），回退用
+# bank-last-live/（自 2026-12-14 主包提取的最后 live 版），防数据丢失/脚本中断
+if [ -d "$HOME_DIR/memory/bank" ]; then
+  cp -r "$HOME_DIR/memory/bank" "$STAGE_MAIN/memory/bank"
+  rm -rf "$WORK/bank-last-live"
+  cp -r "$HOME_DIR/memory/bank" "$WORK/bank-last-live"
+elif [ -d "$WORK/bank-last-live" ]; then
+  echo "警告：~/memory/bank 不存在，使用 bank-last-live 回退版" >&2
+  cp -r "$WORK/bank-last-live" "$STAGE_MAIN/memory/bank"
+else
+  echo "错误：~/memory/bank 与 bank-last-live 均不存在" >&2
+  exit 1
+fi
 cp -r "$HOME_DIR/memory/people" "$STAGE_MAIN/memory/people"
 cp -r "$HOME_DIR/memory/groups" "$STAGE_MAIN/memory/groups"
 # goals、feed、side-chats：存包版本（本号暂无 live 版本）
