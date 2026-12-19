@@ -1,0 +1,9 @@
+# 黄雪梅 — 形势与政策专题二小论文
+
+Production detail for the one piece of coursework the user had the assistant do for 黄雪梅 on 2026-11-19. Open this file when revisiting that paper or repeating its format; the main page carries only who she is and the outcome. Her student number is not recorded here.
+
+- Request: an 800-character 形势与政策专题二小论文 on “以科学认识当前经济热点问题”, combining textbook knowledge with her own views. The user stressed it was not 罗雯靖's paper; the byline was 黄雪梅 / 市场营销01班.
+- First version: 感受体, 《科学认识当前经济热点问题》, body 833 characters. At the user's request it was rewritten in formal paper form (title, byline, abstract, keywords, introduction, three sections, conclusion), body 842 characters, all discursive; WorkBuddy re-checked it and passed it. Finished file in the file library folder「形势与政策-专题二」.
+- First rewrite the same day: the user sent a scanned-document link and clarified he wanted its content style, not its layout — each paragraph led by a topic sentence, then policy content and concrete examples, closing on her marketing major; no abstract, keywords, or subheadings; same plain title; body 873 characters in 6 paragraphs covering four points (新动能、整治内卷、服务业、防范风险). WorkBuddy checked two rounds against the humanizer standard and passed it.
+- Second rewrite the same day: the user relayed the paper owner's improvement request — a 总分总 structure. Final version: opening paragraph stating the overall view (current hot-spot problems are essentially problems of economic transition), four middle paragraphs marked 第一、第二、第三、第四 (新动能 as the main driver, “内卷式” competition to be curbed, services as the backbone of stable growth and employment, risks in key areas overall controllable), closing paragraph returning to the overall view and her marketing major. Body 910 characters; WorkBuddy read-only checked one round and passed it; the file was overwritten with this version.
+- Whether she received or approved the final version is not shown in the evidence.

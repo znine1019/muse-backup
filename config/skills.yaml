@@ -46,6 +46,8 @@ entries:
     status: available
   basecamp:
     status: available
+  bayut:
+    status: available
   beehiiv:
     status: available
   boat_trips_club:
@@ -98,6 +100,8 @@ entries:
     status: available
   clutch:
     status: available
+  coinbase:
+    status: available
   connily:
     status: available
   crosswalk:
@@ -139,6 +143,8 @@ entries:
   dreamrender:
     status: available
   dropbox:
+    status: available
+  dubizzle:
     status: available
   easyjet:
     status: available
@@ -200,6 +206,8 @@ entries:
     status: available
   getmattered:
     status: available
+  gett_rides:
+    status: available
   ghl:
     status: available
   gift_genius:
@@ -258,6 +266,8 @@ entries:
     status: available
   ibotta:
     status: available
+  idealo:
+    status: available
   ifttt:
     status: available
   ilu_rennik:
@@ -287,6 +297,8 @@ entries:
   ioconnex_document_converter:
     status: available
   jellypod:
+    status: available
+  jinko:
     status: available
   justpark:
     status: available
@@ -348,18 +360,24 @@ entries:
     status: available
   mempipe:
     status: available
+  mercari_inc:
+    status: available
   mercury:
     status: available
   messenger_read:
     status: available
   meta_ads:
     status: connected
+  meta_ai:
+    status: available
   moneyforward_me:
     status: available
   movemate:
     status: available
   muse_mail:
     status: connected
+  myaster:
+    status: available
   myprotein:
     status: available
   myrealtrip_inc:
@@ -379,6 +397,8 @@ entries:
   onepassword:
     status: available
   onsa:
+    status: available
+  ontopo:
     status: available
   opendoor:
     status: available
@@ -470,6 +490,8 @@ entries:
     status: available
   revup:
     status: available
+  robinhood_mcp:
+    status: available
   royalbook:
     status: available
   runway_mcp:
@@ -554,6 +576,8 @@ entries:
     status: available
   sweetgreen:
     status: available
+  swiggy:
+    status: available
   tabico:
     status: available
   tai_ecosistema:
@@ -594,15 +618,21 @@ entries:
     status: available
   trainingdojo:
     status: available
+  tripcom:
+    status: available
   trustandwill:
     status: available
   trvlrr:
     status: available
   turkish_airlines:
     status: available
+  turo:
+    status: available
   typeform:
     status: available
   uber_courier:
+    status: available
+  uber_eats:
     status: available
   vercel:
     status: available
@@ -653,6 +683,8 @@ entries:
   zmanim_by_kavana:
     status: available
   zocdoc:
+    status: available
+  zomato:
     status: available
   zoom:
     status: available
