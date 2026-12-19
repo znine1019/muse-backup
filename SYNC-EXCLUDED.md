@@ -1,6 +1,6 @@
 # GitHub 同步排除清单 SYNC-EXCLUDED
 
-生成时间：2026-12-19 21:27 UTC+08:00
+生成时间：2026-12-19 21:43 UTC+08:00
 被排除文件条目数：1361（含目录级汇总条目）
 说明：以下文件属于全局备份范围，但因二进制/敏感/凭证/体积等原因不进 GitHub 同步树；
 本体仍在邮件附件与 Google Drive 全局包里。敏感值本身从不写入本清单，只记名/大小/哈希。
@@ -904,9 +904,9 @@
 | workspace/finance-training/output/26-27.docx | 186192 | 942c1f0c24398af1 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/finance-training/output/wb-final-check-2026-11-19.png | 214779 | 1d25c6641cf1773e | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/goals/ai/files/花山拳-马步示范课-拼接版.mp4 | 11853050 | 49352d5422e69ddf | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
-| workspace/goals/goal-4/files/财务管理综合实训-罗雯靖/26-27.doc | 279552 | 95e0f49a4d3d5a58 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
-| workspace/goals/goal-4/files/财务管理综合实训-罗雯靖/26-27.docx | 186192 | 942c1f0c24398af1 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
-| workspace/goals/goal-5/files/qiaoge-product-promo/乔格体育俱乐部-产品宣传页.pdf | 3220138 | a1875d3fe25d0143 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
+| workspace/goals/goal-4/files/财务管理综合实训-罗雯靖/26-27.doc | 279552 | 95e0f49a4d3d5a58 | 文档原件（二进制，连接器快照只收 UTF-8 文本）：文本版 .md 与 base64 原件 .b64 已同步 GitHub（2026-12-19 用户要求，以后此类文件都同步） |
+| workspace/goals/goal-4/files/财务管理综合实训-罗雯靖/26-27.docx | 186192 | 942c1f0c24398af1 | 文档原件（二进制，连接器快照只收 UTF-8 文本）：文本版 .md 与 base64 原件 .b64 已同步 GitHub（2026-12-19 用户要求，以后此类文件都同步） |
+| workspace/goals/goal-5/files/qiaoge-product-promo/乔格体育俱乐部-产品宣传页.pdf | 3220138 | a1875d3fe25d0143 | 文档原件（二进制，连接器快照只收 UTF-8 文本）：文本版 .md 与 base64 原件 .b64 已同步 GitHub（2026-12-19 用户要求，以后此类文件都同步） |
 | workspace/goals/goal/files/gongzhonghao-2026-11-17/media-generation-gongzhonghao-cover-housong-0-243a161d-75bb-439e-a8f7-e4eb32f3714f.webp | 145874 | 5934b405f62c0613 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/goals/goal/files/gongzhonghao-2026-11-17/media-generation-gongzhonghao-illus-sanfangfa-0-c814cb23-c454-446c-92d8-134355cb2700.webp | 136912 | c05e74d35eef8469 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/goals/goal/files/gongzhonghao-2026-11-17/media-generation-gongzhonghao-illus-sanse-0-e7c657ce-b563-4e78-bd47-040fa4da6c7a.webp | 132848 | b34cb8c97e3a6e83 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
@@ -999,10 +999,10 @@
 | workspace/goals/goal/files/gongzhonghao-2026-12-18/media-generation-minimalist-flat-line-illustrat-0-83ae3a9e-0137-4932-b4d8-83c0e46b3438.webp | 160640 | 8c99258f24b31a7e | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/goals/goal/files/gongzhonghao-2026-12-18/media-generation-minimalist-flat-line-illustrat-0-be74e1d2-eeb1-42e7-8e9f-44d0436d0683.webp | 163976 | ca46108ecb4e867b | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/goals/goal/files/gongzhonghao-2026-12-18/media-generation-minimalist-flat-line-illustrat-0-e28c6aa3-f623-47e7-8c31-eebff92aeb2d.webp | 121992 | 95eb762b0e47fdef | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
-| workspace/goals/qiaoge-club-sop-and-refund-contract/files/qiaoge-refund/乔格体育俱乐部-售后与退费说明合同.docx | 39578 | 99da6cbb57e87f45 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
-| workspace/goals/qiaoge-club-sop-and-refund-contract/files/qiaoge-refund/乔格体育俱乐部-售后与退费说明合同.pdf | 363031 | 3382de86ac1e1014 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
-| workspace/goals/qiaoge-club-sop-and-refund-contract/files/qiaoge-sop/乔格体育俱乐部-训练服务流程SOP.docx | 39679 | 00e691476956f0e7 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
-| workspace/goals/qiaoge-club-sop-and-refund-contract/files/qiaoge-sop/乔格体育俱乐部-训练服务流程SOP.pdf | 360137 | 236d3d08a756ae39 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
+| workspace/goals/qiaoge-club-sop-and-refund-contract/files/qiaoge-refund/乔格体育俱乐部-售后与退费说明合同.docx | 39578 | 99da6cbb57e87f45 | 文档原件（二进制，连接器快照只收 UTF-8 文本）：文本版 .md 与 base64 原件 .b64 已同步 GitHub（2026-12-19 用户要求，以后此类文件都同步） |
+| workspace/goals/qiaoge-club-sop-and-refund-contract/files/qiaoge-refund/乔格体育俱乐部-售后与退费说明合同.pdf | 363031 | 3382de86ac1e1014 | 文档原件（二进制，连接器快照只收 UTF-8 文本）：文本版 .md 与 base64 原件 .b64 已同步 GitHub（2026-12-19 用户要求，以后此类文件都同步） |
+| workspace/goals/qiaoge-club-sop-and-refund-contract/files/qiaoge-sop/乔格体育俱乐部-训练服务流程SOP.docx | 39679 | 00e691476956f0e7 | 文档原件（二进制，连接器快照只收 UTF-8 文本）：文本版 .md 与 base64 原件 .b64 已同步 GitHub（2026-12-19 用户要求，以后此类文件都同步） |
+| workspace/goals/qiaoge-club-sop-and-refund-contract/files/qiaoge-sop/乔格体育俱乐部-训练服务流程SOP.pdf | 360137 | 236d3d08a756ae39 | 文档原件（二进制，连接器快照只收 UTF-8 文本）：文本版 .md 与 base64 原件 .b64 已同步 GitHub（2026-12-19 用户要求，以后此类文件都同步） |
 | workspace/goals/workbuddy-100/hidden_files/2026-11-19-before-claim.png | 89532 | 8448d80a203d13f9 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/goals/workbuddy-100/hidden_files/2026-11-19-claimed.png | 89429 | 9d02d375aa05c173 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/goals/workbuddy-100/hidden_files/2026-11-21-before-claim.png | 105287 | 8e4354155e9ecfc3 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
@@ -1359,12 +1359,12 @@
 | workspace/workbuddy/tools/xdotool_1%3a3.20160805.1-5build1_amd64.deb | 42556 | 58a202c74bce31ca | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/workbuddy/tools/xsel_1.2.1-1_amd64.deb | 20522 | af48719739dddf8e | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/workbuddy/wb-humanizer-2026-11-19-2322.png | 125071 | c4c003b825e2fb8a | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
-| workspace/your_files/e生涯商户入驻服务协议-全文.pdf | 617083 | 5587f530f5cdc3d0 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
-| workspace/your_files/e生涯商户入驻服务协议-总结.pdf | 261025 | 60ab93b5a0de0e53 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
+| workspace/your_files/e生涯商户入驻服务协议-全文.pdf | 617083 | 5587f530f5cdc3d0 | 文档原件（二进制，连接器快照只收 UTF-8 文本）：文本版 .md 与 base64 原件 .b64 已同步 GitHub（2026-12-19 用户要求，以后此类文件都同步） |
+| workspace/your_files/e生涯商户入驻服务协议-总结.pdf | 261025 | 60ab93b5a0de0e53 | 文档原件（二进制，连接器快照只收 UTF-8 文本）：文本版 .md 与 base64 原件 .b64 已同步 GitHub（2026-12-19 用户要求，以后此类文件都同步） |
 | workspace/your_files/logo/IMG_9645-乔格田径俱乐部Logo.jpeg | 113785 | de9a8e6e7610323d | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
 | workspace/your_files/logo/IMG_9647-贵阳奥林匹克体育中心Logo.jpeg | 100227 | 2beff5a9b86d0e9d | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
-| workspace/your_files/京东物流并购德邦股份-罗雯靖/京东物流并购德邦股份的动因及绩效分析-罗雯靖.docx | 53385 | 36649c5a8fc8de79 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
-| workspace/your_files/小米集团案例分析-4.3-4.4.docx | 41333 | 4f24500968298cff | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
-| workspace/your_files/形势与政策-专题二/形势与政策-专题二-科学认识当前经济热点问题.docx | 38793 | 32aa2e9fd8422790 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
-| workspace/your_files/核心师资名单-周才翔/乔格体育俱乐部核心师资名单.docx | 56560 | 6e1d765f41af5a05 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
-| workspace/your_files/核心师资名单-周才翔/乔格体育俱乐部核心师资名单.pdf | 67849 | a44264055dbadaf5 | 二进制文件（非 UTF-8 文本），不进 GitHub 树 |
+| workspace/your_files/京东物流并购德邦股份-罗雯靖/京东物流并购德邦股份的动因及绩效分析-罗雯靖.docx | 53385 | 36649c5a8fc8de79 | 文档原件（二进制，连接器快照只收 UTF-8 文本）：文本版 .md 与 base64 原件 .b64 已同步 GitHub（2026-12-19 用户要求，以后此类文件都同步） |
+| workspace/your_files/小米集团案例分析-4.3-4.4.docx | 41333 | 4f24500968298cff | 文档原件（二进制，连接器快照只收 UTF-8 文本）：文本版 .md 与 base64 原件 .b64 已同步 GitHub（2026-12-19 用户要求，以后此类文件都同步） |
+| workspace/your_files/形势与政策-专题二/形势与政策-专题二-科学认识当前经济热点问题.docx | 38793 | 32aa2e9fd8422790 | 文档原件（二进制，连接器快照只收 UTF-8 文本）：文本版 .md 与 base64 原件 .b64 已同步 GitHub（2026-12-19 用户要求，以后此类文件都同步） |
+| workspace/your_files/核心师资名单-周才翔/乔格体育俱乐部核心师资名单.docx | 56560 | 6e1d765f41af5a05 | 文档原件（二进制，连接器快照只收 UTF-8 文本）：文本版 .md 与 base64 原件 .b64 已同步 GitHub（2026-12-19 用户要求，以后此类文件都同步） |
+| workspace/your_files/核心师资名单-周才翔/乔格体育俱乐部核心师资名单.pdf | 67849 | a44264055dbadaf5 | 文档原件（二进制，连接器快照只收 UTF-8 文本）：文本版 .md 与 base64 原件 .b64 已同步 GitHub（2026-12-19 用户要求，以后此类文件都同步） |
